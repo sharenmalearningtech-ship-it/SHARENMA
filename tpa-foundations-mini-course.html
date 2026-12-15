@@ -1,2400 +1,386 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Introduction to Third-Party Administration — a free educational mini-course from SHARENMA Learning Technologies.">
-<title>Introduction to Third-Party Administration | SHARENMA Learning Technologies</title>
-
+<meta name="description" content="An introductory learning experience in healthcare Third-Party Administration from SHARENMA Learning Technologies.">
+<title>Introduction to Healthcare Third-Party Administration | SHARENMA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
-:root {
-    --background: #D8DBE2;
-    --secondary: #A9BCD0;
-    --accent: #58A4B0;
-    --primary: #373F51;
-    --dark: #1B1B1E;
-    --white: #FFFFFF;
-    --light: #F5F7FA;
-    --font-primary: 'Lato', sans-serif;
-    --success: #287A54;
-    --danger: #B44343;
-}
-
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-body {
-    font-family: var(--font-primary);
-    background: var(--light);
-    color: var(--dark);
-    line-height: 1.65;
-}
-
-/* WEBSITE HEADER */
-
-.site-header {
-    background: var(--white);
-    border-bottom: 1px solid rgba(55,63,81,.12);
-    padding: 17px 5%;
-}
-
-.site-header-inner {
-    max-width: 1250px;
-    margin: auto;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 25px;
-}
-
-.brand {
-    text-decoration: none;
-    color: var(--primary);
-    display: flex;
-    flex-direction: column;
-    line-height: 1.2;
-    flex-shrink: 0;
-}
-
-.brand-name {
-    font-size: 1.3rem;
-    font-weight: 800;
-    letter-spacing: .5px;
-}
-
-.brand-tagline {
-    font-size: .7rem;
-    color: #667080;
-    margin-top: 5px;
-}
-
-.site-nav {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    flex-wrap: wrap;
-    gap: 22px;
-}
-
-.site-nav a {
-    color: var(--primary);
-    text-decoration: none;
-    font-size: .94rem;
-    font-weight: 700;
-    padding: 5px 0;
-    background: transparent;
-    border: none;
-    border-radius: 0;
-    transition: color .2s ease;
-}
-
-.site-nav a:hover,
-.site-nav a.active {
-    color: var(--accent);
-    background: transparent;
-}
-
-/* COURSE BANNER */
-
-.course-banner {
-    background: var(--primary);
-    color: var(--white);
-    padding: 38px 5%;
-}
-
-.course-banner-inner {
-    max-width: 1250px;
-    margin: auto;
-}
-
-.course-eyebrow {
-    color: #BBDCE0;
-    font-size: .78rem;
-    font-weight: 800;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    margin-bottom: 10px;
-}
-
-.course-banner h1 {
-    font-size: clamp(1.8rem, 4vw, 2.6rem);
-    line-height: 1.2;
-    margin-bottom: 12px;
-}
-
-.course-banner p {
-    max-width: 800px;
-    color: #E3E8EF;
-}
-
-/* COURSE LAYOUT */
-
-.course-layout {
-    max-width: 1450px;
-    margin: 30px auto;
-    padding: 0 24px;
-    display: grid;
-    grid-template-columns: 285px minmax(0, 1fr);
-    gap: 25px;
-    align-items: start;
-}
-
-.course-sidebar {
-    background: var(--white);
-    border: 1px solid #E1E5EB;
-    border-radius: 10px;
-    padding: 22px 16px;
-    position: sticky;
-    top: 18px;
-}
-
-.sidebar-heading {
-    color: var(--primary);
-    font-size: 1.05rem;
-    font-weight: 800;
-    margin: 0 8px 15px;
-}
-
-.sidebar-progress {
-    background: #E9EDF2;
-    height: 8px;
-    border-radius: 20px;
-    overflow: hidden;
-    margin: 0 8px 8px;
-}
-
-.sidebar-progress-fill {
-    height: 100%;
-    width: 0;
-    background: var(--accent);
-    transition: width .25s ease;
-}
-
-.progress-label {
-    display: block;
-    margin: 0 8px 20px;
-    font-size: .78rem;
-    color: #657080;
-}
-
-.course-menu {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-}
-
-.course-menu button {
-    width: 100%;
-    text-align: left;
-    border: none;
-    background: transparent;
-    color: #465164;
-    padding: 11px 12px;
-    border-radius: 6px;
-    font-family: inherit;
-    font-size: .9rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background .2s ease, color .2s ease;
-}
-
-.course-menu button:hover {
-    background: #F0F4F7;
-    color: var(--primary);
-}
-
-.course-menu button.active {
-    background: #E5F1F2;
-    color: var(--primary);
-    font-weight: 800;
-    border-left: 4px solid var(--accent);
-}
-
-.course-menu button.completed::after {
-    content: " ✓";
-    color: var(--success);
-    font-weight: 800;
-}
-
-.menu-divider {
-    border: 0;
-    border-top: 1px solid #E5E8ED;
-    margin: 12px 8px;
-}
-
-.sidebar-note {
-    margin: 20px 8px 0;
-    padding: 13px;
-    background: var(--light);
-    border-radius: 7px;
-    color: #657080;
-    font-size: .78rem;
-}
-
-/* PRESENTATION */
-
-.presentation {
-    min-width: 0;
-}
-
-.slide {
-    display: none;
-    background: var(--white);
-    border: 1px solid #E1E5EB;
-    border-radius: 12px;
-    min-height: 590px;
-    padding: clamp(25px, 5vw, 55px);
-    box-shadow: 0 5px 20px rgba(27,27,30,.04);
-    animation: slideIn .25s ease;
-}
-
-.slide.active {
-    display: block;
-}
-
-@keyframes slideIn {
-    from { opacity: .65; transform: translateY(5px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-.slide-label {
-    color: var(--accent);
-    font-size: .78rem;
-    font-weight: 800;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    margin-bottom: 12px;
-}
-
-.slide h2 {
-    color: var(--primary);
-    font-size: clamp(1.65rem, 3vw, 2.2rem);
-    line-height: 1.25;
-    margin-bottom: 20px;
-}
-
-.slide h3 {
-    color: var(--primary);
-    font-size: 1.15rem;
-    margin: 24px 0 9px;
-}
-
-.slide p {
-    color: #4F5969;
-    margin-bottom: 15px;
-}
-
-.slide ul,
-.slide ol {
-    padding-left: 24px;
-    margin: 12px 0 20px;
-    color: #4F5969;
-}
-
-.slide li {
-    margin-bottom: 9px;
-}
-
-.lead {
-    font-size: 1.1rem;
-    color: #465164;
-}
-
-.learning-box {
-    background: #F0F5F7;
-    border-left: 4px solid var(--accent);
-    padding: 18px 20px;
-    border-radius: 5px;
-    margin: 22px 0;
-}
-
-.learning-box strong {
-    color: var(--primary);
-}
-
-.learning-box p:last-child {
-    margin-bottom: 0;
-}
-
-.objective-list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0,1fr));
-    gap: 12px;
-    margin: 22px 0;
-}
-
-.objective-item {
-    background: var(--light);
-    border: 1px solid #E5E9EF;
-    border-radius: 8px;
-    padding: 15px;
-    color: #465164;
-    font-size: .92rem;
-}
-
-.objective-item strong {
-    color: var(--primary);
-    display: block;
-    margin-bottom: 5px;
-}
-
-.topic-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0,1fr));
-    gap: 15px;
-    margin: 25px 0;
-}
-
-.topic-card {
-    background: var(--light);
-    border: 1px solid #E5E9EF;
-    border-radius: 8px;
-    padding: 18px;
-}
-
-.topic-card h3 {
-    margin: 0 0 8px;
-    font-size: 1rem;
-}
-
-.topic-card p {
-    margin: 0;
-    font-size: .9rem;
-}
-
-.activity-prompt {
-    background: #F6F8FA;
-    border: 1px solid #DDE3EA;
-    border-radius: 8px;
-    padding: 22px;
-    margin: 22px 0;
-}
-
-.activity-prompt h3 {
-    margin-top: 0;
-}
-
-.activity-prompt textarea {
-    width: 100%;
-    min-height: 125px;
-    border: 1px solid #C9D1DB;
-    border-radius: 6px;
-    padding: 12px;
-    font-family: inherit;
-    font-size: .95rem;
-    resize: vertical;
-    margin-top: 12px;
-}
-
-.activity-status {
-    color: var(--success);
-    font-size: .85rem;
-    margin-top: 8px;
-    font-weight: 700;
-}
-
-/* KNOWLEDGE CHECKS */
-
-.question-card {
-    border: 1px solid #E0E5EB;
-    border-radius: 8px;
-    padding: 20px;
-    margin: 18px 0;
-}
-
-.question-card h3 {
-    margin: 0 0 14px;
-    font-size: 1rem;
-}
-
-.option-list {
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-}
-
-.option-label {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    padding: 10px 12px;
-    border-radius: 6px;
-    background: var(--light);
-    cursor: pointer;
-    font-size: .93rem;
-    color: #465164;
-}
-
-.option-label:hover {
-    background: #EAF1F4;
-}
-
-.option-label input {
-    margin-top: 5px;
-    accent-color: var(--accent);
-}
-
-.feedback {
-    margin-top: 12px;
-    padding: 11px 13px;
-    border-radius: 6px;
-    font-size: .88rem;
-    display: none;
-}
-
-.feedback.correct {
-    display: block;
-    color: #1D6543;
-    background: #E6F4EC;
-}
-
-.feedback.incorrect {
-    display: block;
-    color: #8C3333;
-    background: #FBECEC;
-}
-
-.check-result {
-    display: none;
-    padding: 18px;
-    border-radius: 8px;
-    background: #EAF2F4;
-    color: var(--primary);
-    margin-top: 20px;
-}
-
-/* BUTTONS */
-
-.action-button {
-    display: inline-block;
-    border: none;
-    background: var(--accent);
-    color: var(--white);
-    padding: 12px 22px;
-    border-radius: 6px;
-    font-family: inherit;
-    font-size: .92rem;
-    font-weight: 800;
-    cursor: pointer;
-    transition: background .2s ease;
-}
-
-.action-button:hover {
-    background: var(--primary);
-}
-
-.action-button.secondary {
-    background: var(--primary);
-}
-
-.action-button.secondary:hover {
-    background: #252C3A;
-}
-
-.action-button:disabled {
-    opacity: .55;
-    cursor: not-allowed;
-}
-
-/* PRESENTATION NAVIGATION */
-
-.presentation-controls {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-    margin: 18px 0 35px;
-}
-
-.slide-count {
-    color: #667080;
-    font-size: .85rem;
-    font-weight: 700;
-    text-align: center;
-}
-
-.control-group {
-    display: flex;
-    gap: 10px;
-}
-
-/* FINAL ASSESSMENT */
-
-.assessment-intro {
-    background: #F0F5F7;
-    padding: 18px;
-    border-radius: 8px;
-    margin-bottom: 25px;
-}
-
-.assessment-question {
-    border-bottom: 1px solid #E3E7EC;
-    padding: 20px 0;
-}
-
-.assessment-question:last-child {
-    border-bottom: none;
-}
-
-.assessment-question h3 {
-    margin: 0 0 13px;
-}
-
-.assessment-results {
-    display: none;
-    margin-top: 25px;
-    padding: 25px;
-    border-radius: 9px;
-    background: #EDF4F5;
-}
-
-.assessment-results h3 {
-    margin-top: 0;
-}
-
-.result-score {
-    font-size: 2rem;
-    font-weight: 800;
-    color: var(--primary);
-    margin: 8px 0;
-}
-
-.result-pass {
-    color: var(--success);
-    font-weight: 800;
-}
-
-.result-fail {
-    color: var(--danger);
-    font-weight: 800;
-}
-
-.report-panel {
-    display: none;
-    margin-top: 25px;
-    border: 1px solid #DDE3EA;
-    border-radius: 8px;
-    padding: 22px;
-    background: var(--white);
-}
-
-.report-panel input {
-    width: 100%;
-    padding: 11px;
-    border: 1px solid #C9D1DB;
-    border-radius: 5px;
-    font-family: inherit;
-    font-size: .95rem;
-    margin: 8px 0 15px;
-}
-
-.completion-report {
-    display: none;
-    border: 2px solid var(--primary);
-    padding: 30px;
-    margin-top: 20px;
-    background: var(--white);
-}
-
-.completion-report h2 {
-    text-align: center;
-}
-
-.report-brand {
-    text-align: center;
-    color: var(--primary);
-    font-weight: 800;
-    margin-bottom: 20px;
-}
-
-.report-line {
-    border-bottom: 1px solid #AEB7C3;
-    padding: 10px 0;
-    margin: 10px 0;
-}
-
-.report-footer {
-    margin-top: 25px;
-    text-align: center;
-    color: #667080;
-    font-size: .85rem;
-}
-
-/* FOOTER */
-
-.course-footer {
-    background: var(--dark);
-    color: var(--white);
-    text-align: center;
-    padding: 25px 5%;
-    margin-top: 25px;
-}
-
-.course-footer p {
-    color: #C6CBD4;
-    font-size: .85rem;
-}
-
-.course-footer a {
-    color: #D7E7EA;
-    text-decoration: none;
-}
-
-.course-footer a:hover {
-    color: var(--accent);
-}
-
-/* RESPONSIVE */
-
-@media(max-width: 950px) {
-    .course-layout {
-        grid-template-columns: 1fr;
-    }
-
-    .course-sidebar {
-        position: static;
-    }
-
-    .course-menu {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0,1fr));
-    }
-
-    .sidebar-note {
-        display: none;
-    }
-}
-
-@media(max-width: 650px) {
-    .site-header-inner {
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .brand {
-        text-align: center;
-    }
-
-    .site-nav {
-        justify-content: center;
-        gap: 10px 16px;
-    }
-
-    .site-nav a {
-        font-size: .86rem;
-    }
-
-    .course-layout {
-        padding: 0 12px;
-        margin-top: 15px;
-    }
-
-    .slide {
-        min-height: 0;
-        padding: 25px 20px;
-    }
-
-    .objective-list,
-    .topic-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .course-menu {
-        grid-template-columns: 1fr;
-    }
-
-    .presentation-controls {
-        flex-wrap: wrap;
-    }
-
-    .slide-count {
-        order: -1;
-        width: 100%;
-    }
-
-    .control-group {
-        width: 100%;
-        justify-content: space-between;
-    }
-}
-
-/* PRINT */
-
-@media print {
-    body {
-        background: white;
-    }
-
-    .site-header,
-    .course-banner,
-    .course-sidebar,
-    .presentation-controls,
-    .course-footer,
-    .action-button {
-        display: none !important;
-    }
-
-    .course-layout {
-        display: block;
-        margin: 0;
-        padding: 0;
-    }
-
-    .slide {
-        display: none !important;
-        border: none;
-        box-shadow: none;
-    }
-
-    .completion-report {
-        display: block !important;
-        border: 2px solid #373F51;
-    }
-}
+:root{--bg:#D8DBE2;--secondary:#A9BCD0;--accent:#58A4B0;--primary:#373F51;--dark:#1B1B1E;--white:#fff;--light:#F5F7FA;--success:#24764A;--danger:#A33A3A;--border:#d5dbe3;--shadow:0 8px 24px rgba(27,27,30,.08);--font:'Lato',sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--light);color:var(--primary);font-family:var(--font);line-height:1.6}button,input{font:inherit}button{cursor:pointer}.site-header{background:var(--white);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20}.header-inner{max-width:1440px;margin:auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:12px}.brand-name{font-weight:900;letter-spacing:.01em;color:var(--primary);font-size:1rem}.header-actions{display:flex;align-items:center;gap:12px}.header-actions a{color:var(--primary);text-decoration:none;font-weight:700;font-size:.9rem}.course-shell{max-width:1440px;margin:26px auto;padding:0 20px;display:grid;grid-template-columns:290px minmax(0,1fr);gap:24px}.sidebar{align-self:start;position:sticky;top:88px;background:var(--white);border:1px solid var(--border);border-radius:16px;padding:20px;box-shadow:var(--shadow);max-height:calc(100vh - 110px);overflow:auto}.sidebar h2{font-size:1rem;margin:0 0 4px}.sidebar-intro{font-size:.82rem;color:#687386;margin:0 0 18px}.progress-label{display:flex;justify-content:space-between;font-size:.78rem;font-weight:700;margin-bottom:7px}.progress-track{height:8px;background:#e8edf2;border-radius:99px;overflow:hidden;margin-bottom:20px}.progress-fill{height:100%;width:0;background:var(--accent);transition:width .25s}.nav-group{margin:0 0 15px}.nav-group-title{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:#7a8493;font-weight:900;margin:12px 0 6px}.nav-link{display:flex;width:100%;align-items:flex-start;gap:9px;text-align:left;border:0;background:transparent;padding:9px 10px;border-radius:9px;color:var(--primary);font-size:.88rem;line-height:1.35}.nav-link:hover{background:#eef3f7}.nav-link.active{background:#e5f2f3;color:#205e67;font-weight:900}.nav-link .status{flex:none;width:19px;height:19px;border:1px solid #aeb8c5;border-radius:50%;font-size:.7rem;display:grid;place-items:center;margin-top:1px}.nav-link.done .status{background:var(--success);border-color:var(--success);color:white}.main{min-width:0}.hero{background:linear-gradient(120deg,var(--primary),#52677e);color:white;border-radius:18px;padding:34px;box-shadow:var(--shadow);margin-bottom:20px}.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.72rem;font-weight:900;color:#cfe6e8}.hero h1{font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.12;margin:10px 0}.hero p{max-width:780px;color:#edf2f6;margin:0}.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.meta-pill{border:1px solid rgba(255,255,255,.28);padding:6px 11px;border-radius:99px;font-size:.78rem}.panel{background:white;border:1px solid var(--border);border-radius:16px;padding:clamp(20px,3vw,34px);box-shadow:var(--shadow);margin-bottom:20px}.panel h2{font-size:1.55rem;line-height:1.25;margin:4px 0 12px;color:var(--dark)}.panel h3{font-size:1.1rem;color:var(--primary);margin:22px 0 8px}.panel p{margin:8px 0}.section-kicker{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:#68808d;font-weight:900}.learning-objectives{background:#f1f5f8;border-left:4px solid var(--accent);padding:14px 18px;border-radius:8px;margin:18px 0}.learning-objectives ul{margin:8px 0 0;padding-left:20px}.framework-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}.framework-card{background:#f4f7fa;border:1px solid var(--border);border-radius:12px;padding:14px}.framework-card strong{display:block;color:var(--primary);margin-bottom:4px}.framework-card span{font-size:.82rem;color:#637083}.lesson-block{padding:17px 0;border-bottom:1px solid #e7ebef}.lesson-block:last-child{border-bottom:0}.callout{padding:15px 17px;border-radius:10px;background:#edf5f6;border:1px solid #d5e9eb;margin:16px 0}.callout strong{color:#205e67}.notice{font-size:.82rem;color:#667386;background:#f4f6f8;padding:12px 14px;border-radius:9px}.interaction{border:1px solid #cbd6df;border-radius:14px;padding:20px;margin:20px 0;background:#fbfcfd}.interaction-header{display:flex;align-items:center;gap:10px;margin-bottom:12px}.interaction-tag{font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;font-weight:900;color:#246c75;background:#e4f2f3;border-radius:99px;padding:5px 9px}.interaction h3{margin:0;font-size:1.15rem}.sim-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}.data-card{background:white;border:1px solid var(--border);border-radius:10px;padding:13px}.data-card small{display:block;color:#738094;font-size:.72rem;text-transform:uppercase;font-weight:900;letter-spacing:.05em}.data-card strong{font-size:1rem}.flip-card{position:relative;display:flex;flex-direction:column;justify-content:center;gap:8px;min-height:132px;width:100%;padding:17px;text-align:left;background:#fff;border:2px solid #9eb6c5;border-radius:12px;color:var(--primary);box-shadow:0 3px 8px rgba(27,27,30,.06);transition:border-color .18s,background .18s,transform .18s}.flip-card:hover{border-color:var(--accent);transform:translateY(-2px)}.flip-card:focus{outline:3px solid #8ac7ce;outline-offset:2px}.flip-card .flip-front{display:flex;flex-direction:column;gap:7px}.flip-card .flip-title{font-size:1.08rem;font-weight:900}.flip-card .flip-hint{font-size:.82rem;font-weight:700;color:#246c75}.flip-card .flip-back{display:none;padding-top:10px;border-top:1px solid #dce4eb;font-size:.92rem;line-height:1.45}.flip-card.revealed{background:#edf7f8;border-color:#58A4B0}.flip-card.revealed .flip-back{display:block}.flip-card.revealed .flip-hint{display:none}.choice-list{display:grid;gap:9px;margin:12px 0}.choice{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--border);padding:11px 12px;border-radius:9px;background:white;cursor:pointer}.choice:hover{border-color:var(--accent)}.choice input{margin-top:5px;accent-color:var(--accent)}.action-btn,.secondary-btn,.quiet-btn{border:0;border-radius:9px;padding:11px 16px;font-weight:900}.action-btn{background:var(--primary);color:white}.action-btn:hover{background:#263143}.secondary-btn{background:var(--accent);color:#102d32}.quiet-btn{background:#e9edf1;color:var(--primary)}.action-btn:focus,.secondary-btn:focus,.quiet-btn:focus,.nav-link:focus{outline:3px solid #8ac7ce;outline-offset:2px}.feedback{margin-top:12px;padding:12px 14px;border-radius:9px;display:none}.feedback.show{display:block}.feedback.good{background:#e8f5ed;color:#205c39;border:1px solid #b9dec7}.feedback.try{background:#fff4e7;color:#76501b;border:1px solid #f0d7ac}.game-board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:14px 0}.game-item{border:1px solid var(--border);background:white;border-radius:9px;padding:12px;text-align:left;color:var(--primary);font-weight:700;min-height:54px}.game-item.selected{border:2px solid var(--accent);background:#edf7f8}.game-item.matched{background:#e8f5ed;border-color:#9bc9aa;color:#205c39}.game-controls{display:flex;gap:9px;flex-wrap:wrap}.game-column{background:#f6f8fa;border:1px solid #dce3e9;border-radius:10px;padding:10px}.game-column .game-item{width:100%;margin:4px 0;min-height:64px}.workspace-guide{background:#fff8e8;border:1px solid #ead7a8;border-left:4px solid #c89b42;border-radius:8px;padding:12px 14px;margin:0 0 13px;font-size:.84rem;color:#51452e}.workspace-guide strong{display:block;color:#57421b;margin-bottom:4px}.workspace-guide ul{margin:5px 0 0;padding-left:19px}.workspace-guide li{margin:3px 0}.check-question{border-top:1px solid #e7ebef;padding:15px 0}.check-question:first-child{border-top:0}.check-question p{font-weight:900;margin:0 0 8px}.nav-footer{display:flex;justify-content:space-between;gap:12px;margin:18px 0 36px}.nav-footer button{min-width:120px}.assessment-question{border-bottom:1px solid #e7ebef;padding:16px 0}.assessment-question p{font-weight:900;margin:0 0 8px}.result-card{background:#f2f6f8;border-radius:12px;padding:18px;margin:18px 0}.result-score{font-size:2rem;font-weight:900;color:var(--primary)}.hidden{display:none!important}.footer{text-align:center;padding:26px;color:#667386;font-size:.8rem}
+.sample-document{background:#fff;border:1px solid #c8d2dc;border-radius:10px;margin:15px 0;padding:20px;box-shadow:0 3px 10px rgba(27,27,30,.05);color:#26384b}.document-brand{display:flex;justify-content:space-between;gap:12px;border-bottom:2px solid #26384b;padding-bottom:12px;margin-bottom:14px}.document-brand strong{font-size:1rem}.document-label{font-size:.7rem;font-weight:900;letter-spacing:.09em;text-transform:uppercase;color:#607487}.document-title{font-size:1.15rem;font-weight:900;margin:8px 0}.document-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.document-meta div{background:#f3f6f8;padding:9px;border-radius:6px}.document-meta small{display:block;color:#68788a;text-transform:uppercase;font-size:.67rem;font-weight:900}.document-meta strong{font-size:.88rem}.document-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.85rem}.document-table th,.document-table td{padding:9px;border:1px solid #d9e0e6;text-align:left;vertical-align:top}.document-table th{background:#edf2f6}.document-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.document-tabs button{border:1px solid #b9c9d6;background:#fff;color:#26384b;border-radius:8px;padding:9px 12px;font-weight:900}.document-tabs button.active{background:#26384b;color:#fff}.document-task{background:#fff8e8;border-left:4px solid #c89b42;padding:12px 14px;border-radius:7px;margin:12px 0;font-size:.88rem}.workspace{border:1px solid #cbd6df;border-radius:12px;overflow:hidden;background:#f4f7fa;margin:16px 0}
+.workspace-top{background:#26384b;color:#fff;padding:13px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.workspace-top strong{font-size:.92rem;letter-spacing:.02em}.workspace-top span{font-size:.72rem;color:#d5e2ed}
+.workspace-body{display:grid;grid-template-columns:190px minmax(0,1fr);min-height:280px}
+.workspace-nav{background:#e8edf2;padding:12px;border-right:1px solid #d5dde5}
+.workspace-nav button{width:100%;text-align:left;border:1px solid transparent;background:transparent;padding:10px;border-radius:7px;margin:2px 0;color:#34475b;font-weight:800;font-size:.82rem}
+.workspace-nav button.active,.workspace-nav button:hover{background:#fff;border-color:#b9c9d6;color:#205e67}
+.workspace-content{padding:16px;min-width:0;background:#fff}
+.workspace-content h4{margin:0 0 12px;color:#26384b;font-size:1rem}
+.workspace-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.workspace-field{border:1px solid #dce3e9;border-radius:8px;padding:10px;background:#fbfcfd;min-width:0}
+.workspace-field small{display:block;text-transform:uppercase;letter-spacing:.06em;font-size:.66rem;font-weight:900;color:#718093;margin-bottom:3px}
+.workspace-field strong{font-size:.9rem;overflow-wrap:anywhere}
+.workspace-table{width:100%;border-collapse:collapse;font-size:.82rem;margin:10px 0}
+.workspace-table th,.workspace-table td{text-align:left;padding:9px;border-bottom:1px solid #e4e9ee;vertical-align:top}
+.workspace-table th{background:#f1f5f8;color:#526174;font-size:.7rem;text-transform:uppercase;letter-spacing:.04em}
+.workspace-action{border:1px solid #9bb5c5;background:#edf5f7;color:#234c5b;border-radius:7px;padding:8px 10px;font-weight:800;font-size:.78rem;margin:3px;cursor:pointer}
+.workspace-action.active{background:#245f6a;color:#fff;border-color:#245f6a}
+.workspace-note{background:#eef5f7;border-left:3px solid #58A4B0;padding:10px 12px;border-radius:5px;font-size:.8rem;margin-top:12px}
+.term-label{display:block;font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;font-weight:900;color:#205e67;background:#e4f2f3;border:1px solid #b9dadd;border-radius:7px;padding:9px 11px;margin:4px 0 8px}
+.definition-label{display:block;font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;font-weight:900;color:#35465c;background:#e9eef4;border:1px solid #cbd6e2;border-radius:7px;padding:9px 11px;margin:4px 0 8px}
+@media(max-width:650px){.workspace-body{grid-template-columns:1fr}.workspace-nav{border-right:0;border-bottom:1px solid #d5dde5;display:flex;flex-wrap:wrap;gap:4px}.workspace-nav button{width:auto;flex:1 1 120px}.workspace-grid{grid-template-columns:1fr}}
+.print-only{display:none}
+@media(max-width:900px){.course-shell{grid-template-columns:1fr}.sidebar{position:relative;top:auto;max-height:none}.framework-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nav-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}}
+@media(max-width:560px){.header-inner{padding:12px 15px}.brand-name{font-size:.92rem}.course-shell{padding:0 12px;margin:14px auto}.hero{padding:24px 20px}.framework-grid,.sim-grid,.game-board{grid-template-columns:1fr}.panel{padding:19px}.nav-footer button{min-width:0;flex:1}.header-actions a{font-size:.8rem}}
+@media print{.site-header,.sidebar,.nav-footer,.header-actions,.no-print{display:none!important}.course-shell{display:block;margin:0;padding:0}.main{width:100%}.panel,.hero{box-shadow:none;break-inside:avoid}.hero{background:#e9eef3;color:#1b1b1e}.hero p,.eyebrow{color:#373f51}.print-only{display:block}body{background:white}}
 </style>
 </head>
-
 <body>
-
-<!-- WEBSITE NAVIGATION -->
-
 <header class="site-header">
-    <div class="site-header-inner">
-        <a href="index.html" class="brand">
-            <span class="brand-name">SHARENMA</span>
-            <span class="brand-tagline">Learning Technologies</span>
-        </a>
-
-        <nav class="site-nav" aria-label="Main navigation">
-            <a href="index.html">Home</a>
-            <a href="about.html">About Us</a>
-            <a href="what-we-offer.html">What We Offer</a>
-            <a href="tpa-foundations-mini-course.html" class="active" aria-current="page">Mini Course</a>
-            <a href="contact.html">Contact</a>
-        </nav>
+  <div class="header-inner">
+    <div class="brand">
+      <span class="brand-name">SHARENMA Learning Technologies</span>
     </div>
+    <div class="header-actions">
+      <a href="index.html">Return to SHARENMA</a>
+    </div>
+  </div>
 </header>
 
-<!-- COURSE BANNER -->
+<div class="course-shell">
+  <aside class="sidebar" aria-label="Course navigation">
+    <h2>Course contents</h2>
+    <p class="sidebar-intro">Move through each module, explore its lesson activities, and complete one knowledge check at the end of the module.</p>
+    <div class="progress-label"><span>Course completion</span><span id="progressText">0%</span></div>
+    <div class="progress-track" role="progressbar" aria-label="Course completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar"><div class="progress-fill" id="progressFill"></div></div>
+    <div id="courseNav"></div>
+    <button class="quiet-btn" style="width:100%;margin-top:12px" onclick="resetCourse()">Reset course activity</button>
+  </aside>
 
-<section class="course-banner">
-    <div class="course-banner-inner">
-        <div class="course-eyebrow">SHARENMA Learning Technologies · Free Mini Course</div>
-        <h1>Introduction to Third-Party Administration</h1>
-        <p>
-            Explore the role of third-party administrators in healthcare benefits,
-            claims operations, and customer service through five learning modules.
-        </p>
+  <main class="main" id="mainContent">
+    <section class="hero">
+      <div class="eyebrow">SHARENMA Healthcare TPA Learning Environment</div>
+      <h1>Introduction to Healthcare Third-Party Administration</h1>
+      <p>A foundational learning experience designed to help learners understand the healthcare TPA industry, health plan concepts, claims administration, terminology, and workplace responsibilities before entering client-specific systems training.</p>
+      <div class="hero-meta"><span class="meta-pill">5 learning modules</span><span class="meta-pill">Self-paced</span><span class="meta-pill">Interactive practice</span><span class="meta-pill">Final assessment</span></div>
+    </section>
+    <div id="contentArea"></div>
+    <div class="nav-footer no-print">
+      <button class="quiet-btn" id="backBtn" onclick="goBack()">Back</button>
+      <button class="action-btn" id="nextBtn" onclick="goNext()">Next</button>
     </div>
-</section>
-
-<div class="course-layout">
-
-    <!-- COURSE SIDEBAR -->
-
-    <aside class="course-sidebar">
-        <div class="sidebar-heading">Course Navigation</div>
-
-        <div class="sidebar-progress">
-            <div class="sidebar-progress-fill" id="progressFill"></div>
-        </div>
-
-        <span class="progress-label" id="progressLabel">0 of 6 learning milestones completed</span>
-
-        <div class="course-menu" id="courseMenu">
-            <button type="button" class="active" data-target="overview">Course Overview</button>
-            <button type="button" data-target="module1">Module 1: Understanding TPAs</button>
-            <button type="button" data-target="module2">Module 2: Self-Funded Plans</button>
-            <button type="button" data-target="module3">Module 3: Health Plans</button>
-            <button type="button" data-target="module4">Module 4: Claims & Revenue Cycle</button>
-            <button type="button" data-target="module5">Module 5: Customer Service</button>
-            <hr class="menu-divider">
-            <button type="button" data-target="assessment">Final Assessment</button>
-        </div>
-
-        <div class="sidebar-note">
-            Move through the presentation using the Back and Next buttons.
-            Each module contains two topic slides, a practical activity,
-            and a knowledge check at the end.
-        </div>
-    </aside>
-
-    <!-- PRESENTATION -->
-
-    <main class="presentation">
-
-        <!-- OVERVIEW -->
-
-        <section class="slide active" data-id="overview" data-section="overview">
-            <div class="slide-label">Course Overview</div>
-            <h2>Welcome to Third-Party Administration</h2>
-
-            <p class="lead">
-                Third-party administrators play an important role in the
-                administration of employer-sponsored health benefit plans.
-                Understanding their responsibilities provides a foundation
-                for working in the healthcare administration environment.
-            </p>
-
-            <p>
-                This mini-course introduces the purpose of third-party
-                administration, the structure of self-funded health plans,
-                common health plan arrangements, claims and revenue cycle
-                operations, and customer service responsibilities.
-            </p>
-
-            <div class="learning-box">
-                <strong>How this course is organized</strong>
-                <p>
-                    The course is presented in five modules. Each module
-                    contains two individual topic slides, a practical learning
-                    activity, and a knowledge check at the end of the module.
-                    A final assessment follows the fifth module.
-                </p>
-            </div>
-
-            <h3>Learning Objectives</h3>
-
-            <div class="objective-list">
-                <div class="objective-item">
-                    <strong>Module 1</strong>
-                    Explain the purpose and responsibilities of a TPA.
-                </div>
-                <div class="objective-item">
-                    <strong>Module 2</strong>
-                    Describe the basic structure of self-funded health plans.
-                </div>
-                <div class="objective-item">
-                    <strong>Module 3</strong>
-                    Identify common health plan types and benefit concepts.
-                </div>
-                <div class="objective-item">
-                    <strong>Module 4</strong>
-                    Describe the claims process and revenue cycle connection.
-                </div>
-                <div class="objective-item">
-                    <strong>Module 5</strong>
-                    Recognize effective TPA customer service practices.
-                </div>
-            </div>
-
-            <div class="learning-box">
-                <strong>Final Assessment</strong>
-                <p>
-                    At the end of the course, complete a 15-question final
-                    assessment. A score of 80% or higher is required to pass.
-                    You may retake the assessment if needed.
-                </p>
-            </div>
-
-            <h3>Let's Get Started</h3>
-            <p>
-                Select Next to begin Understanding Third-Party Administrators.
-            </p>
-        </section>
-
-        <!-- MODULE 1: TOPIC 1 -->
-
-        <section class="slide" data-id="module1" data-section="module1">
-            <div class="slide-label">Module 1 · Understanding Third-Party Administrators</div>
-            <h2>The Role of a Third-Party Administrator</h2>
-
-            <p class="lead">
-                A third-party administrator, commonly called a TPA, is an
-                organization that performs administrative services for a
-                health benefit plan or another organization.
-            </p>
-
-            <p>
-                In employer-sponsored health benefits, a TPA often supports
-                self-funded employers by performing essential administrative
-                functions. The employer or plan sponsor generally retains
-                responsibility for funding the plan's benefits, while the
-                TPA manages designated administrative operations.
-            </p>
-
-            <h3>Common TPA Responsibilities</h3>
-
-            <ul>
-                <li>Processing and adjudicating healthcare claims according to plan provisions.</li>
-                <li>Maintaining eligibility and enrollment information.</li>
-                <li>Providing customer service to members, providers, and employer representatives.</li>
-                <li>Supporting provider network access through contracted network arrangements.</li>
-                <li>Preparing reports and administrative information for plan sponsors.</li>
-                <li>Coordinating administrative activities with other benefit partners.</li>
-            </ul>
-
-            <div class="learning-box">
-                <strong>Important distinction</strong>
-                <p>
-                    A TPA generally administers the plan according to its
-                    contractual responsibilities. It does not automatically
-                    assume the employer's responsibility for funding the
-                    benefits or making all plan design decisions.
-                </p>
-            </div>
-
-            <h3>Why the TPA Role Matters</h3>
-
-            <p>
-                TPAs help organize the administrative work required to operate
-                a health benefit plan. Their services can support accurate
-                claims handling, access to benefit information, consistent
-                communication, and efficient plan operations.
-            </p>
-        </section>
-
-        <!-- MODULE 1: TOPIC 2 AND ACTIVITY -->
-
-        <section class="slide" data-id="module1" data-section="module1">
-            <div class="slide-label">Module 1 · Understanding Third-Party Administrators</div>
-            <h2>The TPA Relationship</h2>
-
-            <p class="lead">
-                A TPA works within a broader benefits environment. Its work
-                often involves communication and coordination among several
-                participants.
-            </p>
-
-            <div class="topic-grid">
-                <div class="topic-card">
-                    <h3>Employer / Plan Sponsor</h3>
-                    <p>
-                        Establishes the plan, determines plan design, and
-                        generally funds benefits under a self-funded arrangement.
-                    </p>
-                </div>
-                <div class="topic-card">
-                    <h3>TPA</h3>
-                    <p>
-                        Performs contracted administrative functions such as
-                        claims processing, eligibility administration, and service.
-                    </p>
-                </div>
-                <div class="topic-card">
-                    <h3>Members</h3>
-                    <p>
-                        Employees and eligible dependents who receive coverage
-                        under the health benefit plan.
-                    </p>
-                </div>
-                <div class="topic-card">
-                    <h3>Healthcare Providers</h3>
-                    <p>
-                        Deliver healthcare services and submit claims for
-                        covered services.
-                    </p>
-                </div>
-            </div>
-
-            <h3>Working Together</h3>
-
-            <p>
-                Each participant has a different role. The employer establishes
-                the plan and generally funds its benefits. The TPA carries out
-                administrative responsibilities. Members use available benefits,
-                and healthcare providers deliver services and submit claims.
-            </p>
-
-            <div class="learning-box">
-                <strong>Practical Application</strong>
-                <p>
-                    Understanding these relationships helps TPA employees
-                    identify who is responsible for a particular question
-                    or request and where an issue should be directed.
-                </p>
-            </div>
-
-            <h3>Practical Activity: Identify the TPA's Role</h3>
-
-            <div class="activity-prompt">
-                <p>
-                    An employer sponsors a self-funded health plan. The employer
-                    hires a TPA to process claims, maintain eligibility records,
-                    and answer member questions.
-                </p>
-                <p>
-                    In your own words, explain which responsibilities belong
-                    to the TPA and which responsibility remains with the employer.
-                </p>
-                <textarea id="activity-1" placeholder="Enter your response here..."></textarea>
-                <button class="action-button" type="button" onclick="saveActivity(1)">Save Activity Response</button>
-                <div class="activity-status" id="activity-status-1"></div>
-            </div>
-        </section>
-
-        <!-- MODULE 1: KNOWLEDGE CHECK -->
-
-        <section class="slide" data-id="module1" data-section="module1">
-            <div class="slide-label">Module 1 · Knowledge Check</div>
-            <h2>Module 1 Knowledge Check</h2>
-            <p>
-                Review the two topic slides and practical activity before
-                answering these questions.
-            </p>
-            <div id="module-check-1"></div>
-            <button class="action-button" type="button" onclick="submitModuleCheck(1)">Submit Knowledge Check</button>
-            <div class="check-result" id="module-result-1"></div>
-        </section>
-
-        <!-- MODULE 2: TOPIC 1 -->
-
-        <section class="slide" data-id="module2" data-section="module2">
-            <div class="slide-label">Module 2 · Understanding Self-Funded Health Plans</div>
-            <h2>How Self-Funded Plans Work</h2>
-
-            <p class="lead">
-                Self-funded health plans are arrangements in which an employer
-                assumes the financial responsibility for paying covered
-                healthcare claims, rather than purchasing a traditional
-                fully insured health plan.
-            </p>
-
-            <p>
-                In a self-funded arrangement, the employer or plan sponsor
-                establishes a health benefit plan and pays covered claims
-                from its own assets or designated plan funds. The employer
-                may contract with a TPA to administer the plan.
-            </p>
-
-            <p>
-                The amount paid for claims can vary based on the healthcare
-                services members use. This means the employer's actual
-                healthcare costs are influenced by plan utilization and
-                the cost of covered services.
-            </p>
-
-            <h3>Key Participants</h3>
-
-            <ul>
-                <li><strong>Employer:</strong> Sponsors and generally funds the plan.</li>
-                <li><strong>TPA:</strong> Performs contracted administrative functions.</li>
-                <li><strong>Stop-loss insurer:</strong> May provide financial protection to the employer under a separate insurance contract.</li>
-                <li><strong>Provider network:</strong> May provide access to contracted healthcare providers and negotiated rates.</li>
-                <li><strong>Members:</strong> Use the benefits available under the plan.</li>
-            </ul>
-
-            <div class="learning-box">
-                <strong>Understanding the arrangement</strong>
-                <p>
-                    The employer generally retains the financial responsibility
-                    for covered claims, while a TPA can handle the administrative
-                    processes that support the plan.
-                </p>
-            </div>
-        </section>
-
-        <!-- MODULE 2: TOPIC 2 AND ACTIVITY -->
-
-        <section class="slide" data-id="module2" data-section="module2">
-            <div class="slide-label">Module 2 · Understanding Self-Funded Health Plans</div>
-            <h2>Plan Funding and Administration</h2>
-
-            <p class="lead">
-                Funding and administration are separate functions. The
-                employer may retain financial responsibility while assigning
-                administrative work to a TPA.
-            </p>
-
-            <div class="topic-grid">
-                <div class="topic-card">
-                    <h3>Plan Funding</h3>
-                    <p>
-                        The employer pays covered claims under the terms
-                        of the plan.
-                    </p>
-                </div>
-                <div class="topic-card">
-                    <h3>Plan Administration</h3>
-                    <p>
-                        The TPA performs contracted services to support
-                        daily plan operations.
-                    </p>
-                </div>
-            </div>
-
-            <h3>Stop-Loss Coverage</h3>
-
-            <p>
-                Employers with self-funded plans may purchase stop-loss
-                insurance to help protect against specified high claims
-                or aggregate claim costs.
-            </p>
-
-            <p>
-                Stop-loss insurance is generally a separate contract between
-                the employer and the stop-loss insurer. It does not turn the
-                employer's self-funded plan into a fully insured plan.
-            </p>
-
-            <h3>Other Plan Expenses</h3>
-
-            <p>
-                Administrative fees, claims funding, stop-loss premiums,
-                network arrangements, and other vendor expenses may all be
-                part of the employer's overall health plan costs.
-            </p>
-
-            <div class="learning-box">
-                <strong>Remember</strong>
-                <p>
-                    The employer's funding responsibility and the TPA's
-                    administrative responsibilities are related, but they
-                    are not the same function.
-                </p>
-            </div>
-
-            <h3>Practical Activity: Funding or Administration?</h3>
-
-            <div class="activity-prompt">
-                <p>Consider the following responsibilities:</p>
-                <ul>
-                    <li>Paying covered claims under the plan.</li>
-                    <li>Processing claims according to plan provisions.</li>
-                    <li>Maintaining member eligibility records.</li>
-                    <li>Purchasing stop-loss coverage.</li>
-                </ul>
-                <p>
-                    Identify which responsibilities are generally associated
-                    with employer funding decisions and which are commonly
-                    performed as administrative services.
-                </p>
-                <textarea id="activity-2" placeholder="Enter your response here..."></textarea>
-                <button class="action-button" type="button" onclick="saveActivity(2)">Save Activity Response</button>
-                <div class="activity-status" id="activity-status-2"></div>
-            </div>
-        </section>
-
-        <!-- MODULE 2: KNOWLEDGE CHECK -->
-
-        <section class="slide" data-id="module2" data-section="module2">
-            <div class="slide-label">Module 2 · Knowledge Check</div>
-            <h2>Module 2 Knowledge Check</h2>
-            <p>Answer the questions based on the concepts covered in this module.</p>
-            <div id="module-check-2"></div>
-            <button class="action-button" type="button" onclick="submitModuleCheck(2)">Submit Knowledge Check</button>
-            <div class="check-result" id="module-result-2"></div>
-        </section>
-
-        <!-- MODULE 3: TOPIC 1 -->
-
-        <section class="slide" data-id="module3" data-section="module3">
-            <div class="slide-label">Module 3 · Health Insurance Benefits and Plans</div>
-            <h2>Common Health Plan Arrangements</h2>
-
-            <p class="lead">
-                Health plans can be structured in different ways. The plan
-                arrangement may influence how members access providers,
-                how services are covered, and how costs are shared.
-            </p>
-
-            <div class="topic-grid">
-                <div class="topic-card">
-                    <h3>HMO</h3>
-                    <p>
-                        A Health Maintenance Organization generally uses a
-                        defined provider network and may require members to
-                        select a primary care provider and obtain referrals
-                        for certain services.
-                    </p>
-                </div>
-                <div class="topic-card">
-                    <h3>PPO</h3>
-                    <p>
-                        A Preferred Provider Organization generally provides
-                        access to a network of preferred providers and may
-                        offer out-of-network benefits at a different cost.
-                    </p>
-                </div>
-                <div class="topic-card">
-                    <h3>POS</h3>
-                    <p>
-                        A Point of Service plan combines certain features
-                        of HMO and PPO arrangements.
-                    </p>
-                </div>
-                <div class="topic-card">
-                    <h3>HDHP</h3>
-                    <p>
-                        A High Deductible Health Plan has a deductible that
-                        meets applicable requirements. Some HDHPs are paired
-                        with Health Savings Accounts.
-                    </p>
-                </div>
-            </div>
-
-            <div class="learning-box">
-                <strong>Why plan types matter</strong>
-                <p>
-                    Understanding the structure of a health plan helps
-                    administrative staff interpret benefit information
-                    and respond to member and provider questions.
-                </p>
-            </div>
-        </section>
-
-        <!-- MODULE 3: TOPIC 2 AND ACTIVITY -->
-
-        <section class="slide" data-id="module3" data-section="module3">
-            <div class="slide-label">Module 3 · Health Insurance Benefits and Plans</div>
-            <h2>Understanding Benefit Terms</h2>
-
-            <p class="lead">
-                TPA employees regularly encounter benefit terminology when
-                reviewing claims, explaining member responsibilities, and
-                responding to questions.
-            </p>
-
-            <ul>
-                <li><strong>Premium:</strong> The amount paid for insurance coverage. In a self-funded plan, the employer's funding structure is different from a traditional insurance premium.</li>
-                <li><strong>Deductible:</strong> The amount a member may need to pay for covered services before the plan begins paying according to its terms.</li>
-                <li><strong>Copayment:</strong> A fixed amount a member pays for a covered service.</li>
-                <li><strong>Coinsurance:</strong> A percentage of the allowed amount that the member may owe for a covered service.</li>
-                <li><strong>Out-of-pocket maximum:</strong> A limit on certain covered cost-sharing expenses during a plan period, subject to plan terms and applicable law.</li>
-                <li><strong>Exclusion:</strong> A service or item that is not covered under the plan.</li>
-            </ul>
-
-            <div class="learning-box">
-                <strong>Why benefit terminology matters</strong>
-                <p>
-                    Understanding these terms helps administrative staff
-                    interpret plan provisions, review claims accurately,
-                    and communicate member cost responsibilities clearly.
-                </p>
-            </div>
-
-            <h3>Practical Activity: Explain the Benefit</h3>
-
-            <div class="activity-prompt">
-                <p>
-                    A member has a $1,500 deductible and has paid $1,000
-                    toward that deductible. The member receives another
-                    covered service that applies to the deductible.
-                </p>
-                <p>
-                    Explain what the deductible represents and how the
-                    remaining deductible amount may affect the member.
-                    Remember that the exact payment depends on the plan's
-                    provisions and the service received.
-                </p>
-                <textarea id="activity-3" placeholder="Enter your response here..."></textarea>
-                <button class="action-button" type="button" onclick="saveActivity(3)">Save Activity Response</button>
-                <div class="activity-status" id="activity-status-3"></div>
-            </div>
-        </section>
-
-        <!-- MODULE 3: KNOWLEDGE CHECK -->
-
-        <section class="slide" data-id="module3" data-section="module3">
-            <div class="slide-label">Module 3 · Knowledge Check</div>
-            <h2>Module 3 Knowledge Check</h2>
-            <p>Answer the questions based on this module's topics.</p>
-            <div id="module-check-3"></div>
-            <button class="action-button" type="button" onclick="submitModuleCheck(3)">Submit Knowledge Check</button>
-            <div class="check-result" id="module-result-3"></div>
-        </section>
-
-        <!-- MODULE 4: TOPIC 1 -->
-
-        <section class="slide" data-id="module4" data-section="module4">
-            <div class="slide-label">Module 4 · Healthcare Claims and Revenue Cycle Management</div>
-            <h2>The Healthcare Claims Process</h2>
-
-            <p class="lead">
-                Claims administration is one of the central functions
-                performed by many TPAs. Accurate claim processing supports
-                plan administration, provider reimbursement, and member service.
-            </p>
-
-            <p>
-                A healthcare claim is a request for payment submitted by a
-                healthcare provider or, in some situations, a member.
-                The claim contains information about the services provided,
-                the patient, the provider, and the charges.
-            </p>
-
-            <h3>Typical Claims Workflow</h3>
-
-            <ol>
-                <li><strong>Claim submission:</strong> A provider or member submits claim information.</li>
-                <li><strong>Claim intake:</strong> The claim is received and entered into the processing system.</li>
-                <li><strong>Eligibility verification:</strong> Coverage and member eligibility are reviewed for the relevant service date.</li>
-                <li><strong>Claim review:</strong> Information is evaluated against applicable plan provisions, coding, and processing rules.</li>
-                <li><strong>Adjudication:</strong> The claim is processed to determine the plan's payment responsibility and member cost-sharing.</li>
-                <li><strong>Payment and communication:</strong> Payment or other disposition is issued, and the appropriate explanation is provided.</li>
-            </ol>
-
-            <div class="learning-box">
-                <strong>Claim adjudication</strong>
-                <p>
-                    Adjudication is the process of evaluating a claim under
-                    the applicable plan provisions and processing rules to
-                    determine how the claim should be handled.
-                </p>
-            </div>
-        </section>
-
-        <!-- MODULE 4: TOPIC 2 AND ACTIVITY -->
-
-        <section class="slide" data-id="module4" data-section="module4">
-            <div class="slide-label">Module 4 · Healthcare Claims and Revenue Cycle Management</div>
-            <h2>Revenue Cycle and Claims Administration</h2>
-
-            <p class="lead">
-                Revenue cycle management refers to the financial and
-                administrative processes associated with healthcare services,
-                from patient registration and service delivery through billing,
-                payment, and account resolution.
-            </p>
-
-            <p>
-                TPAs interact with parts of the revenue cycle through claim
-                receipt, claim review, payment administration, explanation
-                of benefits, and communication with providers and members.
-            </p>
-
-            <h3>Important Claims Documents</h3>
-
-            <div class="topic-grid">
-                <div class="topic-card">
-                    <h3>CMS-1500</h3>
-                    <p>
-                        A standard paper claim form commonly used for
-                        professional healthcare services.
-                    </p>
-                </div>
-                <div class="topic-card">
-                    <h3>UB-04 / CMS-1450</h3>
-                    <p>
-                        A standard paper claim form commonly used by
-                        institutional providers.
-                    </p>
-                </div>
-                <div class="topic-card">
-                    <h3>Explanation of Benefits</h3>
-                    <p>
-                        A document that explains how a claim was processed
-                        and identifies the plan payment and member responsibility.
-                    </p>
-                </div>
-                <div class="topic-card">
-                    <h3>Remittance Advice</h3>
-                    <p>
-                        Provides payment and adjustment information to
-                        providers regarding submitted claims.
-                    </p>
-                </div>
-            </div>
-
-            <div class="learning-box">
-                <strong>Accuracy and documentation</strong>
-                <p>
-                    Claims staff must follow applicable procedures, maintain
-                    appropriate documentation, and protect sensitive member
-                    information throughout the process.
-                </p>
-            </div>
-
-            <h3>Practical Activity: Follow the Claim</h3>
-
-            <div class="activity-prompt">
-                <p>
-                    A provider submits a claim for a member who received
-                    healthcare services. The claim enters the TPA's system.
-                    During review, the member's eligibility information
-                    requires verification.
-                </p>
-                <p>
-                    Describe why eligibility should be reviewed before
-                    the claim is finalized and identify at least two
-                    additional steps that may occur during claim processing.
-                </p>
-                <textarea id="activity-4" placeholder="Enter your response here..."></textarea>
-                <button class="action-button" type="button" onclick="saveActivity(4)">Save Activity Response</button>
-                <div class="activity-status" id="activity-status-4"></div>
-            </div>
-        </section>
-
-        <!-- MODULE 4: KNOWLEDGE CHECK -->
-
-        <section class="slide" data-id="module4" data-section="module4">
-            <div class="slide-label">Module 4 · Knowledge Check</div>
-            <h2>Module 4 Knowledge Check</h2>
-            <p>Review the claims and revenue cycle topics before responding.</p>
-            <div id="module-check-4"></div>
-            <button class="action-button" type="button" onclick="submitModuleCheck(4)">Submit Knowledge Check</button>
-            <div class="check-result" id="module-result-4"></div>
-        </section>
-
-        <!-- MODULE 5: TOPIC 1 -->
-
-        <section class="slide" data-id="module5" data-section="module5">
-            <div class="slide-label">Module 5 · TPA Customer Service Operations</div>
-            <h2>Serving Members and Providers</h2>
-
-            <p class="lead">
-                Customer service is an essential part of TPA operations.
-                Members, providers, and employer representatives rely on
-                accurate information, professional communication, and
-                timely assistance.
-            </p>
-
-            <p>
-                TPA customer service representatives may receive questions
-                about eligibility, benefits, claims, provider networks,
-                payment status, and plan procedures.
-            </p>
-
-            <h3>Effective Service Practices</h3>
-
-            <ul>
-                <li>Listen carefully and identify the reason for the inquiry.</li>
-                <li>Verify the caller's identity and authorization before discussing protected information.</li>
-                <li>Review available records and applicable plan information.</li>
-                <li>Provide accurate explanations using clear language.</li>
-                <li>Document the interaction according to established procedures.</li>
-                <li>Escalate issues when they require additional review or authority.</li>
-            </ul>
-
-            <div class="learning-box">
-                <strong>Professional communication</strong>
-                <p>
-                    Clear, respectful communication helps members and providers
-                    understand available information and the next steps
-                    needed to resolve an inquiry.
-                </p>
-            </div>
-        </section>
-
-        <!-- MODULE 5: TOPIC 2 AND ACTIVITY -->
-
-        <section class="slide" data-id="module5" data-section="module5">
-            <div class="slide-label">Module 5 · TPA Customer Service Operations</div>
-            <h2>Communication, Privacy, and Issue Resolution</h2>
-
-            <p class="lead">
-                Healthcare benefit information can involve sensitive personal
-                and financial details. TPA employees must follow applicable
-                privacy and security requirements, including HIPAA where applicable.
-            </p>
-
-            <div class="learning-box">
-                <strong>Protecting member information</strong>
-                <p>
-                    Before disclosing information, employees should follow
-                    established identity verification and authorization
-                    procedures. Access should be limited to information
-                    needed for the employee's assigned responsibilities.
-                </p>
-            </div>
-
-            <h3>Handling Difficult Inquiries</h3>
-
-            <ol>
-                <li>Allow the individual to explain the concern without interruption.</li>
-                <li>Acknowledge the issue professionally.</li>
-                <li>Ask appropriate questions to understand the situation.</li>
-                <li>Review the information available and explain what can be confirmed.</li>
-                <li>Identify the next step, including escalation when necessary.</li>
-                <li>Document the interaction according to organizational policy.</li>
-            </ol>
-
-            <h3>Practical Activity: Respond to a Member Inquiry</h3>
-
-            <div class="activity-prompt">
-                <p>
-                    A member calls because a recent claim was processed
-                    with a higher amount of member responsibility than expected.
-                    The member is frustrated and wants an immediate explanation.
-                </p>
-                <p>
-                    Describe how you would handle the conversation. Include
-                    how you would communicate professionally, review the
-                    claim, protect the member's information, and determine
-                    whether the issue needs escalation.
-                </p>
-                <textarea id="activity-5" placeholder="Enter your response here..."></textarea>
-                <button class="action-button" type="button" onclick="saveActivity(5)">Save Activity Response</button>
-                <div class="activity-status" id="activity-status-5"></div>
-            </div>
-        </section>
-
-        <!-- MODULE 5: KNOWLEDGE CHECK -->
-
-        <section class="slide" data-id="module5" data-section="module5">
-            <div class="slide-label">Module 5 · Knowledge Check</div>
-            <h2>Module 5 Knowledge Check</h2>
-            <p>
-                Answer the questions based on the customer service practices
-                covered in this module.
-            </p>
-            <div id="module-check-5"></div>
-            <button class="action-button" type="button" onclick="submitModuleCheck(5)">Submit Knowledge Check</button>
-            <div class="check-result" id="module-result-5"></div>
-        </section>
-
-        <!-- FINAL ASSESSMENT -->
-
-        <section class="slide" data-id="assessment" data-section="assessment">
-            <div class="slide-label">Course Completion</div>
-            <h2>Final Assessment</h2>
-
-            <div class="assessment-intro">
-                <p>
-                    You have reached the final assessment for
-                    <strong>Introduction to Third-Party Administration</strong>.
-                </p>
-                <p>
-                    The assessment contains 15 questions covering all five
-                    course modules. Select one answer for each question.
-                </p>
-                <p>
-                    <strong>Passing score: 80% (12 out of 15 correct).</strong>
-                </p>
-            </div>
-
-            <form id="finalAssessment">
-                <div id="finalQuestions"></div>
-                <button type="submit" class="action-button">Submit Final Assessment</button>
-            </form>
-
-            <div class="assessment-results" id="assessmentResults">
-                <h3>Assessment Results</h3>
-                <div class="result-score" id="resultScore"></div>
-                <p id="resultMessage"></p>
-                <p id="resultStatus"></p>
-
-                <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;">
-                    <button type="button" class="action-button secondary" onclick="retakeAssessment()">Retake Assessment</button>
-                    <button type="button" class="action-button" id="reportButton" onclick="showReport()" style="display:none;">View Completion Report</button>
-                </div>
-            </div>
-
-            <div class="report-panel" id="reportPanel">
-                <h3>Prepare Your Completion Report</h3>
-                <p>
-                    Enter your name to personalize your course completion report.
-                </p>
-                <label for="learnerName"><strong>Learner Name</strong></label>
-                <input type="text" id="learnerName" placeholder="Enter your full name">
-                <button type="button" class="action-button" onclick="generateReport()">Generate Report</button>
-            </div>
-
-            <div class="completion-report" id="completionReport">
-                <div class="report-brand">
-                    SHARENMA LEARNING TECHNOLOGIES
-                    <p>Building Knowledge. Strengthening Professional Practice.</p>
-                </div>
-
-                <h2>Course Completion Report</h2>
-
-                <p style="text-align:center;margin-bottom:25px;">
-                    Introduction to Third-Party Administration
-                </p>
-
-                <div class="report-line"><strong>Learner Name:</strong> <span id="reportName"></span></div>
-                <div class="report-line"><strong>Course:</strong> Introduction to Third-Party Administration</div>
-                <div class="report-line"><strong>Completion Date:</strong> <span id="reportDate"></span></div>
-                <div class="report-line"><strong>Final Assessment Score:</strong> <span id="reportScore"></span></div>
-                <div class="report-line"><strong>Assessment Result:</strong> <span id="reportResult"></span></div>
-
-                <h3>Course Modules</h3>
-                <ul>
-                    <li>Understanding Third-Party Administrators</li>
-                    <li>Understanding Self-Funded Health Plans</li>
-                    <li>Health Insurance Benefits and Plans</li>
-                    <li>Healthcare Claims and Revenue Cycle Management</li>
-                    <li>TPA Customer Service Operations</li>
-                </ul>
-
-                <p>
-                    This report documents successful completion of the
-                    mini-course final assessment.
-                </p>
-
-                <div class="report-footer">
-                    SHARENMA Learning Technologies<br>
-                    This report was generated by the learner's browser.
-                </div>
-
-                <button type="button" class="action-button" onclick="window.print()" style="margin-top:20px;">
-                    Print / Save as PDF
-                </button>
-            </div>
-        </section>
-
-        <!-- PRESENTATION CONTROLS -->
-
-        <div class="presentation-controls">
-            <div class="control-group">
-                <button class="action-button secondary" type="button" id="backButton" onclick="previousSlide()">Back</button>
-                <button class="action-button" type="button" id="nextButton" onclick="nextSlide()">Next</button>
-            </div>
-            <div class="slide-count" id="slideCount">Course Overview</div>
-        </div>
-
-    </main>
+  </main>
 </div>
-
-<!-- FOOTER -->
-
-<footer class="course-footer">
-    <p><strong>SHARENMA Learning Technologies</strong></p>
-    <p>Building Knowledge. Strengthening Professional Practice.</p>
-    <p style="margin-top:10px;">
-        <a href="index.html">Home</a> &nbsp;|&nbsp;
-        <a href="about.html">About Us</a> &nbsp;|&nbsp;
-        <a href="what-we-offer.html">What We Offer</a> &nbsp;|&nbsp;
-        <a href="contact.html">Contact</a>
-    </p>
-    <p style="margin-top:12px;">&copy; <span id="year"></span> SHARENMA Learning Technologies. All rights reserved.</p>
-</footer>
+<footer class="footer">SHARENMA Learning Technologies · Building Knowledge. Strengthening Professional Practice.</footer>
 
 <script>
 
-/* --------------------------------------------------
-   PRESENTATION NAVIGATION
--------------------------------------------------- */
-
-const slides = Array.from(document.querySelectorAll(".slide"));
-const menuButtons = Array.from(document.querySelectorAll(".course-menu button[data-target]"));
-
-let currentSlide = 0;
-let lastFinalScore = null;
-let assessmentPassed = false;
-
-const moduleChecksPassed = {};
-const savedActivities = {};
-
-const moduleNames = {
-    module1: "Module 1: Understanding TPAs",
-    module2: "Module 2: Self-Funded Plans",
-    module3: "Module 3: Health Plans",
-    module4: "Module 4: Claims & Revenue Cycle",
-    module5: "Module 5: Customer Service"
-};
-
-const completedSections = {
-    overview: false,
-    module1: false,
-    module2: false,
-    module3: false,
-    module4: false,
-    module5: false,
-    assessment: false
-};
-
-function updateProgress() {
-    const completed = Object.values(completedSections).filter(Boolean).length;
-    const total = Object.keys(completedSections).length;
-    const percentage = Math.round((completed / total) * 100);
-
-    document.getElementById("progressFill").style.width = percentage + "%";
-    document.getElementById("progressLabel").textContent =
-        completed + " of " + total + " learning milestones completed";
+const modules = [
+{
+ title:"TPA Industry Foundations",
+ lessons:[
+  {title:"Understanding the Healthcare TPA",objective:"Explain what a healthcare Third-Party Administrator does and distinguish administration from the funding of a health plan.",body:`<p>A <strong>Third-Party Administrator (TPA)</strong> is an organization that provides administrative services for a health plan. Depending on its agreement with the plan sponsor, a TPA may support activities such as eligibility administration, claims processing, customer service, provider coordination, reporting, and other plan-administration functions.</p><p>In a common self-funded arrangement, the employer or plan sponsor funds covered health benefits while the TPA performs contracted administrative work. The exact responsibilities depend on the plan documents and service agreement.</p><h3>Administration and funding are different responsibilities</h3><p>The plan sponsor establishes or adopts the plan and is responsible for funding benefits under a self-funded arrangement. The TPA performs agreed administrative services. A TPA does not automatically assume the employer's financial responsibility for claims simply because it processes them.</p><div class="callout"><strong>Workplace connection:</strong> An employee who understands the TPA's administrative role can better understand why accurate information, consistent procedures, and clear communication matter.</div>`},
+  {title:"How the TPA environment connects",objective:"Identify the common participants in a healthcare TPA environment and describe how they interact.",body:`<p>Healthcare plan administration involves several participants. Their responsibilities are connected, but they are not interchangeable.</p><ul><li><strong>Plan sponsor/employer:</strong> Establishes or sponsors the plan and, in a self-funded arrangement, provides the funds for covered benefits.</li><li><strong>Plan administrator:</strong> Performs the responsibilities assigned under the plan documents and applicable arrangements. This role may be held by the employer or another designated party.</li><li><strong>TPA:</strong> Performs contracted administrative services.</li><li><strong>Member:</strong> The employee or eligible dependent covered by the plan.</li><li><strong>Provider:</strong> A healthcare professional or organization that provides care.</li><li><strong>Network:</strong> A group of providers that has agreed to specified participation terms.</li></ul><p>Information moves among these participants. For example, a member receives care from a provider, a claim is submitted, plan information is applied during administration, and the member may receive an Explanation of Benefits.</p>`}
+ ],
+ sim:{title:"Explore a TPA organization",intro:"Select each participant to reveal the type of role they play in a typical plan-administration environment.",cards:[["Plan sponsor","Establishes or sponsors the plan and provides funding in a self-funded arrangement."],["TPA","Performs contracted administrative services such as claims administration and member support."],["Member","Receives coverage under the plan when eligible and uses covered healthcare services."],["Provider","Delivers healthcare services and may submit claims for those services."]]},
+ game:{title:"Who does what?",intro:"Match each participant to the responsibility that best describes the role.",pairs:[["TPA","Performs contracted plan-administration services."],["Member","Person enrolled for coverage under the plan."],["Provider","Healthcare professional or organization delivering care."],["Plan sponsor","Establishes or sponsors the plan and funds self-funded benefits."]]},
+ quiz:[
+  ["In a typical self-funded arrangement, what is the TPA's primary role?",["Provide all plan funding","Perform contracted administrative services","Deliver every medical service","Replace the plan sponsor"],1,"Module 1, Lesson 1 — Understanding the Healthcare TPA","The lesson explains that a TPA performs administrative services under an agreement and does not automatically fund the plan."],
+  ["Who generally provides the funds for covered benefits in a self-funded plan?",["The plan sponsor","The member's provider","The TPA automatically","The network"],0,"Module 1, Lesson 1 — Understanding the Healthcare TPA","The lesson distinguishes the plan sponsor's funding responsibility from the TPA's administrative role."],
+  ["Which participant receives coverage under the plan?",["Provider","TPA","Member","Plan sponsor"],2,"Module 1, Lesson 2 — How the TPA Environment Connects","The lesson identifies the member as the employee or eligible dependent covered by the plan."],
+  ["Which participant delivers healthcare services?",["Member","Provider","TPA","Plan sponsor"],1,"Module 1, Lesson 2 — How the TPA Environment Connects","The lesson describes the provider as the healthcare professional or organization that delivers care."],
+  ["Why is it important to distinguish plan funding from administration?",["They are always the same task","The TPA always pays every claim","Different parties may have different financial and administrative responsibilities","It removes the need for plan documents"],2,"Module 1, Lesson 1 — Understanding the Healthcare TPA","The lesson explains that financial responsibility and contracted administrative work may belong to different parties."]
+ ]
+},
+{
+ title:"Health Plan Fundamentals",
+ lessons:[
+  {title:"Understanding Health Plan Documents",objective:"Explain the purpose of a health plan document and identify where plan terms, coverage rules, and member responsibilities are documented.",body:`<p>A <strong>health plan document</strong> is a governing source of information about the plan. Depending on the arrangement, employees may encounter a formal plan document, Summary Plan Description (SPD), benefit booklet, or related plan materials. These documents explain how the plan is structured and what rules apply.</p><p>Plan materials may describe eligibility requirements, covered services, exclusions, limitations, network rules, deductibles, copayments, coinsurance, out-of-pocket limits, claims procedures, and appeal rights. A short benefit summary can help orient a member, but the governing plan terms and applicable amendments control when details differ.</p><p>For a CSR, the task is to locate the provision relevant to the member's question, confirm the correct plan and plan year, and avoid treating a general benefit label as a guarantee that a particular service will be paid.</p><div class="callout"><strong>What to look for:</strong> Plan name and effective date, eligibility provisions, benefit section, exclusions and limitations, cost-sharing rules, and claims or appeal instructions.</div><h3>Funding arrangement matters too</h3><p>In a <strong>self-funded plan</strong>, the employer or plan sponsor generally bears the financial responsibility for covered claims. In a <strong>fully insured arrangement</strong>, the insurer generally assumes the covered claims risk under the insurance contract. A TPA may administer a self-funded plan without becoming the party that funds its benefits.</p><h3>How stop-loss coverage protects a self-funded plan sponsor</h3><p>Many employers that sponsor self-funded health plans purchase <strong>stop-loss insurance</strong> to help protect the plan sponsor from unusually high claim costs. The stop-loss policy is generally between the plan sponsor and the stop-loss insurer; it does not make the TPA the party responsible for funding the plan's claims.</p><ul><li><strong>Specific stop-loss:</strong> Helps protect the plan sponsor when claims for an individual member exceed a specified amount during the policy period.</li><li><strong>Aggregate stop-loss:</strong> Helps protect the plan sponsor when the plan's eligible claims total exceeds a specified overall threshold during the policy period.</li></ul><p>Stop-loss coverage is subject to the policy's terms, limits, and exclusions. It is financial protection for the plan sponsor, not a separate health benefit that members use when seeking care.</p><div class="callout"><strong>CSR takeaway:</strong> Stop-loss coverage helps limit the plan sponsor's financial exposure to high claim costs. It does not replace the TPA, enroll dependents, or set a member's copayment.</div>`},
+  {title:"Practice: Review a Plan Document",objective:"Apply the concepts from Lesson 1 by locating plan provisions, coverage conditions, exclusions, and member cost-sharing terms in a fictional plan document.",body:`<p>Use the fictional plan excerpt in this lesson to practice locating information that may be needed when responding to a member inquiry. Start by confirming the plan name, plan ID, and effective period so you know you are reviewing the correct plan reference.</p><p>Next, locate the benefit provision related to the question, then check for conditions such as network status, prior authorization, exclusions, and limitations. Find the applicable deductible, copayment, or coinsurance language. A benefit summary or a single line in a plan document should not be treated as a guarantee that a particular service will be covered or paid.</p><p><strong>CSR practice:</strong> Identify the source section for each answer, explain only what the document supports, and follow approved procedures when a question requires plan interpretation or an authorized benefit determination.</p>`}
+ ],
+ system:{title:"Review a fictional health plan document",intro:"Examine this fictional plan document excerpt and use the guided prompts to locate plan information. This instructional example is not an official plan form or a coverage determination.",html:`<div class="workspace" aria-label="Fictional health plan document viewer"><div class="workspace-top"><strong>DOCUMENT REVIEW · PLAN REFERENCE</strong><span>FICTIONAL EXAMPLE</span></div><div class="workspace-content"><div class="workspace-guide" id="documentGuide"><strong>CSR focus: Read the plan document</strong><ul><li>Confirm the plan name and effective date.</li><li>Find the benefit provision, exclusions, and member cost-sharing terms.</li><li>Use the governing plan terms; do not rely on a summary label alone.</li></ul></div><div id="planDocumentContent"><div class="sample-document"><div class="document-brand"><strong>HARBOR POINT EMPLOYEE HEALTH PLAN</strong><span class="document-label">Fictional sample · Plan excerpt</span></div><div class="document-title">Plan Benefits and Member Cost Sharing</div><div class="document-meta"><div><small>Plan ID</small><strong>HP-2207</strong></div><div><small>Effective period</small><strong>January 1–December 31, 20XX</strong></div><div><small>Funding arrangement</small><strong>Self-funded</strong></div><div><small>Document section</small><strong>Section 4 · Medical Benefits</strong></div></div><h4>Section 4.2 · Office-based services</h4><p>Eligible members may receive benefits for covered office-based services when applicable plan requirements are met. Network status, medical necessity provisions, exclusions, and other plan limitations may apply.</p><table class="document-table"><thead><tr><th>Plan provision</th><th>Fictional plan term</th></tr></thead><tbody><tr><td>Primary care office visit</td><td>$25 copayment for a covered in-network visit</td></tr><tr><td>Specialist office visit</td><td>$40 copayment for a covered in-network visit</td></tr><tr><td>Individual deductible</td><td>$1,500 per plan year</td></tr><tr><td>Coinsurance</td><td>After deductible, member share is 20% for services subject to coinsurance</td></tr></tbody></table><h4>Section 8 · Limitations and exclusions</h4><p>Benefits are subject to the exclusions, limitations, prior authorization requirements, and definitions stated in the complete plan document and amendments.</p><div class="document-task"><strong>Find it:</strong> What is the individual deductible? Which section reminds the reader that exclusions and limitations may apply? What must be confirmed before quoting the office visit copayment?</div></div></div></div></div>`},
+ sim:{title:"Review a mock health plan",intro:"Examine this fictional plan summary. Use the interactive question to interpret the deductible information. This example is simplified and is not a coverage determination.",cards:[["Plan type","Self-funded employer health plan"],["Individual deductible","$1,500"],["Deductible credited so far","$1,000"],["Coinsurance after deductible","Plan pays 80% / member pays 20%, when applicable"]]},
+ game:{title:"Health plan terminology match",intro:"Match each term to its meaning.",pairs:[["Deductible","Amount a member generally pays before certain plan payments begin."],["Copayment","A fixed member payment for a covered service when applicable."],["Coinsurance","A percentage share of allowed costs."],["Eligibility","Whether a person meets the plan's participation requirements."]]},
+ quiz:[
+  ["Who generally bears the financial responsibility for covered claims in a self-funded arrangement?",["The plan sponsor","The TPA in every case","The provider","The member"],0,"Module 2, Lesson 1 — Understanding Health Plan Documents","The lesson explains that the employer or plan sponsor generally bears the financial responsibility in a self-funded plan."],
+  ["What is the purpose of stop-loss coverage in many self-funded arrangements?",["To replace the TPA","To protect the plan sponsor against certain high claim costs","To enroll dependents","To set every member copayment"],1,"Module 2, Lesson 1 — Understanding Health Plan Documents: How stop-loss coverage protects a self-funded plan sponsor","The lesson explains that specific stop-loss can protect against high claims for an individual member and aggregate stop-loss can protect against eligible claims exceeding an overall threshold."],
+  ["Which source should a CSR consult for the plan's governing coverage terms?",["A member call log","The governing plan document and applicable amendments","A claims work queue","A provider directory"],1,"Module 2, Lesson 1 — Understanding Health Plan Documents","The lesson identifies the plan document and applicable amendments as the governing source when details differ from a summary."],
+  ["In the fictional plan excerpt, what is the individual deductible per plan year?",["$500","$1,000","$1,500","$2,500"],2,"Module 2, Lesson 2 — Practice: Review a Plan Document","The sample plan document lists the individual deductible as $1,500 per plan year in the plan provisions table."],
+  ["According to the fictional plan excerpt, what is the member's coinsurance share for services subject to coinsurance after the deductible?",["10%","20%","30%","40%"],1,"Module 2, Lesson 2 — Practice: Review a Plan Document","The sample plan document states that after the deductible, the member share is 20% for services subject to coinsurance."]
+ ]
+},
+{
+ title:"Healthcare Claims Administration",
+ lessons:[
+  {title:"The healthcare claim",objective:"Describe what a healthcare claim represents and identify common information used in claim administration.",body:`<p>A <strong>healthcare claim</strong> is a request for payment or consideration for healthcare services or supplies. Claims may be submitted by providers or members, depending on the circumstances and plan processes.</p><p>Claim information may include member identifiers, provider information, dates of service, diagnosis and procedure codes, billed charges, service details, and other required data. The information is reviewed in relation to eligibility, plan provisions, network arrangements, coding, and applicable processing rules.</p><h3>How claim information enters a TPA system</h3><p>Providers submit claim information to request consideration for the services they delivered. Professional claims are commonly submitted on the <strong>CMS-1500</strong> form (or electronically in the corresponding 837P format). Institutional claims are commonly submitted on the <strong>UB-04 (CMS-1450)</strong> form (or electronically in the corresponding 837I format). The paper form or electronic transaction contains information that is received, captured, and organized into the TPA's claims administration system. The CSR may then see that submitted information displayed as fields within a claim record.</p><p>The paper forms and electronic transactions are different submission formats for claim data. A CSR should recognize the source and type of claim, but should not assume that every field is complete, accurate, or sufficient to determine payment.</p><p>A claim is not simply a bill that is automatically paid. It must be evaluated under the applicable plan terms and administrative requirements.</p>`},
+  {title:"Simulation: Review a Claim Record",objective:"Apply the concepts from Lesson 1 by examining a fictional claim record created from provider-submitted claim information and identifying what a CSR should notice.",body:`<p><strong>Claims adjudication</strong> is the process of evaluating a claim under the applicable plan provisions and processing rules to determine how it should be handled.</p><ol><li>Claim submission or receipt.</li><li>Initial intake and data validation.</li><li>Eligibility and coverage review.</li><li>Application of plan provisions and pricing or network rules, as applicable.</li><li>Determination of payment, member responsibility, denial, or other disposition.</li><li>Payment or other follow-up and communication, including an Explanation of Benefits when applicable.</li></ol><p>Actual workflows vary by organization, plan, claim type, and technology. This course teaches the general concepts, not a client's particular workflow or software.</p>`}
+ ],
+ system:{title:"Claims administration workspace",intro:"After completing the lesson content above, use this guided practice workspace to apply those concepts. You are practicing what to notice in a claims work queue and claim record—not making a payment decision. Select each section and follow the CSR focus prompts.",html:`<div class="workspace" aria-label="Mock claims administration workspace"><div class="workspace-top"><strong>CLAIMS OPERATIONS · WORK QUEUE</strong><span>CLAIMS WORK AREA</span></div><div class="workspace-body"><nav class="workspace-nav" aria-label="Claims queue"><button class="active" onclick="claimWorkspace('queue',this)">Work queue</button><button onclick="claimWorkspace('details',this)">Claim details</button><button onclick="claimWorkspace('review',this)">Review checklist</button><button onclick="claimWorkspace('outcome',this)">Disposition</button></nav><div class="workspace-content"><div class="workspace-guide" id="claimWorkspaceGuide"><strong>CSR focus: Start with the work queue</strong><ul><li>Notice the claim reference and service type.</li><li>Read the queue status before opening a record.</li><li>A queue status describes workflow position; it is not a payment decision.</li></ul></div><div id="claimWorkspaceContent"><h4>Claims requiring review</h4><table class="workspace-table"><thead><tr><th>Reference</th><th>Service type</th><th>Queue status</th><th>Action</th></tr></thead><tbody><tr><td>CLM-10482</td><td>Office visit</td><td>Initial review</td><td><button class="workspace-action" onclick="claimWorkspace('details',document.querySelectorAll('.workspace-nav button')[1])">Open claim</button></td></tr><tr><td>CLM-10497</td><td>Diagnostic imaging</td><td>Information check</td><td><button class="workspace-action" onclick="claimWorkspace('details',document.querySelectorAll('.workspace-nav button')[1])">Open claim</button></td></tr></tbody></table><p class="workspace-note">A work queue organizes incoming or pending items. Queue labels and review steps differ across organizations and systems.</p></div></div></div></div>`},
+ sim:{title:"Follow a mock claim",intro:"Review the fictional claim record and identify what should be considered before a claim is adjudicated.",cards:[["Member","Jordan Lee — fictional training record"],["Service","Office visit — illustrative service"],["Date of service","May 12 — fictional example"],["Claim status","Received; information review not yet completed"]]},
+ game:{title:"Claims lifecycle sequence",intro:"Select the stages in the correct general order. Choose the next step each time.",sequence:["Claim submission or receipt","Initial intake and data validation","Eligibility and plan provisions reviewed","Claim disposition determined","Payment or follow-up communicated"]},
+ quiz:[
+  ["What is a healthcare claim?",["A request for payment or consideration for healthcare services or supplies","A health plan's annual premium","A provider directory","A member enrollment form"],0,"Module 3, Lesson 1 — The Healthcare Claim","Lesson 1 defines a healthcare claim as a request for payment or consideration for healthcare services or supplies."],
+  ["Which information may be included in a claim?",["Member and provider information","Dates of service","Service and coding details","All of the above"],3,"Module 3, Lesson 1 — The Healthcare Claim","Lesson 1 lists member and provider identifiers, dates of service, diagnosis and procedure codes, billed charges, and service details as possible claim information."],
+  ["Which form is commonly used for professional claims?",["UB-04 (CMS-1450)","CMS-1500","Enrollment application","Explanation of Benefits"],1,"Module 3, Lesson 1 — The Healthcare Claim","Lesson 1 explains that professional claims are commonly submitted on the CMS-1500 form or electronically in 837P format."],
+  ["What does claims adjudication mean?",["Scheduling a medical appointment","Evaluating a claim under plan provisions and processing rules","Creating a provider network","Enrolling an employee"],1,"Module 3, Lesson 2 — Simulation: Review a Claim Record","The simulation's introductory content defines adjudication as evaluating a claim under applicable plan provisions and processing rules."],
+  ["Why should employees avoid assuming a submitted claim will automatically be paid?",["All claims are excluded","Claims must be evaluated under applicable plan terms and requirements","Providers determine every benefit","The TPA does not review claims"],1,"Module 3, Lesson 1 — The Healthcare Claim","Lesson 1 explains that a submitted claim must be evaluated under the applicable plan terms and administrative requirements."]
+ ]
+},
+{
+ title:"Healthcare TPA Terminology",
+ lessons:[
+  {title:"Eligibility Records and Coverage Dates",objective:"Identify the key fields in an eligibility record and explain why coverage must be checked for the relevant date.",body:`<p>An <strong>eligibility record</strong> is an administrative record that shows enrollment and coverage information available to the plan administrator or TPA. It may include a member identifier, coverage tier, effective date, termination date, dependent information, plan option, and current or historical status.</p><p>Eligibility is date-sensitive. A member who is active today may not have been covered on an earlier date, and a person who is no longer active today may have been eligible on a past date of service. Always identify the date the inquiry concerns and verify the correct member and coverage period.</p><p>Eligibility does not by itself determine whether a particular service is covered or whether a claim will be paid. The applicable plan provisions and claim details must also be considered.</p>`},
+  {title:"Practice: Review an Eligibility Record",objective:"Apply the concepts from Lesson 1 by locating member, coverage, and date-specific information in a fictional eligibility record.",body:`<p>TPA terminology is easier to understand when learners see where it appears in actual work records. For example, <strong>effective date</strong> and <strong>coverage tier</strong> appear in eligibility records; <strong>billed charge</strong> and <strong>claim status</strong> appear in claim records; <strong>deductible</strong> and <strong>exclusions</strong> appear in plan materials; and <strong>allowed amount</strong> and <strong>member responsibility</strong> may appear on an EOB.</p><p>Each source has a different purpose. An eligibility record helps confirm enrollment for a date. A claim record shows submitted service information and processing status. The plan document provides governing coverage rules. The EOB communicates the result of claim processing. Do not use one record as a substitute for another.</p>`}
+ ],
+ system:{title:"Eligibility and plan reference workspace",intro:"After completing the lesson content above, review this fictional eligibility record and related plan reference fields. Practice confirming the correct member, coverage tier, effective date, and date-specific status before responding to an inquiry.",html:`<div class="workspace" aria-label="Mock eligibility administration workspace"><div class="workspace-top"><strong>MEMBER ADMINISTRATION · ELIGIBILITY RECORD</strong><span>FICTIONAL MEMBER RECORD</span></div><div class="workspace-body"><nav class="workspace-nav" aria-label="Eligibility and plan record sections"><button class="active" onclick="planWorkspace('eligibility',this)">Eligibility record</button><button onclick="planWorkspace('overview',this)">Plan reference</button><button onclick="planWorkspace('benefits',this)">Benefits reference</button><button onclick="planWorkspace('costshare',this)">Cost sharing</button></nav><div class="workspace-content"><div class="workspace-guide" id="planWorkspaceGuide"><strong>CSR focus: Verify the eligibility record</strong><ul><li>Match the member reference and name.</li><li>Check coverage tier and effective date.</li><li>Confirm eligibility for the date asked about, not just today.</li></ul></div><div id="planWorkspaceContent"><h4>Eligibility record · MBR-00831</h4><div class="workspace-grid"><div class="workspace-field"><small>Member name</small><strong>Jordan Lee (fictional)</strong></div><div class="workspace-field"><small>Member reference</small><strong>MBR-00831</strong></div><div class="workspace-field"><small>Plan ID</small><strong>HP-2207</strong></div><div class="workspace-field"><small>Coverage tier</small><strong>Employee + family</strong></div><div class="workspace-field"><small>Effective date</small><strong>January 1, 20XX</strong></div><div class="workspace-field"><small>Termination date</small><strong>None shown in this sample</strong></div><div class="workspace-field"><small>Record status</small><strong>Active sample record</strong></div><div class="workspace-field"><small>Last updated</small><strong>June 3, 20XX</strong></div></div><div class="document-task"><strong>CSR practice:</strong> The inquiry concerns a date of service of May 12, 20XX. Locate the effective date, member reference, plan ID, and coverage tier. Explain why the employee must confirm the record for the specific date in the approved system before answering.</div><p class="workspace-note">This fictional record illustrates common fields. Actual eligibility status, dependent details, and historical coverage must be verified in the employer's approved system.</p></div></div></div></div>`},
+ sim:{title:"Read a mock EOB summary",intro:"Explore the fictional fields below. Then identify what the document communicates. Amounts are illustrative only.",cards:[["Provider billed","$200.00"],["Allowed amount","$150.00"],["Plan paid","$100.00"],["Member responsibility","$50.00"]]},
+ game:{title:"Terminology knowledge builder",intro:"Match each term to the description that best fits it.",pairs:[["EOB","A document explaining how a claim was processed."],["Allowed amount","Amount recognized under applicable pricing or plan rules."],["Adjudication","Evaluation of a claim under plan provisions and rules."],["Network provider","Provider participating in a network arrangement."]]},
+ quiz:[
+  ["What does an eligibility record help a CSR verify?",["Whether a provider is licensed","A member's enrollment and coverage information","The final payment amount for a claim","The plan sponsor's annual budget"],1,"Module 4, Lesson 1 — Eligibility Records and Coverage Dates","Lesson 1 explains that eligibility records contain enrollment and coverage information such as member identifiers, coverage tier, and dates."],
+  ["Why is the effective date important when reviewing eligibility?",["It identifies when coverage begins","It shows the provider's network status","It determines the billed charge","It replaces the plan document"],0,"Module 4, Lesson 1 — Eligibility Records and Coverage Dates","The lesson identifies effective and termination dates as key fields for confirming the applicable coverage period."],
+  ["A member is active today. What must a CSR still verify when asked about a past date of service?",["Only the member's current address","Whether coverage was in effect on the date being asked about","The provider's office hours","The plan's current deductible only"],1,"Module 4, Lesson 1 — Eligibility Records and Coverage Dates","The lesson explains that eligibility is date-sensitive and today's status does not establish coverage on an earlier date."],
+  ["Which field identifies the level of enrollment, such as employee-only or employee plus family?",["Coverage tier","Claim status","Billed charge","Procedure code"],0,"Module 4, Lesson 2 — Practice: Review an Eligibility Record","The fictional eligibility record displays coverage tier as a distinct field and the practice asks learners to locate it."],
+  ["Does an eligibility record by itself determine whether a specific service will be covered or paid?",["Yes, always","No; applicable plan provisions and claim details must also be considered","Only for in-network providers","Only when the record is active today"],1,"Module 4, Lesson 1 — Eligibility Records and Coverage Dates","Lesson 1 states that eligibility alone does not determine whether a service is covered or a claim will be paid."]
+ ]
+},
+{
+ title:"Customer Service and Compliance",
+ lessons:[
+  {title:"Member and provider service",objective:"Recognize common member and provider inquiries and identify appropriate service behaviors.",body:`<p>Customer service in TPA operations often involves questions about eligibility, benefits, claim status, EOB information, provider participation, and member responsibility.</p><p>Effective service requires listening carefully, confirming the request, using approved information sources, explaining information in plain language, documenting interactions according to organizational procedures, and escalating matters outside one's authority.</p><p>Employees should not promise coverage or payment before the applicable information has been reviewed. When plan-specific interpretation is needed, employees should follow their organization's procedures and refer the inquiry to an authorized resource.</p>`},
+  {title:"Privacy, HIPAA awareness, and professional responsibility",objective:"Recognize basic privacy responsibilities and choose appropriate responses to common information-handling situations.",body:`<p>Healthcare TPA employees may handle protected health information (PHI). The HIPAA Privacy and Security Rules establish requirements for covered entities and business associates, as applicable to their roles. A TPA may act as a business associate when performing services involving PHI on behalf of a covered entity.</p><p>Employees should access, use, and disclose information only as permitted for their job responsibilities and applicable policies. They should verify identity and authority before sharing information, use approved systems and communication channels, protect credentials, and report suspected privacy or security incidents through established procedures.</p><p>This introductory lesson is awareness training, not a substitute for an organization's HIPAA policies, role-specific training, or legal guidance.</p>`}
+ ],
+ sim:{title:"Respond to a member inquiry",intro:"A fictional member calls because an EOB shows a member responsibility amount. Choose a response that demonstrates clear, appropriate service.",cards:[["Member inquiry","“I received an EOB and don't understand why it says I may owe $50.”"],["Information available","A sample EOB shows a $150 allowed amount, $100 plan payment, and $50 member responsibility."],["Your role","Provide clear general information, verify the appropriate record, and follow organization procedures."]]},
+ game:{title:"Privacy and service decisions",intro:"Match each safe practice to the reason it matters.",pairs:[["Verify identity and authority","Before discussing protected member information."],["Use approved channels","When sending or accessing sensitive information."],["Escalate uncertain requests","When a question is outside your role or authority."],["Avoid promising payment","Before a claim and plan provisions have been reviewed."]]},
+ quiz:[
+  ["Which behavior supports effective member service?",["Promise payment before review","Use plain language and approved information","Guess when plan details are unclear","Ignore documentation procedures"],1,"Module 5, Lesson 1 — Member and Provider Service","Lesson 1 emphasizes clear communication, plain language, approved information sources, and following procedures."],
+  ["Before disclosing member information, an employee should:",["Rely on caller familiarity","Verify identity and authority using approved procedures","Send it to a personal email","Share details without checking"],1,"Module 5, Lesson 2 — Privacy, HIPAA Awareness, and Professional Responsibility","Lesson 2 directs employees to verify identity and authority before sharing information."],
+  ["What should an employee do when a request is outside their authority?",["Make a decision anyway","Ignore the request","Follow escalation procedures","Promise a later payment"],2,"Module 5, Lesson 1 — Member and Provider Service","Lesson 1 explains that matters outside the employee's authority should be escalated through approved procedures."],
+  ["Which is a good privacy practice?",["Use approved systems and communication channels","Share credentials with coworkers","Access records out of curiosity","Send PHI to a personal account"],0,"Module 5, Lesson 2 — Privacy, HIPAA Awareness, and Professional Responsibility","Lesson 2 instructs employees to use approved systems and communication channels and protect credentials."],
+  ["What is the purpose of this introductory HIPAA awareness lesson?",["Replace all employer policies","Provide foundational awareness while recognizing role-specific training is still required","Authorize learners to make legal determinations","Guarantee every organization follows identical procedures"],1,"Module 5, Lesson 2 — Privacy, HIPAA Awareness, and Professional Responsibility","The lesson explicitly states that introductory awareness does not replace organization-specific policies or role-specific training."]
+ ]
 }
-
-function showSlide(index) {
-    if (index < 0 || index >= slides.length) return;
-
-    currentSlide = index;
-
-    slides.forEach((slide, i) => {
-        slide.classList.toggle("active", i === currentSlide);
-    });
-
-    const currentSection = slides[currentSlide].dataset.section;
-
-    menuButtons.forEach(button => {
-        const selected = button.dataset.target === currentSection;
-        button.classList.toggle("active", selected);
-
-        if (selected) {
-            button.setAttribute("aria-current", "page");
-        } else {
-            button.removeAttribute("aria-current");
-        }
-
-        if (completedSections[button.dataset.target]) {
-            button.classList.add("completed");
-        } else {
-            button.classList.remove("completed");
-        }
-    });
-
-    document.getElementById("backButton").disabled = currentSlide === 0;
-
-    document.getElementById("nextButton").style.display =
-        currentSlide === slides.length - 1 ? "none" : "inline-block";
-
-    let slideLabel = currentSection === "overview"
-        ? "Course Overview"
-        : currentSection === "assessment"
-        ? "Final Assessment"
-        : moduleNames[currentSection];
-
-    if (currentSection.startsWith("module")) {
-        const sectionSlides = slides.filter(
-            slide => slide.dataset.section === currentSection
-        );
-        const position = sectionSlides.indexOf(slides[currentSlide]);
-
-        if (position === 0) {
-            slideLabel += " · First Topic";
-        } else if (position === 1) {
-            slideLabel += " · Second Topic and Activity";
-        } else {
-            slideLabel += " · Knowledge Check";
-        }
-    }
-
-    document.getElementById("slideCount").textContent =
-        slideLabel + " · Slide " + (currentSlide + 1) + " of " + slides.length;
-
-    window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-function previousSlide() {
-    showSlide(currentSlide - 1);
-}
-
-function nextSlide() {
-    if (currentSlide < slides.length - 1) {
-        showSlide(currentSlide + 1);
-    }
-}
-
-menuButtons.forEach(button => {
-    button.addEventListener("click", () => {
-        const target = button.dataset.target;
-        const index = slides.findIndex(slide => slide.dataset.section === target);
-
-        if (index !== -1) {
-            showSlide(index);
-        }
-    });
-});
-
-/* --------------------------------------------------
-   ACTIVITY RESPONSES
--------------------------------------------------- */
-
-function saveActivity(number) {
-    const field = document.getElementById("activity-" + number);
-    const status = document.getElementById("activity-status-" + number);
-
-    if (!field.value.trim()) {
-        status.textContent = "Please enter a response before saving.";
-        status.style.color = "#B44343";
-        return;
-    }
-
-    savedActivities[number] = field.value.trim();
-
-    status.textContent = "Your activity response has been saved in this browser session.";
-    status.style.color = "#287A54";
-}
-
-/* --------------------------------------------------
-   MODULE KNOWLEDGE CHECK QUESTIONS
--------------------------------------------------- */
-
-const moduleQuestions = {
-    1: [
-        {
-            q: "What is a primary function of a third-party administrator?",
-            options: [
-                "Providing all medical services to members",
-                "Performing contracted administrative services for a benefit plan",
-                "Setting every employer's benefit contribution",
-                "Replacing the employer as plan sponsor"
-            ],
-            answer: 1,
-            explanation: "A TPA performs administrative services such as claims processing, eligibility administration, and customer service."
-        },
-        {
-            q: "Who generally retains responsibility for funding benefits under a self-funded plan?",
-            options: [
-                "The employer or plan sponsor",
-                "The healthcare provider",
-                "The member's primary care physician",
-                "The TPA in every arrangement"
-            ],
-            answer: 0,
-            explanation: "The employer or plan sponsor generally retains the financial responsibility for covered claims under a self-funded arrangement."
-        },
-        {
-            q: "Which group may regularly communicate with a TPA?",
-            options: [
-                "Members",
-                "Healthcare providers",
-                "Employer representatives",
-                "All of the above"
-            ],
-            answer: 3,
-            explanation: "TPAs often coordinate with members, providers, employers, and other benefit partners."
-        }
-    ],
-
-    2: [
-        {
-            q: "In a self-funded health plan, who generally pays covered claims?",
-            options: [
-                "The employer or plan sponsor",
-                "The TPA from its own funds in every case",
-                "The healthcare provider",
-                "The member's provider network"
-            ],
-            answer: 0,
-            explanation: "The employer or plan sponsor generally funds covered claims under the terms of the self-funded plan."
-        },
-        {
-            q: "What is a common purpose of stop-loss insurance?",
-            options: [
-                "To replace the TPA",
-                "To protect an employer against specified high claim costs",
-                "To eliminate all member cost-sharing",
-                "To determine provider eligibility"
-            ],
-            answer: 1,
-            explanation: "Stop-loss coverage can help protect an employer against specified individual or aggregate claim costs."
-        },
-        {
-            q: "Which statement best describes the relationship between funding and administration?",
-            options: [
-                "They are always the same function.",
-                "The TPA must fund all claims.",
-                "Funding and administration are separate functions.",
-                "A self-funded plan does not require administration."
-            ],
-            answer: 2,
-            explanation: "An employer may fund the plan while contracting with a TPA to perform administrative services."
-        }
-    ],
-
-    3: [
-        {
-            q: "What is a deductible?",
-            options: [
-                "A fixed amount paid for every office visit",
-                "An amount a member may need to pay before the plan begins paying according to its terms",
-                "The amount paid to a provider network",
-                "A service that is never covered"
-            ],
-            answer: 1,
-            explanation: "A deductible is the amount a member may need to pay for covered services before plan payments begin according to plan provisions."
-        },
-        {
-            q: "Which plan arrangement generally uses a preferred provider network and may include out-of-network benefits?",
-            options: [
-                "PPO",
-                "HMO",
-                "POS only",
-                "None of the above"
-            ],
-            answer: 0,
-            explanation: "A PPO generally offers access to preferred providers and may provide out-of-network benefits at different cost levels."
-        },
-        {
-            q: "What does coinsurance represent?",
-            options: [
-                "A fixed dollar amount for a service",
-                "The member's percentage share of an allowed amount",
-                "The employer's administrative fee",
-                "A claim submission deadline"
-            ],
-            answer: 1,
-            explanation: "Coinsurance is generally a percentage of the allowed amount that the member is responsible for under the plan."
-        }
-    ],
-
-    4: [
-        {
-            q: "What is claim adjudication?",
-            options: [
-                "The process of enrolling a new employee",
-                "The evaluation of a claim under plan provisions and processing rules",
-                "The process of negotiating provider contracts",
-                "The scheduling of healthcare appointments"
-            ],
-            answer: 1,
-            explanation: "Adjudication evaluates a claim to determine how it should be processed under applicable plan provisions and rules."
-        },
-        {
-            q: "Which form is commonly associated with institutional healthcare claims?",
-            options: [
-                "CMS-1500",
-                "UB-04 / CMS-1450",
-                "W-2",
-                "1099"
-            ],
-            answer: 1,
-            explanation: "The UB-04, also known as CMS-1450, is commonly used for institutional claims."
-        },
-        {
-            q: "Why is eligibility verification important during claim processing?",
-            options: [
-                "It confirms whether coverage was in effect for the relevant service date.",
-                "It determines the provider's office hours.",
-                "It replaces the need to review plan provisions.",
-                "It guarantees payment of every submitted claim."
-            ],
-            answer: 0,
-            explanation: "Eligibility verification helps establish whether the member had applicable coverage for the date of service."
-        }
-    ],
-
-    5: [
-        {
-            q: "What should a representative do before discussing protected member information?",
-            options: [
-                "Assume the caller is authorized.",
-                "Follow identity verification and authorization procedures.",
-                "Provide the information if the caller sounds familiar.",
-                "Send the information to any requested email address."
-            ],
-            answer: 1,
-            explanation: "Representatives must follow appropriate verification and authorization procedures before disclosing protected information."
-        },
-        {
-            q: "What is an appropriate response to an upset member?",
-            options: [
-                "Interrupt the member and end the conversation.",
-                "Ignore the concern.",
-                "Listen, acknowledge the concern, review the issue, and explain next steps.",
-                "Promise an outcome before reviewing the claim."
-            ],
-            answer: 2,
-            explanation: "Professional service includes listening, reviewing available information, communicating clearly, and identifying next steps."
-        },
-        {
-            q: "Why should customer service interactions be documented?",
-            options: [
-                "To maintain a record of the inquiry and actions taken",
-                "To avoid following established procedures",
-                "To replace claim documentation",
-                "To share member information with unrelated departments"
-            ],
-            answer: 0,
-            explanation: "Documentation supports continuity, accountability, and appropriate follow-up under organizational procedures."
-        }
-    ]
-};
-
-function renderModuleChecks() {
-    Object.keys(moduleQuestions).forEach(moduleNumber => {
-        const container = document.getElementById("module-check-" + moduleNumber);
-
-        container.innerHTML = moduleQuestions[moduleNumber].map((question, index) => `
-            <div class="question-card">
-                <h3>${index + 1}. ${question.q}</h3>
-                <div class="option-list">
-                    ${question.options.map((option, optionIndex) => `
-                        <label class="option-label">
-                            <input type="radio"
-                                name="module-${moduleNumber}-q${index}"
-                                value="${optionIndex}">
-                            <span>${option}</span>
-                        </label>
-                    `).join("")}
-                </div>
-                <div class="feedback" id="module-${moduleNumber}-feedback-${index}"></div>
-            </div>
-        `).join("");
-    });
-}
-
-function submitModuleCheck(moduleNumber) {
-    const questions = moduleQuestions[moduleNumber];
-    let score = 0;
-    let unanswered = false;
-
-    questions.forEach((question, index) => {
-        const selected = document.querySelector(
-            `input[name="module-${moduleNumber}-q${index}"]:checked`
-        );
-
-        const feedback = document.getElementById(
-            `module-${moduleNumber}-feedback-${index}`
-        );
-
-        if (!selected) {
-            unanswered = true;
-            feedback.className = "feedback incorrect";
-            feedback.textContent = "Please select an answer.";
-            return;
-        }
-
-        const isCorrect = Number(selected.value) === question.answer;
-
-        if (isCorrect) score++;
-
-        feedback.className = "feedback " + (isCorrect ? "correct" : "incorrect");
-        feedback.textContent = (isCorrect ? "Correct. " : "Not quite. ") + question.explanation;
-    });
-
-    const result = document.getElementById("module-result-" + moduleNumber);
-    result.style.display = "block";
-
-    if (unanswered) {
-        result.textContent = "Please answer all three questions before submitting your knowledge check.";
-        result.style.background = "#FBECEC";
-        return;
-    }
-
-    const percentage = Math.round((score / questions.length) * 100);
-    const passed = percentage >= 80;
-
-    moduleChecksPassed[moduleNumber] = passed;
-    completedSections["module" + moduleNumber] = passed;
-
-    result.style.background = passed ? "#E6F4EC" : "#FBECEC";
-
-    result.innerHTML = `
-        <strong>Knowledge Check Result: ${score} out of ${questions.length} (${percentage}%)</strong>
-        <p style="margin:8px 0 0;">
-            ${passed
-                ? "You have successfully completed this module's knowledge check."
-                : "Review the explanations and course material, then try again. You need at least 80% to pass this knowledge check."}
-        </p>
-        <button type="button" class="action-button secondary" style="margin-top:12px;" onclick="resetModuleCheck(${moduleNumber})">
-            ${passed ? "Review Answers" : "Try Again"}
-        </button>
-    `;
-
-    updateProgress();
-    showSlide(currentSlide);
-}
-
-function resetModuleCheck(moduleNumber) {
-    document.querySelectorAll(`input[name^="module-${moduleNumber}-q"]`).forEach(input => {
-        input.checked = false;
-    });
-
-    moduleQuestions[moduleNumber].forEach((question, index) => {
-        const feedback = document.getElementById(
-            `module-${moduleNumber}-feedback-${index}`
-        );
-
-        feedback.className = "feedback";
-        feedback.textContent = "";
-    });
-
-    const result = document.getElementById("module-result-" + moduleNumber);
-    result.style.display = "none";
-
-    moduleChecksPassed[moduleNumber] = false;
-    completedSections["module" + moduleNumber] = false;
-    updateProgress();
-    showSlide(currentSlide);
-}
-
-/* --------------------------------------------------
-   FINAL ASSESSMENT
--------------------------------------------------- */
-
-const finalQuestions = [
-    {
-        q: "What is the primary role of a TPA in a self-funded health plan?",
-        options: [
-            "Providing healthcare services",
-            "Performing contracted administrative functions",
-            "Replacing the employer as plan sponsor",
-            "Determining all medical treatment decisions"
-        ],
-        answer: 1
-    },
-    {
-        q: "Who generally assumes financial responsibility for covered claims under a self-funded plan?",
-        options: [
-            "The employer or plan sponsor",
-            "The TPA",
-            "The provider network",
-            "The member's physician"
-        ],
-        answer: 0
-    },
-    {
-        q: "Which function is commonly performed by a TPA?",
-        options: [
-            "Performing surgery",
-            "Maintaining eligibility records",
-            "Prescribing medication",
-            "Providing emergency medical treatment"
-        ],
-        answer: 1
-    },
-    {
-        q: "What is the purpose of stop-loss insurance?",
-        options: [
-            "To replace member eligibility records",
-            "To help protect an employer against specified high claim costs",
-            "To guarantee every claim is paid",
-            "To eliminate all administrative costs"
-        ],
-        answer: 1
-    },
-    {
-        q: "Which statement best describes a self-funded health plan?",
-        options: [
-            "The employer generally funds covered claims.",
-            "The TPA always pays claims from its own assets.",
-            "The plan has no administrative requirements.",
-            "The provider determines all plan benefits."
-        ],
-        answer: 0
-    },
-    {
-        q: "Which plan type generally uses a preferred provider network?",
-        options: [
-            "PPO",
-            "HMO only",
-            "POS only",
-            "None of the above"
-        ],
-        answer: 0
-    },
-    {
-        q: "What is a copayment?",
-        options: [
-            "A percentage of an allowed amount",
-            "A fixed amount a member pays for a covered service",
-            "The employer's annual funding amount",
-            "A provider's billing code"
-        ],
-        answer: 1
-    },
-    {
-        q: "What does an out-of-pocket maximum generally represent?",
-        options: [
-            "The total amount a provider may charge",
-            "A limit on certain covered member cost-sharing expenses",
-            "The TPA's annual administrative fee",
-            "The employer's stop-loss premium"
-        ],
-        answer: 1
-    },
-    {
-        q: "What is the purpose of claim adjudication?",
-        options: [
-            "To schedule a member appointment",
-            "To evaluate a claim under plan provisions and processing rules",
-            "To enroll an employer",
-            "To negotiate a salary"
-        ],
-        answer: 1
-    },
-    {
-        q: "Which form is commonly used for professional healthcare claims?",
-        options: [
-            "CMS-1500",
-            "UB-04 only",
-            "W-4",
-            "1099"
-        ],
-        answer: 0
-    },
-    {
-        q: "What does an Explanation of Benefits generally communicate?",
-        options: [
-            "A provider's employment history",
-            "How a claim was processed and the member's financial responsibility",
-            "The employer's payroll information",
-            "A member's appointment schedule"
-        ],
-        answer: 1
-    },
-    {
-        q: "Why should eligibility be verified during claims processing?",
-        options: [
-            "To confirm applicable coverage for the service date",
-            "To determine the provider's location",
-            "To eliminate the need for claim review",
-            "To guarantee payment"
-        ],
-        answer: 0
-    },
-    {
-        q: "What should a representative do before disclosing protected member information?",
-        options: [
-            "Follow identity verification and authorization procedures",
-            "Assume the caller is authorized",
-            "Provide information to anyone who requests it",
-            "Skip verification for familiar callers"
-        ],
-        answer: 0
-    },
-    {
-        q: "Which action demonstrates effective customer service?",
-        options: [
-            "Making promises before reviewing a claim",
-            "Listening carefully and explaining the next steps",
-            "Ignoring the member's concern",
-            "Avoiding documentation"
-        ],
-        answer: 1
-    },
-    {
-        q: "Why is documenting customer service interactions important?",
-        options: [
-            "It replaces privacy requirements.",
-            "It creates a record of the inquiry and actions taken.",
-            "It eliminates the need for follow-up.",
-            "It allows unrestricted sharing of member information."
-        ],
-        answer: 1
-    }
 ];
 
-function renderFinalQuestions() {
-    const container = document.getElementById("finalQuestions");
+const assessment = [
+["Which statement best describes the role of a healthcare TPA?",["It funds all covered claims in every arrangement","It performs administrative services assigned under an agreement","It provides all healthcare services","It automatically determines every plan benefit"],1,"Module 1 · Lesson 1 — Understanding the Healthcare TPA","The TPA performs contracted administrative work; funding responsibility may belong to the plan sponsor."],
+["In a typical self-funded arrangement, who generally provides the funds for covered benefits?",["The plan sponsor","The provider network","The member's provider","The TPA in every case"],0,"Module 1 · Lesson 1 — Understanding the Healthcare TPA","The lesson distinguishes the plan sponsor's funding role from the TPA's administrative role."],
+["Which participant delivers healthcare services to a member?",["The TPA","The plan administrator","The provider","The plan sponsor"],2,"Module 1 · Lesson 2 — How the TPA environment connects","The lesson identifies the member, provider, plan sponsor, plan administrator, TPA, and network."],
+["Which document is the governing source for plan benefits, exclusions, and member cost-sharing rules?",["A member call log","The health plan document and applicable amendments","A provider directory","A work queue"],1,"Module 2 · Lesson 1 — Understanding Health Plan Documents","The lesson explains that plan materials contain benefit provisions, exclusions, limitations, and cost-sharing rules."],
+["A fictional plan excerpt lists an individual deductible of $1,500. Where should a CSR verify this plan term?",["Only in a provider invoice","In the applicable plan document or approved plan reference","In a provider directory","In the member's call history"],1,"Module 2 · Lesson 2 — Practice: Review a Plan Document","The sample plan document displays the deductible in its member cost-sharing section."],
+["A plan document lists a $40 copayment for a covered in-network specialist office visit. What should a CSR verify before explaining this term to a member?",["That the member has already received an EOB","That the correct plan and plan year apply and that relevant conditions or limitations have been checked","That the provider billed exactly $40","That the TPA funds the plan"],1,"Module 2 · Lesson 2 — Practice: Review a Plan Document","The practice document identifies the plan ID, effective period, specialist copayment, and limitations that may apply."],
+["What is a healthcare claim?",["A request for payment or consideration for healthcare services or supplies","A plan's annual premium statement","A provider directory","An employee enrollment election"],0,"Module 3 · Lesson 1 — The healthcare claim","The lesson defines a claim and describes the information it may contain."],
+["A claim record shows a billed charge of $185. What can a CSR safely conclude from that field alone?",["The plan will pay $185","The member owes $185","The amount billed is $185; the allowed amount and member responsibility require further review","The claim is denied"],2,"Module 3 · Lesson 1 — The healthcare claim","The claims lesson explains that billed charges are not automatically the allowed amount or member responsibility."],
+["Which form is commonly used to submit a professional healthcare claim on paper?",["UB-04 (CMS-1450)","CMS-1500","An Explanation of Benefits","A Summary Plan Description"],1,"Module 3 · Lesson 1 — The healthcare claim","The lesson explains that professional claims commonly use the CMS-1500 form, while institutional claims commonly use the UB-04 (CMS-1450)."],
+["What does eligibility information help an employee verify?",["Whether a person meets plan participation requirements for the relevant date","Whether a claim must be paid in full","Whether a provider is licensed","Whether the employer is self-funded"],0,"Module 4 · Lesson 1 — Eligibility Records and Coverage Dates","The lesson describes eligibility records and their date-sensitive fields."],
+["A member is active today but asks about a service from a date six months ago. What should the CSR check?",["Only today's status","The member's eligibility for the date of service","Only the provider's address","The current deductible only"],1,"Module 4 · Lesson 1 — Eligibility Records and Coverage Dates","Eligibility must be checked for the date relevant to the inquiry; current status may not answer a historical question."],
+["Which record is most directly used to confirm a member's coverage tier and effective date?",["An EOB","A provider invoice","An eligibility record","A claim disposition notice"],2,"Module 4 · Lesson 2 — Using TPA Terms in Work Documents","The lesson identifies coverage tier and effective date as fields commonly found in eligibility records."],
+["Before discussing protected member information, what should an employee do?",["Rely on caller familiarity","Verify identity and authority using approved procedures","Send the information to a personal email","Share only part of the record without checking"],1,"Module 5 · Lesson 2 — Privacy, HIPAA Awareness, and Professional Responsibility","The lesson instructs employees to verify identity and authority before sharing information."],
+["A member asks for a payment guarantee, but the claim is still pending review. What is the appropriate response?",["Promise payment to reassure the member","Change the claim status","Explain only verified information and follow the organization's review or escalation process","Ignore the inquiry"],2,"Module 5 · Lesson 1 — Member and Provider Service","The lesson says not to promise coverage or payment before review and to escalate matters outside one's authority."],
+["A request falls outside an employee's assigned authority. What should the employee do?",["Make the decision independently","Follow established escalation procedures","Guess based on a similar claim","Avoid documenting the interaction"],1,"Module 5 · Lesson 1 — Member and Provider Service","The lesson emphasizes role boundaries, documentation, and escalation when a request is outside the employee's authority."]
+];
 
-    container.innerHTML = finalQuestions.map((question, index) => `
-        <div class="assessment-question">
-            <h3>${index + 1}. ${question.q}</h3>
-            <div class="option-list">
-                ${question.options.map((option, optionIndex) => `
-                    <label class="option-label">
-                        <input type="radio" name="final-q${index}" value="${optionIndex}">
-                        <span>${option}</span>
-                    </label>
-                `).join("")}
-            </div>
-        </div>
-    `).join("");
+let current={type:"overview",module:0,lesson:0};
+let completed=new Set(),passedModules=new Set(),assessmentSubmitted=false,assessmentAnswers={};
+let selectedGame=[],matchedPairs=new Set(),sequenceStep=0;
+
+function navItems(){
+ const nav=document.getElementById("courseNav");
+ let out=`<div class="nav-group"><button class="nav-link ${current.type==="overview"?"active":""}" onclick="showOverview()"><span class="status">i</span><span>Course overview</span></button></div>`;
+ modules.forEach((m,mi)=>{
+  out+=`<div class="nav-group"><div class="nav-group-title">Module ${mi+1}</div>`;
+  m.lessons.forEach((l,li)=>{
+   const k=`m${mi}l${li}`,done=completed.has(k);
+   out+=`<button class="nav-link ${current.type==="lesson"&&current.module===mi&&current.lesson===li?"active":""} ${done?"done":""}" onclick="showLesson(${mi},${li})"><span class="status">${done?"✓":""}</span><span>${l.title}</span></button>`;
+  });
+  out+=`<button class="nav-link ${current.type==="moduleCheck"&&current.module===mi?"active":""} ${passedModules.has(mi)?"done":""}" onclick="showModuleCheck(${mi})"><span class="status">${passedModules.has(mi)?"✓":"?"}</span><span>Module ${mi+1} knowledge check</span></button></div>`;
+ });
+ out+=`<div class="nav-group"><div class="nav-group-title">Course completion</div><button class="nav-link ${current.type==="assessment"?"active":""}" onclick="showAssessment()"><span class="status">✓</span><span>Final assessment</span></button><button class="nav-link ${current.type==="results"?"active":""}" onclick="showResults()"><span class="status">▤</span><span>Completion summary</span></button></div>`;
+ nav.innerHTML=out;
+ const totalLessons=modules.reduce((n,m)=>n+m.lessons.length,0),total=totalLessons+modules.length;
+ const pct=Math.round((completed.size+passedModules.size)/total*100);
+ document.getElementById("progressText").textContent=pct+"%";
+ document.getElementById("progressFill").style.width=pct+"%";
+ document.getElementById("progressBar").setAttribute("aria-valuenow",pct);
+}
+function showOverview(){current={type:"overview",module:0,lesson:0};render()}
+function showLesson(mi,li){current={type:"lesson",module:mi,lesson:li};selectedGame=[];matchedPairs=new Set();sequenceStep=0;render()}
+function showModuleCheck(mi){current={type:"moduleCheck",module:mi,lesson:0};render()}
+function showAssessment(){current={type:"assessment",module:0,lesson:0};render()}
+function showResults(){current={type:"results",module:0,lesson:0};render()}
+function render(){
+ navItems();const area=document.getElementById("contentArea");
+ if(current.type==="overview")area.innerHTML=overviewHTML();
+ if(current.type==="lesson")area.innerHTML=lessonHTML(current.module,current.lesson);
+ if(current.type==="moduleCheck")area.innerHTML=moduleCheckHTML(current.module);
+ if(current.type==="assessment")area.innerHTML=assessmentHTML();
+ if(current.type==="results")area.innerHTML=resultsHTML();
+ document.getElementById("backBtn").disabled=current.type==="overview";
+ document.getElementById("nextBtn").textContent=current.type==="results"?"Return to overview":current.type==="assessment"?"View completion summary":current.type==="moduleCheck"?(current.module===4?"Continue to final assessment":"Continue to next module"):"Next";
+ document.getElementById("nextBtn").disabled=current.type==="results";
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function overviewHTML(){
+ return `<section class="panel"><div class="section-kicker">Course overview</div><h2>Welcome to Healthcare TPA Foundations</h2><p>This mini-course introduces the healthcare Third-Party Administration environment and the foundational knowledge employees need before beginning client-specific systems and operational training.</p><p>You will learn how health plans are administered, how claims move through a general process, how common terminology is used, and why customer service and privacy responsibilities matter.</p><div class="learning-objectives"><strong>By the end of this course, you should be able to:</strong><ul><li>Explain the role of a healthcare TPA and identify key participants.</li><li>Describe basic self-funded health plan concepts and common benefit terms.</li><li>Explain the general healthcare claims lifecycle and adjudication.</li><li>Recognize common TPA and health plan terminology.</li><li>Identify appropriate customer service, privacy, and escalation practices.</li></ul></div><h3>Our learning approach</h3><div class="framework-grid"><div class="framework-card"><strong>LEARN</strong><span>Build foundational knowledge through clear instruction.</span></div><div class="framework-card"><strong>EXPLORE</strong><span>Interact with fictional workplace simulations.</span></div><div class="framework-card"><strong>REINFORCE</strong><span>Strengthen terminology and recall through purposeful games.</span></div><div class="framework-card"><strong>APPLY</strong><span>Demonstrate understanding through module checks and final assessment.</span></div></div><h3>How to complete the course</h3><ol><li>Complete both lessons in each module. In Modules 2, 3, and 4, Lesson 1 presents the instructional content and Lesson 2 provides a related guided simulation for applying it.</li><li>Explore the interactive practice or educational game provided in each lesson, as applicable.</li><li>Complete the single knowledge check at the end of each module. A score of 80% is required to pass each module check.</li><li>Complete the 15-question final assessment. A score of 80% or higher is required to pass.</li></ol><div class="notice"><strong>About the practice records:</strong> Every name, member and provider reference, claim and plan number, date, status, service description, benefit detail, and dollar amount displayed in the interactive examples is invented for instruction. The records are not connected to a real person, employer, health plan, provider, claim, or TPA platform. Do not use the sample values to answer an actual member inquiry, interpret a real claim, or make a coverage or payment decision. In a workplace, always verify information in the employer's approved system and follow the governing plan documents and procedures. This course provides foundational education; it does not replace client-specific system training or role-specific authorization.</div><button class="action-btn" style="margin-top:18px" onclick="showLesson(0,0)">Begin Module 1</button></section>`;
+}
+function experienceHTML(mi,li){
+ const m=modules[mi];
+ if(m.system && li===0) return "";
+ if(m.system && li===1){
+  return `<div class="interaction"><div class="interaction-header"><span class="interaction-tag">Explore · Mock TPA system</span></div><h3>${m.system.title}</h3><p>${m.system.intro}</p>${m.system.html}</div>`;
+ }
+ if(li===0){
+  const cards=m.sim.cards.map((c,i)=>`<button type="button" class="flip-card" onclick="revealSim(${i})" id="simcard${i}" aria-expanded="false"><span class="flip-front"><span class="flip-title">${c[0]}</span><span class="flip-hint">Select to reveal role or details</span></span><span class="flip-back">${c[1]}</span></button>`).join("");
+  return `<div class="interaction"><div class="interaction-header"><span class="interaction-tag">Explore · Interactive simulation</span></div><h3>${m.sim.title}</h3><p>${m.sim.intro}</p><p class="notice"><strong>Select a card below.</strong> Each card opens to reveal the participant's role or the details of the sample plan. Select it again to close it.</p><div class="sim-grid">${cards}</div></div>`;
+ }
+ if(m.game.sequence){
+  return `<div class="interaction"><div class="interaction-header"><span class="interaction-tag">Reinforce · Educational game</span></div><h3>${m.game.title}</h3><p>${m.game.intro}</p><p><strong>Choose the next stage in the general claims lifecycle.</strong></p><div class="game-board">${m.game.sequence.map((x,i)=>`<button class="game-item" id="seq${i}" onclick="sequenceChoose(${i})">${x}</button>`).join("")}</div><div id="gameFeedback" class="feedback"></div><button class="quiet-btn" onclick="resetSequence()">Play again</button></div>`;
+ }
+ const shuffledDefinitions=shuffleItems(m.game.pairs.map((p,i)=>({pairIndex:i,text:p[1]})));
+ return `<div class="interaction"><div class="interaction-header"><span class="interaction-tag">Reinforce · Educational game</span></div><h3>${m.game.title}</h3><p>${m.game.intro}</p><p><strong>Read each term in the first column. Then find its matching definition in the independently arranged second column.</strong></p><div class="game-board" id="gameBoard"><div class="game-column"><span class="term-label">TERM · Select one</span>${m.game.pairs.map((p,i)=>`<button class="game-item" id="term${i}" onclick="selectMatch('t',${i})">${p[0]}</button>`).join("")}</div><div class="game-column"><span class="definition-label">DEFINITION · Select the match</span>${shuffledDefinitions.map(d=>`<button class="game-item" id="def${d.pairIndex}" onclick="selectMatch('d',${d.pairIndex})">${d.text}</button>`).join("")}</div></div><div class="game-controls"><button class="quiet-btn" onclick="resetGame()">Reset game</button><span id="matchCount" class="notice">0 of ${m.game.pairs.length} matches</span></div><div id="gameFeedback" class="feedback"></div></div>`;
 }
 
-document.getElementById("finalAssessment").addEventListener("submit", function(event) {
-    event.preventDefault();
-
-    let score = 0;
-    let unanswered = false;
-
-    finalQuestions.forEach((question, index) => {
-        const selected = document.querySelector(`input[name="final-q${index}"]:checked`);
-
-        if (!selected) {
-            unanswered = true;
-        } else if (Number(selected.value) === question.answer) {
-            score++;
-        }
-    });
-
-    if (unanswered) {
-        alert("Please answer all 15 questions before submitting the final assessment.");
-        return;
-    }
-
-    const percentage = Math.round((score / finalQuestions.length) * 100);
-    lastFinalScore = percentage;
-    assessmentPassed = percentage >= 80;
-
-    const results = document.getElementById("assessmentResults");
-    results.style.display = "block";
-
-    document.getElementById("resultScore").textContent =
-        score + " / " + finalQuestions.length + " (" + percentage + "%)";
-
-    document.getElementById("resultMessage").textContent =
-        assessmentPassed
-            ? "Congratulations! You have met the passing requirement."
-            : "You have not yet met the passing requirement. Review the course material and try again.";
-
-    const status = document.getElementById("resultStatus");
-    status.textContent = assessmentPassed ? "PASSED" : "NOT PASSED";
-    status.className = assessmentPassed ? "result-pass" : "result-fail";
-
-    document.getElementById("reportButton").style.display =
-        assessmentPassed ? "inline-block" : "none";
-
-    document.getElementById("reportPanel").style.display =
-        assessmentPassed ? "block" : "none";
-
-    document.getElementById("completionReport").style.display = "none";
-
-    completedSections.assessment = assessmentPassed;
-    updateProgress();
-
-    results.scrollIntoView({ behavior: "smooth", block: "start" });
-});
-
-function retakeAssessment() {
-    document.getElementById("finalAssessment").reset();
-    document.getElementById("assessmentResults").style.display = "none";
-    document.getElementById("reportPanel").style.display = "none";
-    document.getElementById("completionReport").style.display = "none";
-
-    lastFinalScore = null;
-    assessmentPassed = false;
-    completedSections.assessment = false;
-
-    updateProgress();
-
-    document.getElementById("finalAssessment").scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-    });
+function lessonHTML(mi,li){
+ const m=modules[mi],l=m.lessons[li],k=`m${mi}l${li}`;
+ const lessonContent=(m.system && li===1)?"":`<div class="lesson-block">${l.body}</div>`;
+ const completionPrompt=(m.system && li===0)?"Review the instructional content, then mark this lesson complete to continue.":"Complete the interactive activity in this lesson, then mark the lesson complete to continue.";
+ return `<section class="panel"><div class="section-kicker">Module ${mi+1} · Lesson ${li+1} of 2</div><h2>${l.title}</h2><p><strong>Learning objective:</strong> ${l.objective}</p>${lessonContent}${experienceHTML(mi,li)}<div class="notice">${completed.has(k)?"This lesson has been marked complete.":completionPrompt}</div><button class="action-btn" style="margin-top:14px" onclick="completeLesson(${mi},${li})">${completed.has(k)?"Lesson completed ✓":"Mark lesson complete"}</button></section>`;
+}
+function claimWorkspace(section,button){
+ const panel=document.getElementById("claimWorkspaceContent"); if(!panel)return;
+ document.querySelectorAll('.workspace-nav button').forEach(b=>b.classList.remove('active')); if(button)button.classList.add('active');
+ const guide=document.getElementById("claimWorkspaceGuide");
+ const guides={
+  queue:`<strong>CSR focus: Start with the work queue</strong><ul><li>Notice the claim reference and service type.</li><li>Read the queue status before opening a record.</li><li>A queue status describes workflow position; it is not a payment decision.</li></ul>`,
+  details:`<strong>CSR focus: Read the claim details</strong><ul><li>Identify the submission source and claim type. This sample was created from a provider-submitted CMS-1500 professional claim.</li><li>Match the member and provider references to confirm you are viewing the correct record.</li><li>Check the date of service, place/type of service, and diagnosis or procedure information shown.</li><li>Notice the billed charge and current claim status. A billed charge is not necessarily the allowed amount or the member's responsibility.</li><li>Look for missing, inconsistent, or unclear information and follow the approved review or escalation process. Do not promise payment.</li></ul>`,
+  review:`<strong>CSR focus: Know what must be checked</strong><ul><li>Was the member eligible on the date of service?</li><li>Which plan provisions, exclusions, limitations, and network rules may apply?</li><li>Are provider, service, and claim details complete and consistent?</li><li>If information is missing or unclear, follow the organization's review or escalation process.</li></ul>`,
+  outcome:`<strong>CSR focus: Understand the status language</strong><ul><li>Pending means review or information gathering may still be underway.</li><li>Processed means the applicable processing step has been completed; it does not automatically mean the plan paid the full billed amount.</li><li>Denied and adjusted have specific meanings that must be explained using the actual claim record and approved guidance.</li><li>Do not independently change a claim outcome or promise payment.</li></ul>`
+ };
+ if(guide)guide.innerHTML=guides[section]||guides.queue;
+ const views={
+ queue:`<h4>Claims requiring review</h4><table class="workspace-table"><thead><tr><th>Reference</th><th>Service type</th><th>Queue status</th><th>Action</th></tr></thead><tbody><tr><td>CLM-10482</td><td>Office visit</td><td>Initial review</td><td><button class="workspace-action" onclick="claimWorkspace('details',document.querySelectorAll('.workspace-nav button')[1])">Open claim</button></td></tr><tr><td>CLM-10497</td><td>Diagnostic imaging</td><td>Information check</td><td><button class="workspace-action" onclick="claimWorkspace('details',document.querySelectorAll('.workspace-nav button')[1])">Open claim</button></td></tr></tbody></table><p class="workspace-note">A work queue organizes incoming or pending items. Queue labels and review steps differ across organizations and systems.</p>`,
+ details:`<h4>Claim details · CLM-10482</h4><p class="workspace-note"><strong>Submission source:</strong> Provider-submitted CMS-1500 professional claim · received May 14, 20XX · displayed here as a fictional TPA system record. Institutional claims commonly originate from a UB-04 (CMS-1450) submission or its electronic 837I transaction.</p><div class="workspace-grid"><div class="workspace-field"><small>Member reference</small><strong>MBR-00831</strong></div><div class="workspace-field"><small>Provider reference</small><strong>PRV-0146</strong></div><div class="workspace-field"><small>Provider name</small><strong>Harbor Family Clinic</strong></div><div class="workspace-field"><small>Date of service</small><strong>May 12, 20XX</strong></div><div class="workspace-field"><small>Claim type</small><strong>Professional · CMS-1500 / 837P</strong></div><div class="workspace-field"><small>Place of service</small><strong>Office</strong></div><div class="workspace-field"><small>Diagnosis code</small><strong>R05.9 · Sample code</strong></div><div class="workspace-field"><small>Procedure code</small><strong>99213 · Sample code</strong></div><div class="workspace-field"><small>Billed charge</small><strong>$185.00</strong></div><div class="workspace-field"><small>Claim status</small><strong>Pending review</strong></div></div><div class="document-task"><strong>CSR practice — What should you notice?</strong><ul><li>Does the member reference match the person asking about the claim?</li><li>Does the provider and date of service match the inquiry?</li><li>What kind of claim was submitted, and which source form is associated with it?</li><li>Is the claim still pending? What does that mean for what you can tell the member?</li><li>Is any information missing or inconsistent and in need of review?</li></ul></div><p class="workspace-note">This sample does not show an allowed amount, plan payment, or member responsibility. Those values cannot be inferred from the billed charge. The CSR should consult the appropriate claim details and approved guidance.</p>`,
+ review:`<h4>Claim review checklist</h4><table class="workspace-table"><thead><tr><th>Review area</th><th>What to look for</th></tr></thead><tbody><tr><td>Member eligibility</td><td>Coverage for the date of service—not simply today's status.</td></tr><tr><td>Plan provisions</td><td>Applicable benefits, exclusions, limitations, and requirements.</td></tr><tr><td>Provider and service data</td><td>Submitted details and applicable network or pricing information.</td></tr><tr><td>Required information</td><td>Missing, inconsistent, or additional information needs.</td></tr></tbody></table><p class="workspace-note">A CSR may identify and explain information, but claim review authority and decision steps depend on the employer's procedures and role assignments.</p>`,
+ outcome:`<h4>Claim disposition concepts</h4><div class="workspace-grid"><div class="workspace-field"><small>Processed</small><strong>Processing has been completed under applicable rules.</strong></div><div class="workspace-field"><small>Pending</small><strong>Additional review or information may be needed.</strong></div><div class="workspace-field"><small>Denied</small><strong>A benefit or payment is not approved under applicable requirements.</strong></div><div class="workspace-field"><small>Adjusted</small><strong>Claim information or its processing outcome has been revised.</strong></div></div><p class="workspace-note">The mock screen does not calculate or determine a claim outcome. It illustrates common workflow concepts only.</p>`
+ }; panel.innerHTML=views[section]||views.queue;
+}
+function planDocumentView(section,button){
+ const panel=document.getElementById("planDocumentContent");if(!panel)return;
+ const guide=document.getElementById("documentGuide");
+ if(guide)guide.innerHTML=`<strong>CSR focus: Read the plan document</strong><ul><li>Confirm the plan name, plan ID, and effective period.</li><li>Locate the benefit provision and member cost-sharing terms.</li><li>Check exclusions, limitations, network rules, and applicable conditions.</li><li>Use the governing plan terms; do not treat a summary label as a payment guarantee.</li></ul>`;
 }
 
-function showReport() {
-    document.getElementById("reportPanel").style.display = "block";
-
-    document.getElementById("reportPanel").scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-    });
+function planWorkspace(section,button){
+ const panel=document.getElementById("planWorkspaceContent"); if(!panel)return;
+ document.querySelectorAll('.workspace-nav button').forEach(b=>b.classList.remove('active')); if(button)button.classList.add('active');
+ const guide=document.getElementById("planWorkspaceGuide");
+ const guides={
+  overview:`<strong>CSR focus: Verify the eligibility record</strong><ul><li>Match the member reference and name.</li><li>Check coverage tier and effective date.</li><li>Confirm eligibility for the date asked about, not just today.</li></ul>`,
+  eligibility:`<strong>CSR focus: Verify eligibility details</strong><ul><li>Match the member reference to the correct person in the approved system.</li><li>Check the coverage tier and effective date.</li><li>Confirm the status for the date being asked about; a current status may not answer a past-date question.</li><li>Do not confirm coverage from a sample record or a single field alone.</li></ul>`,
+  benefits:`<strong>CSR focus: Locate the applicable benefit</strong><ul><li>Find the service category that matches the member's question.</li><li>Notice whether the entry is a brief summary or refers you to detailed plan provisions.</li><li>Check exclusions, limitations, network requirements, and other conditions in the governing plan information.</li><li>A general label such as “covered” is not enough to promise payment for a specific service.</li></ul>`,
+  costshare:`<strong>CSR focus: Read cost-sharing information carefully</strong><ul><li>Identify the deductible amount and how much has been credited.</li><li>Distinguish a fixed copayment from a percentage coinsurance amount.</li><li>Check whether the service, network status, and plan rules affect how cost sharing applies.</li><li>Never calculate or quote a final member amount without the complete claim and plan context.</li></ul>`
+ };
+ if(guide)guide.innerHTML=guides[section]||guides.overview;
+ const views={
+ overview:`<h4>Plan overview</h4><div class="workspace-grid"><div class="workspace-field"><small>Plan reference</small><strong>PLN-2207</strong></div><div class="workspace-field"><small>Funding arrangement</small><strong>Self-funded</strong></div><div class="workspace-field"><small>Plan year</small><strong>January 1 – December 31</strong></div><div class="workspace-field"><small>Administrative status</small><strong>Active</strong></div></div><p class="workspace-note">A plan record brings together reference information used during administration. Confirm the correct plan and plan year before using benefit details.</p>`,
+ eligibility:`<h4>Eligibility record · MBR-00831</h4><div class="workspace-grid"><div class="workspace-field"><small>Member name</small><strong>Jordan Lee (fictional)</strong></div><div class="workspace-field"><small>Member reference</small><strong>MBR-00831</strong></div><div class="workspace-field"><small>Plan ID</small><strong>HP-2207</strong></div><div class="workspace-field"><small>Coverage tier</small><strong>Employee + family</strong></div><div class="workspace-field"><small>Effective date</small><strong>January 1, 20XX</strong></div><div class="workspace-field"><small>Termination date</small><strong>None shown in this sample</strong></div><div class="workspace-field"><small>Record status</small><strong>Active sample record</strong></div><div class="workspace-field"><small>Last updated</small><strong>June 3, 20XX</strong></div></div><div class="document-task"><strong>CSR practice:</strong> The inquiry concerns a date of service of May 12, 20XX. Locate the effective date, member reference, plan ID, and coverage tier. Explain why the employee must confirm the record for the specific date in the approved system before answering.</div><p class="workspace-note">This fictional record illustrates common fields. Actual eligibility status, dependent details, and historical coverage must be verified in the employer's approved system.</p>`,
+ benefits:`<h4>Benefit reference</h4><table class="workspace-table"><thead><tr><th>Benefit category</th><th>Illustrative plan reference</th></tr></thead><tbody><tr><td>Primary care</td><td>Covered subject to plan terms</td></tr><tr><td>Specialist care</td><td>Covered subject to plan terms</td></tr><tr><td>Emergency services</td><td>Covered subject to plan terms</td></tr><tr><td>Preventive services</td><td>Refer to plan provisions</td></tr></tbody></table><p class="workspace-note">A benefit summary is a quick reference, not a substitute for the governing plan document or detailed coverage review.</p>`,
+ costshare:`<h4>Cost-sharing reference</h4><div class="workspace-grid"><div class="workspace-field"><small>Individual deductible</small><strong>$1,500</strong></div><div class="workspace-field"><small>Deductible credited</small><strong>$600</strong></div><div class="workspace-field"><small>Office visit copayment</small><strong>$25</strong></div><div class="workspace-field"><small>Coinsurance after deductible</small><strong>20% member share, when applicable</strong></div></div><p class="workspace-note">Amounts and rules vary by plan. Accumulators, network status, service category, and plan provisions may affect how cost sharing applies.</p>`
+ }; panel.innerHTML=views[section]||views.overview;
 }
 
-function generateReport() {
-    const name = document.getElementById("learnerName").value.trim();
-
-    if (!name) {
-        alert("Please enter your name to generate your completion report.");
-        return;
-    }
-
-    if (!assessmentPassed || lastFinalScore === null) {
-        alert("A passing final assessment score is required to generate a completion report.");
-        return;
-    }
-
-    document.getElementById("reportName").textContent = name;
-    document.getElementById("reportDate").textContent =
-        new Date().toLocaleDateString();
-
-    document.getElementById("reportScore").textContent =
-        lastFinalScore + "%";
-
-    document.getElementById("reportResult").textContent = "Passed";
-
-    document.getElementById("completionReport").style.display = "block";
-
-    document.getElementById("completionReport").scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-    });
+function revealSim(i){
+ const card=document.getElementById("simcard"+i);
+ if(!card)return;
+ const open=card.classList.toggle("revealed");
+ card.setAttribute("aria-expanded",String(open));
 }
 
-/* --------------------------------------------------
-   INITIALIZE COURSE
--------------------------------------------------- */
+function completeLesson(mi,li){
+ completed.add(`m${mi}l${li}`);navItems();
+ const msg=document.querySelector(".notice");if(msg)msg.textContent="This lesson has been marked complete.";
+ const btn=document.querySelector(".panel > .action-btn");if(btn)btn.textContent="Lesson completed ✓";
+}
+function shuffleItems(items){
+ const shuffled=[...items];
+ for(let i=shuffled.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];}
+ if(shuffled.length>1 && shuffled.every((item,index)=>item.pairIndex===index)){shuffled.push(shuffled.shift());}
+ return shuffled;
+}
 
-renderModuleChecks();
-renderFinalQuestions();
-
-document.getElementById("year").textContent = new Date().getFullYear();
-
-showSlide(0);
+function selectMatch(type,i){
+ const g=modules[current.module].game;if(!g.pairs||matchedPairs.has(i))return;
+ if(!selectedGame.length){selectedGame=[type,i];document.getElementById((type==="t"?"term":"def")+i).classList.add("selected");return}
+ const [firstType,firstIndex]=selectedGame;document.getElementById((firstType==="t"?"term":"def")+firstIndex).classList.remove("selected");selectedGame=[];
+ const fb=document.getElementById("gameFeedback");
+ if(firstType===type){fb.className="feedback show try";fb.textContent="Choose one term and one description.";return}
+ const term=type==="t"?i:firstIndex,def=type==="d"?i:firstIndex;
+ if(term===def){matchedPairs.add(term);document.getElementById("term"+term).classList.add("matched");document.getElementById("def"+def).classList.add("matched");document.getElementById("matchCount").textContent=matchedPairs.size+" of "+g.pairs.length+" matches";fb.className="feedback show good";fb.textContent=matchedPairs.size===g.pairs.length?"All matches complete. You reinforced the key concepts.":"Match found: "+g.pairs[term][0]+". "+g.pairs[term][1]}
+ else{fb.className="feedback show try";fb.textContent="That pair does not match. Try another description."}
+}
+function resetGame(){selectedGame=[];matchedPairs=new Set();showLesson(current.module,1)}
+function sequenceChoose(i){
+ const seq=modules[current.module].game.sequence,fb=document.getElementById("gameFeedback");
+ if(i===sequenceStep){document.getElementById("seq"+i).classList.add("matched");sequenceStep++;fb.className="feedback show good";fb.textContent=sequenceStep===seq.length?"Sequence complete. You placed the general claims stages in order.":"Correct next step. Continue with the next stage."}
+ else{fb.className="feedback show try";fb.textContent="That is not the next step in this general sequence. Review the process and try again."}
+}
+function resetSequence(){sequenceStep=0;modules[current.module].game.sequence.forEach((_,i)=>document.getElementById("seq"+i).classList.remove("matched"));const fb=document.getElementById("gameFeedback");fb.className="feedback";fb.textContent=""}
+function moduleCheckHTML(mi){
+ const m=modules[mi],qs=m.quiz,passed=passedModules.has(mi);
+ return `<section class="panel"><div class="section-kicker">Module ${mi+1} · Knowledge check</div><h2>${m.title}: Knowledge Check</h2><p>Answer these five questions to demonstrate your understanding of the module. You need at least four correct answers (80%) to pass.</p><form id="moduleQuizForm">${qs.map((q,i)=>`<div class="assessment-question"><p>${i+1}. ${q[0]}</p><div class="choice-list">${q[1].map((o,j)=>`<label class="choice"><input type="radio" name="mq${i}" value="${j}"><span>${o}</span></label>`).join("")}</div></div>`).join("")}<button type="button" class="action-btn" onclick="submitModuleCheck(${mi})">Submit module knowledge check</button></form><div id="moduleQuizResult"></div>${passed?'<div class="callout"><strong>Module passed:</strong> Your browser has recorded a passing result for this module.</div>':""}</section>`;
+}
+function submitModuleCheck(mi){
+ const qs=modules[mi].quiz,answers=[],missing=[];
+ qs.forEach((q,i)=>{const el=document.querySelector(`input[name="mq${i}"]:checked`);if(!el)missing.push(i+1);else answers[i]=Number(el.value)});
+ const result=document.getElementById("moduleQuizResult");
+ if(missing.length){result.className="feedback show try";result.textContent="Please answer all questions before submitting. Unanswered: "+missing.join(", ")+".";
+ return}
+ let score=0;qs.forEach((q,i)=>{if(answers[i]===q[2])score++});
+ const pct=Math.round(score/qs.length*100),pass=pct>=80;
+ result.className="result-card";
+ result.innerHTML=`<div class="result-score">${score} / ${qs.length} · ${pct}%</div><h3>${pass?"Module check passed":"Review and try again"}</h3><p>${pass?"You met the 80% passing requirement for this module.":"You need at least 4 correct answers. Review the lessons and activities, then retake this knowledge check."}</p><h3>Answer key and module references</h3>${qs.map((q,i)=>`<div class="assessment-question"><p><strong>${i+1}. ${answers[i]===q[2]?"Correct":"Review"}:</strong> ${q[0]}</p><p><strong>Your answer:</strong> ${q[1][answers[i]]}</p><p><strong>Correct answer:</strong> ${q[1][q[2]]}</p><p><strong>Why this is correct:</strong> ${q[4]}</p><p><strong>Where to find it:</strong> ${q[3]}</p></div>`).join("")}<button class="secondary-btn" onclick="${pass?(mi===4?"showAssessment()":"showLesson("+ (mi+1) +",0)"):"showModuleCheck("+mi+")"}">${pass?(mi===4?"Continue to final assessment":"Continue to next module"):"Retake knowledge check"}</button>`;
+ if(pass){passedModules.add(mi);navItems()}
+}
+function assessmentHTML(){
+ return `<section class="panel"><div class="section-kicker">Course assessment</div><h2>Final knowledge assessment</h2><p>This assessment contains 15 questions—three aligned questions from each of the five modules. Every question is based on material taught in the course. Select one answer for each question. A score of 80% (12 correct answers) is required to pass. After submission, review the answer key for the correct response, an explanation, and the module and lesson where the information was taught.</p><div class="notice">Complete all five module knowledge checks before taking the final assessment. You may revisit lessons at any time.</div><form id="assessmentForm">${assessment.map((q,i)=>`<div class="assessment-question"><p>${i+1}. ${q[0]}</p><div class="choice-list">${q[1].map((o,j)=>`<label class="choice"><input type="radio" name="aq${i}" value="${j}" ${assessmentAnswers[i]===j?"checked":""}><span>${o}</span></label>`).join("")}</div></div>`).join("")}<button type="button" class="action-btn" onclick="submitAssessment()">Submit final assessment</button></form><div id="assessmentResult"></div></section>`;
+}
+function submitAssessment(){
+ let score=0,missing=[];assessment.forEach((q,i)=>{const el=document.querySelector(`input[name="aq${i}"]:checked`);if(!el)missing.push(i+1);else assessmentAnswers[i]=Number(el.value)});
+ if(missing.length){const box=document.getElementById("assessmentResult");box.className="feedback show try";box.textContent="Please answer all questions before submitting. Still unanswered: "+missing.join(", ")+".";
+ return}
+ assessment.forEach((q,i)=>{if(assessmentAnswers[i]===q[2])score++});
+ assessmentSubmitted=true;const pct=Math.round(score/assessment.length*100),passed=pct>=80;
+ const review=assessment.map((q,i)=>`<div class="assessment-question"><p>${i+1}. ${q[0]}</p><p><strong>Your response:</strong> ${q[1][assessmentAnswers[i]]}</p><p><strong>Correct response:</strong> ${q[1][q[2]]}</p><p><strong>Why this is correct:</strong> ${q[4]}</p><p><strong>Where to review:</strong> ${q[3]}</p></div>`).join("");
+ document.getElementById("assessmentResult").innerHTML=`<div class="result-card"><div class="section-kicker">Assessment result</div><div class="result-score">${score} / ${assessment.length} · ${pct}%</div><h3>${passed?"Assessment passed":"Additional review recommended"}</h3><p>${passed?"You met the required passing score.":"You did not reach the required 80% passing score. Review the course content and retake the assessment."}</p><p><strong>Passing requirement:</strong> 12 of 15 correct answers.</p><button class="secondary-btn" onclick="showResults()">View completion summary</button> <button class="quiet-btn" onclick="retakeAssessment()">Retake assessment</button></div><h3>Answer review</h3>${review}`;
+ document.querySelectorAll("#assessmentForm input").forEach(x=>x.disabled=true);
+}
+function retakeAssessment(){assessmentSubmitted=false;assessmentAnswers={};showAssessment()}
+function resultsHTML(){
+ const score=assessmentSubmitted?assessment.reduce((n,q,i)=>n+(assessmentAnswers[i]===q[2]?1:0),0):0,passed=assessmentSubmitted&&score>=12;
+ return `<section class="panel"><div class="section-kicker">Course completion</div><h2>Completion summary</h2><p>This page summarizes activity recorded in this browser during this course session.</p><div class="result-card"><p><strong>Course:</strong> Introduction to Healthcare Third-Party Administration</p><p><strong>Lessons marked complete:</strong> ${completed.size} of 10</p><p><strong>Module knowledge checks passed:</strong> ${passedModules.size} of 5</p><p><strong>Final assessment:</strong> ${assessmentSubmitted?score+" of 15 ("+Math.round(score/15*100)+"%)":"Not submitted"}</p><p><strong>Assessment status:</strong> ${passed?"Passed":assessmentSubmitted?"Not passed":"Pending"}</p><p><strong>Date generated:</strong> ${new Date().toLocaleDateString()}</p></div><div class="notice">This summary is generated in the browser for the learner to print or save as a PDF. It is not automatically sent to SHARENMA, an employer, HR, or a client system. Organizations should establish their own process for receiving and retaining completion documentation.</div><div class="no-print" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button class="action-btn" onclick="window.print()">Print / Save as PDF</button><button class="quiet-btn" onclick="showAssessment()">Return to assessment</button></div></section>`;
+}
+function goBack(){
+ if(current.type==="lesson"){if(current.lesson===1)showLesson(current.module,0);else if(current.module>0)showModuleCheck(current.module-1);else showOverview()}
+ else if(current.type==="moduleCheck")showLesson(current.module,1);
+ else if(current.type==="assessment")showModuleCheck(4);
+ else if(current.type==="results")showAssessment();
+}
+function goNext(){
+ if(current.type==="overview")showLesson(0,0);
+ else if(current.type==="lesson"){if(current.lesson===0)showLesson(current.module,1);else showModuleCheck(current.module)}
+ else if(current.type==="moduleCheck"){if(current.module<4)showLesson(current.module+1,0);else showAssessment()}
+ else if(current.type==="assessment")showResults();
+ else if(current.type==="results")showOverview();
+}
+function resetCourse(){
+ if(!confirm("Reset lesson completion and assessment activity for this course in this browser?"))return;
+ completed=new Set();passedModules=new Set();assessmentSubmitted=false;assessmentAnswers={};showOverview();
+}
+render();
 
 </script>
-
 </body>
 </html>
