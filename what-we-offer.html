@@ -4,14 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta name="description" content="Explore SHARENMA Learning Technologies educational resources, online learning, and professional development opportunities for healthcare administration professionals.">
-
+    <meta name="description" content="SHARENMA Learning Technologies provides foundational Healthcare Third-Party Administration training to prepare employees for client-specific system training and real-world healthcare administration work.">
     <title>What We Offer | SHARENMA Learning Technologies</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
         :root {
@@ -26,9 +24,9 @@
         }
 
         * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
         }
 
         html {
@@ -43,22 +41,23 @@
         }
 
         a {
+            color: inherit;
             text-decoration: none;
         }
 
         .container {
-            width: 90%;
-            max-width: 1150px;
-            margin: auto;
+            width: min(1120px, 90%);
+            margin: 0 auto;
         }
 
-        /* HEADER */
+        /* Header and navigation */
 
         header {
             background: var(--white);
-            border-bottom: 1px solid rgba(55, 63, 81, 0.12);
-            position: relative;
-            z-index: 10;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(27, 27, 30, 0.07);
         }
 
         .header-inner {
@@ -66,36 +65,37 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 25px;
-            padding: 15px 0;
+            gap: 30px;
+            padding: 14px 0;
         }
 
         .brand {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.25;
+            flex-shrink: 0;
+        }
+
+        .brand-name {
             color: var(--primary);
-            font-size: 1.3rem;
-            font-weight: 900;
-            letter-spacing: 0.5px;
-            line-height: 1.2;
+            font-size: 1.35rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
         }
 
-        .brand span {
-            display: block;
-            color: var(--accent);
-            font-size: 0.76rem;
-            font-weight: 700;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            margin-top: 5px;
+        .brand-tagline {
+            color: #626977;
+            font-size: 0.72rem;
+            letter-spacing: 0.035em;
+            margin-top: 4px;
         }
-
-        /* NAVIGATION - NO BACKGROUNDS */
 
         nav {
             display: flex;
             align-items: center;
             justify-content: flex-end;
             flex-wrap: wrap;
-            gap: 22px;
+            gap: 25px;
         }
 
         nav a {
@@ -115,379 +115,560 @@
             background: transparent;
         }
 
-        /* HERO */
+        nav a:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 5px;
+        }
+
+        /* Hero */
 
         .hero {
-            background: linear-gradient(125deg, var(--primary), #46566D);
+            background: linear-gradient(120deg, var(--primary), #4B586E);
             color: var(--white);
-            padding: 95px 0;
-            text-align: center;
+            padding: 90px 0 85px;
+        }
+
+        .hero-content {
+            max-width: 850px;
         }
 
         .eyebrow {
             color: var(--accent);
-            font-size: 0.82rem;
-            font-weight: 900;
-            letter-spacing: 2px;
             text-transform: uppercase;
+            letter-spacing: 0.14em;
+            font-size: 0.82rem;
+            font-weight: 800;
             margin-bottom: 15px;
         }
 
         .hero .eyebrow {
-            color: #A9DCE0;
+            color: #B8E2E6;
         }
 
         .hero h1 {
-            font-size: clamp(2.2rem, 5vw, 3.5rem);
-            line-height: 1.2;
-            margin-bottom: 22px;
+            font-size: clamp(2.3rem, 5vw, 3.5rem);
+            line-height: 1.15;
+            margin-bottom: 24px;
+            font-weight: 800;
         }
 
         .hero p {
-            max-width: 760px;
-            margin: 0 auto;
-            font-size: 1.15rem;
-            color: #E7EBF1;
+            font-size: 1.16rem;
+            max-width: 790px;
+            color: #EDF1F6;
+            margin-bottom: 30px;
         }
 
-        /* GENERAL SECTIONS */
+        .hero-emphasis {
+            display: inline-block;
+            border-left: 4px solid var(--accent);
+            padding: 8px 0 8px 18px;
+            color: var(--white);
+            font-size: 1.08rem;
+            font-weight: 700;
+        }
+
+        /* General sections */
 
         section {
             padding: 75px 0;
         }
 
         .section-heading {
-            text-align: center;
             max-width: 780px;
-            margin: 0 auto 45px;
+            margin: 0 auto 42px;
+            text-align: center;
         }
 
         .section-heading h2 {
             color: var(--primary);
-            font-size: clamp(1.8rem, 3vw, 2.5rem);
+            font-size: clamp(1.8rem, 3vw, 2.45rem);
             line-height: 1.25;
-            margin-bottom: 15px;
+            margin-bottom: 16px;
         }
 
         .section-heading p {
-            color: #515866;
+            color: #555D69;
             font-size: 1.05rem;
         }
 
-        /* INTRODUCTION */
-
-        .intro {
+        .intro-section {
             background: var(--white);
         }
 
         .intro-content {
             max-width: 900px;
-            margin: auto;
-            text-align: center;
+            margin: 0 auto;
+        }
+
+        .intro-content h2 {
+            color: var(--primary);
+            font-size: clamp(1.8rem, 3vw, 2.4rem);
+            line-height: 1.25;
+            margin-bottom: 22px;
         }
 
         .intro-content p {
+            color: #4F5662;
             font-size: 1.08rem;
-            color: #4D5360;
-            margin-bottom: 15px;
+            margin-bottom: 17px;
         }
 
-        /* EDUCATIONAL OFFERINGS */
-
-        .offerings {
+        .intro-highlight {
+            margin-top: 30px;
+            padding: 24px 28px;
             background: var(--light);
+            border-left: 5px solid var(--accent);
+            border-radius: 0 8px 8px 0;
+            color: var(--primary);
+            font-size: 1.15rem;
+            font-weight: 700;
         }
 
-        .offer-grid {
+        /* Learning approach */
+
+        .approach-section {
+            background: var(--background);
+        }
+
+        .approach-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 25px;
         }
 
-        .offer-card {
+        .approach-card {
             background: var(--white);
-            padding: 35px 28px;
-            border-radius: 10px;
-            border-top: 5px solid var(--accent);
+            padding: 30px;
+            border-radius: 12px;
             box-shadow: 0 5px 18px rgba(27, 27, 30, 0.06);
         }
 
-        .offer-icon {
-            width: 54px;
-            height: 54px;
+        .step-number {
+            width: 44px;
+            height: 44px;
             display: flex;
             align-items: center;
             justify-content: center;
-            background: var(--background);
-            color: var(--primary);
             border-radius: 50%;
-            font-size: 1.45rem;
-            font-weight: 900;
-            margin-bottom: 22px;
+            background: var(--accent);
+            color: var(--white);
+            font-size: 1.15rem;
+            font-weight: 800;
+            margin-bottom: 20px;
         }
 
-        .offer-card h3 {
+        .approach-card h3 {
             color: var(--primary);
-            font-size: 1.3rem;
-            margin-bottom: 13px;
+            font-size: 1.25rem;
+            margin-bottom: 12px;
         }
 
-        .offer-card p {
-            color: #555C68;
+        .approach-card p {
+            color: #59616D;
             font-size: 0.98rem;
         }
 
-        /* LEARNING AREAS */
+        /* Industry knowledge */
 
-        .learning-areas {
+        .foundation-section {
             background: var(--white);
         }
 
-        .area-grid {
+        .foundation-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 22px;
         }
 
-        .area-card {
+        .foundation-card {
+            padding: 27px;
             background: var(--light);
-            padding: 28px;
-            border-radius: 8px;
-            border-left: 5px solid var(--accent);
+            border: 1px solid #E5E9EF;
+            border-radius: 10px;
         }
 
-        .area-card h3 {
+        .foundation-card h3 {
             color: var(--primary);
             font-size: 1.2rem;
             margin-bottom: 10px;
         }
 
-        .area-card p {
-            color: #555C68;
+        .foundation-card p {
+            color: #59616D;
+            font-size: 0.97rem;
         }
 
-        /* MINI COURSE */
+        .foundation-card ul {
+            padding-left: 20px;
+            margin-top: 12px;
+            color: #59616D;
+        }
 
-        .mini-course {
+        .foundation-card li {
+            margin-bottom: 6px;
+        }
+
+        /* Applied learning */
+
+        .applied-section {
+            background: var(--light);
+        }
+
+        .applied-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 45px;
+            align-items: center;
+        }
+
+        .applied-content h2 {
+            color: var(--primary);
+            font-size: clamp(1.8rem, 3vw, 2.35rem);
+            line-height: 1.25;
+            margin-bottom: 20px;
+        }
+
+        .applied-content p {
+            color: #555D69;
+            margin-bottom: 16px;
+        }
+
+        .example-panel {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(27, 27, 30, 0.07);
+        }
+
+        .example-panel h3 {
+            color: var(--primary);
+            font-size: 1.2rem;
+            margin-bottom: 18px;
+        }
+
+        .example-list {
+            list-style: none;
+        }
+
+        .example-list li {
+            padding: 13px 0;
+            border-bottom: 1px solid #E5E9EF;
+            color: #505866;
+        }
+
+        .example-list li:last-child {
+            border-bottom: none;
+        }
+
+        .example-list strong {
+            color: var(--primary);
+        }
+
+        /* What varies */
+
+        .variation-section {
             background: var(--background);
         }
 
-        .course-panel {
+        .variation-content {
+            max-width: 900px;
+            margin: 0 auto;
             background: var(--white);
             border-radius: 12px;
-            padding: 45px;
-            display: grid;
-            grid-template-columns: 1.4fr 0.8fr;
-            gap: 40px;
-            align-items: center;
-            box-shadow: 0 6px 22px rgba(27, 27, 30, 0.07);
+            padding: 38px;
         }
 
-        .course-panel h2 {
+        .variation-content h2 {
             color: var(--primary);
-            font-size: 2rem;
-            line-height: 1.25;
-            margin-bottom: 16px;
+            font-size: clamp(1.7rem, 3vw, 2.2rem);
+            margin-bottom: 17px;
         }
 
-        .course-panel p {
-            color: #555C68;
-            margin-bottom: 16px;
+        .variation-content > p {
+            color: #555D69;
+            margin-bottom: 22px;
         }
 
-        .course-details {
+        .variation-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-top: 25px;
+        }
+
+        .variation-item {
+            padding: 20px;
             background: var(--light);
-            padding: 25px;
             border-radius: 8px;
         }
 
-        .course-details h3 {
+        .variation-item h3 {
             color: var(--primary);
-            margin-bottom: 12px;
-        }
-
-        .course-details ul {
-            padding-left: 20px;
-            color: #555C68;
-        }
-
-        .course-details li {
+            font-size: 1.05rem;
             margin-bottom: 8px;
         }
 
-        /* OUR APPROACH */
+        .variation-item p {
+            color: #59616D;
+            font-size: 0.92rem;
+        }
 
-        .approach {
+        /* Training areas */
+
+        .training-section {
+            background: var(--white);
+        }
+
+        .training-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .training-card {
+            padding: 27px;
+            border-top: 4px solid var(--accent);
             background: var(--light);
+            border-radius: 0 0 10px 10px;
         }
 
-        .approach-content {
-            max-width: 850px;
-            margin: auto;
+        .training-card h3 {
+            color: var(--primary);
+            font-size: 1.13rem;
+            margin-bottom: 10px;
+        }
+
+        .training-card p {
+            color: #59616D;
+            font-size: 0.96rem;
+        }
+
+        /* Mini course */
+
+        .mini-course-section {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .mini-course-content {
+            max-width: 900px;
+            margin: 0 auto;
             text-align: center;
         }
 
-        .approach-content p {
-            color: #515866;
-            font-size: 1.06rem;
-            margin-bottom: 16px;
+        .mini-course-content .eyebrow {
+            color: #B8E2E6;
         }
 
-        /* BUTTONS */
-
-        .button {
-            display: inline-block;
-            background: var(--accent);
-            color: var(--white);
-            padding: 13px 25px;
-            border-radius: 5px;
-            font-weight: 700;
-            margin-top: 12px;
-            transition: background 0.2s ease, transform 0.2s ease;
-        }
-
-        .button:hover {
-            background: var(--primary);
-            transform: translateY(-2px);
-        }
-
-        .button.secondary {
-            background: var(--primary);
-        }
-
-        .button.secondary:hover {
-            background: var(--accent);
-        }
-
-        /* CALL TO ACTION */
-
-        .cta {
-            background: var(--primary);
-            color: var(--white);
-            text-align: center;
-            padding: 70px 0;
-        }
-
-        .cta h2 {
+        .mini-course-content h2 {
             font-size: clamp(1.8rem, 3vw, 2.4rem);
-            margin-bottom: 15px;
+            line-height: 1.25;
+            margin-bottom: 18px;
         }
 
-        .cta p {
-            max-width: 700px;
-            margin: 0 auto 15px;
-            color: #E2E7EE;
+        .mini-course-content > p {
+            max-width: 760px;
+            margin: 0 auto 25px;
+            color: #EDF1F6;
             font-size: 1.05rem;
         }
 
-        /* FOOTER */
+        .course-topics {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin: 25px 0 32px;
+        }
+
+        .course-topics span {
+            border: 1px solid rgba(255,255,255,0.35);
+            border-radius: 30px;
+            padding: 8px 15px;
+            color: var(--white);
+            font-size: 0.9rem;
+        }
+
+        /* Buttons */
+
+        .button {
+            display: inline-block;
+            padding: 13px 27px;
+            background: var(--accent);
+            color: var(--white);
+            border: 2px solid var(--accent);
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 800;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .button:hover {
+            background: transparent;
+            color: var(--white);
+        }
+
+        .button-light {
+            background: var(--white);
+            border-color: var(--white);
+            color: var(--primary);
+        }
+
+        .button-light:hover {
+            color: var(--white);
+            border-color: var(--white);
+        }
+
+        /* Closing statement */
+
+        .closing-section {
+            background: var(--light);
+            text-align: center;
+        }
+
+        .closing-content {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .closing-content h2 {
+            color: var(--primary);
+            font-size: clamp(1.8rem, 3vw, 2.35rem);
+            margin-bottom: 18px;
+        }
+
+        .closing-content p {
+            color: #555D69;
+            font-size: 1.08rem;
+            margin-bottom: 25px;
+        }
+
+        /* Footer */
 
         footer {
             background: var(--dark);
             color: var(--white);
-            padding: 35px 0 25px;
+            padding: 45px 0 22px;
         }
 
-        .footer-inner {
+        .footer-content {
             display: flex;
             justify-content: space-between;
-            align-items: center;
+            align-items: flex-start;
+            gap: 35px;
             flex-wrap: wrap;
-            gap: 25px;
+            padding-bottom: 30px;
         }
 
         .footer-brand {
-            font-size: 1.05rem;
-            font-weight: 900;
+            max-width: 360px;
+        }
+
+        .footer-brand h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            letter-spacing: 0.03em;
         }
 
         .footer-brand p {
-            color: #BFC6D0;
-            font-size: 0.85rem;
-            font-weight: 400;
-            margin-top: 6px;
+            color: #C9CDD5;
+            font-size: 0.92rem;
         }
 
-        .footer-nav {
+        .footer-links h4 {
+            margin-bottom: 12px;
+            font-size: 1rem;
+        }
+
+        .footer-links nav {
             display: flex;
-            flex-wrap: wrap;
-            gap: 18px;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 8px;
         }
 
-        .footer-nav a {
-            color: #E2E7EE;
-            font-size: 0.9rem;
+        .footer-links nav a {
+            color: #D8DBE2;
+            font-size: 0.92rem;
+            font-weight: 500;
+            background: transparent;
         }
 
-        .footer-nav a:hover {
+        .footer-links nav a:hover {
             color: var(--accent);
+            background: transparent;
         }
 
         .copyright {
-            border-top: 1px solid rgba(255,255,255,0.15);
-            margin-top: 25px;
+            border-top: 1px solid #45464B;
             padding-top: 20px;
             text-align: center;
-            color: #BFC6D0;
-            font-size: 0.83rem;
+            color: #BFC3CA;
+            font-size: 0.85rem;
         }
 
-        /* RESPONSIVE */
+        /* Responsive layout */
 
         @media (max-width: 850px) {
             .header-inner {
                 flex-direction: column;
-                justify-content: center;
-                text-align: center;
+                align-items: flex-start;
+                gap: 15px;
             }
 
             nav {
-                justify-content: center;
-                gap: 16px;
+                justify-content: flex-start;
+                gap: 12px 22px;
             }
 
-            .offer-grid {
+            .approach-grid,
+            .training-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .applied-content {
                 grid-template-columns: 1fr;
             }
 
-            .course-panel {
+            .variation-grid {
                 grid-template-columns: 1fr;
             }
         }
 
         @media (max-width: 600px) {
             .hero {
-                padding: 70px 0;
+                padding: 65px 0;
             }
 
             section {
                 padding: 55px 0;
             }
 
+            .foundation-grid,
+            .approach-grid,
+            .training-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .variation-content {
+                padding: 25px;
+            }
+
+            .brand-name {
+                font-size: 1.2rem;
+            }
+
             nav {
-                justify-content: center;
-                gap: 10px 16px;
+                gap: 10px 17px;
             }
 
             nav a {
                 font-size: 0.88rem;
             }
 
-            .area-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .course-panel {
-                padding: 28px 22px;
-            }
-
-            .footer-inner {
+            .footer-content {
                 flex-direction: column;
-                text-align: center;
-            }
-
-            .footer-nav {
-                justify-content: center;
             }
         }
     </style>
@@ -495,12 +676,12 @@
 
 <body>
 
+    <!-- Main Header -->
     <header>
         <div class="container header-inner">
-
-            <a href="index.html" class="brand">
-                SHARENMA
-                <span>Learning Technologies</span>
+            <a class="brand" href="index.html" aria-label="SHARENMA Learning Technologies Home">
+                <span class="brand-name">SHARENMA</span>
+                <span class="brand-tagline">Learning Technologies</span>
             </a>
 
             <nav aria-label="Main navigation">
@@ -510,326 +691,461 @@
                 <a href="tpa-foundations-mini-course.html">Mini Course</a>
                 <a href="contact.html">Contact</a>
             </nav>
-
         </div>
     </header>
 
     <main>
 
-        <!-- HERO -->
-
+        <!-- Hero -->
         <section class="hero">
             <div class="container">
-                <p class="eyebrow">Our Educational Resources</p>
-
-                <h1>What We Offer</h1>
-
-                <p>
-                    Explore learning resources created to support healthcare
-                    administration professionals and organizations through
-                    practical education, professional development, and
-                    engaging digital learning experiences.
-                </p>
+                <div class="hero-content">
+                    <div class="eyebrow">Our Learning Environment</div>
+                    <h1>Healthcare TPA Foundations Before System Training</h1>
+                    <p>
+                        We provide industry-standard foundational training that helps employees
+                        understand the healthcare Third-Party Administration environment before
+                        they begin learning an organization's specific systems and workflows.
+                    </p>
+                    <div class="hero-emphasis">
+                        Learn the healthcare TPA environment before learning the client's system.
+                    </div>
+                </div>
             </div>
         </section>
 
-        <!-- INTRODUCTION -->
-
-        <section class="intro">
+        <!-- Introduction -->
+        <section class="intro-section">
             <div class="container">
-
                 <div class="intro-content">
+                    <div class="eyebrow">Why This Matters</div>
+                    <h2>Building the Knowledge Behind the Work</h2>
 
-                    <p class="eyebrow">Learning That Supports Professional Practice</p>
+                    <p>
+                        Employees entering the healthcare Third-Party Administration (TPA)
+                        field may bring customer service or administrative experience without
+                        having a background in healthcare benefits or claims operations.
+                    </p>
 
-                    <div class="section-heading">
-                        <h2>Building Knowledge for the Healthcare Administration Environment</h2>
+                    <p>
+                        They may be expected to understand health plans, member eligibility,
+                        benefit provisions, claims processing, and claim adjudication while
+                        simultaneously learning a new organization's software. Learning the
+                        terminology, the processes, and the technology all at once can make
+                        onboarding more challenging.
+                    </p>
+
+                    <p>
+                        SHARENMA addresses this knowledge gap by providing a structured
+                        learning environment focused on the foundational concepts and
+                        operational processes of healthcare TPA. Employees learn what the
+                        work involves and why the processes matter before they are introduced
+                        to the specific systems used by their organization.
+                    </p>
+
+                    <div class="intro-highlight">
+                        We teach the industry knowledge behind the system—not just how to
+                        navigate the system itself.
                     </div>
-
-                    <p>
-                        SHARENMA Learning Technologies develops educational
-                        resources designed to make complex healthcare
-                        administration concepts easier to understand and apply.
-                    </p>
-
-                    <p>
-                        Our learning content focuses on the knowledge,
-                        processes, and professional skills that support
-                        effective work across healthcare administration and
-                        third-party administration environments.
-                    </p>
-
                 </div>
-
             </div>
         </section>
 
-        <!-- EDUCATIONAL OFFERINGS -->
-
-        <section class="offerings">
+        <!-- Three-Step Approach -->
+        <section class="approach-section">
             <div class="container">
-
                 <div class="section-heading">
-                    <p class="eyebrow">How We Support Learning</p>
-
-                    <h2>Our Educational Offerings</h2>
-
+                    <div class="eyebrow">Our Approach</div>
+                    <h2>From Foundational Knowledge to Practical Understanding</h2>
                     <p>
-                        We create learning experiences that help individuals
-                        build foundational knowledge, strengthen practical
-                        skills, and continue developing professionally.
+                        Our learning environment helps employees build knowledge in stages,
+                        connecting healthcare concepts to the work they will perform.
                     </p>
                 </div>
 
-                <div class="offer-grid">
-
-                    <article class="offer-card">
-                        <div class="offer-icon" aria-hidden="true">01</div>
-
-                        <h3>Educational Resources</h3>
-
+                <div class="approach-grid">
+                    <article class="approach-card">
+                        <div class="step-number">1</div>
+                        <h3>Understand the Industry</h3>
                         <p>
-                            Access educational materials that introduce
-                            important healthcare administration concepts,
-                            explain industry processes, and provide
-                            foundational knowledge for professional practice.
+                            Build familiarity with healthcare TPA terminology, health plan
+                            structures, benefits, eligibility, claims, and the responsibilities
+                            involved in administering healthcare plans.
                         </p>
                     </article>
 
-                    <article class="offer-card">
-                        <div class="offer-icon" aria-hidden="true">02</div>
-
-                        <h3>Online Learning</h3>
-
+                    <article class="approach-card">
+                        <div class="step-number">2</div>
+                        <h3>See How Processes Work</h3>
                         <p>
-                            Explore self-paced digital learning experiences
-                            designed to make professional education
-                            accessible, engaging, and convenient.
+                            Explore how information moves through healthcare administration.
+                            Use visual examples, process illustrations, and practical scenarios
+                            to connect concepts and understand how decisions are made.
                         </p>
                     </article>
 
-                    <article class="offer-card">
-                        <div class="offer-icon" aria-hidden="true">03</div>
-
-                        <h3>Professional Development</h3>
-
+                    <article class="approach-card">
+                        <div class="step-number">3</div>
+                        <h3>Prepare for System Training</h3>
                         <p>
-                            Strengthen workplace knowledge and professional
-                            capabilities through learning focused on
-                            healthcare administration operations,
-                            communication, and service.
+                            Enter organization-specific training with a foundation for
+                            understanding the information, processes, and tasks represented
+                            in the software.
                         </p>
                     </article>
-
                 </div>
-
             </div>
         </section>
 
-        <!-- LEARNING AREAS -->
-
-        <section class="learning-areas">
+        <!-- Foundational Knowledge -->
+        <section class="foundation-section">
             <div class="container">
-
                 <div class="section-heading">
-                    <p class="eyebrow">Areas of Focus</p>
-
-                    <h2>What You'll Learn</h2>
-
+                    <div class="eyebrow">Industry Foundations</div>
+                    <h2>What Employees Need to Understand</h2>
                     <p>
-                        Our educational content is centered on relevant
-                        topics that support the work of healthcare
-                        administration professionals.
+                        Our training focuses on the core concepts and processes that support
+                        healthcare Third-Party Administration operations.
                     </p>
                 </div>
 
-                <div class="area-grid">
-
-                    <article class="area-card">
-                        <h3>Healthcare Administration</h3>
-
-                        <p>
-                            Explore the systems, terminology, processes,
-                            and operational responsibilities that support
-                            healthcare administration.
-                        </p>
-                    </article>
-
-                    <article class="area-card">
+                <div class="foundation-grid">
+                    <article class="foundation-card">
                         <h3>Third-Party Administration</h3>
-
                         <p>
-                            Build an understanding of third-party
-                            administrators, self-funded health plans,
-                            claims operations, and administrative services.
+                            Understand the role of a TPA and how it supports the administration
+                            of healthcare benefit plans.
                         </p>
-                    </article>
-
-                    <article class="area-card">
-                        <h3>Claims and Revenue Cycle Operations</h3>
-
-                        <p>
-                            Learn about claims processing, healthcare
-                            reimbursement, coordination of benefits,
-                            and the administrative activities that
-                            support the revenue cycle.
-                        </p>
-                    </article>
-
-                    <article class="area-card">
-                        <h3>Professional Skills and Customer Service</h3>
-
-                        <p>
-                            Develop knowledge of communication,
-                            problem-solving, service delivery, and
-                            professional practices in healthcare
-                            administration settings.
-                        </p>
-                    </article>
-
-                </div>
-
-            </div>
-        </section>
-
-        <!-- MINI COURSE -->
-
-        <section class="mini-course" id="mini-course">
-            <div class="container">
-
-                <div class="course-panel">
-
-                    <div>
-                        <p class="eyebrow">Start Learning</p>
-
-                        <h2>Introduction to Third-Party Administration</h2>
-
-                        <p>
-                            Begin with our free introductory mini course
-                            designed to explain the fundamentals of
-                            third-party administration and the role
-                            TPAs play in managing self-funded health plans.
-                        </p>
-
-                        <p>
-                            This self-paced learning experience introduces
-                            key concepts, industry processes, and
-                            foundational knowledge for anyone interested
-                            in understanding the TPA environment.
-                        </p>
-
-                        <a href="tpa-foundations-mini-course.html" class="button">
-                            Explore the Mini Course
-                        </a>
-                    </div>
-
-                    <div class="course-details">
-
-                        <h3>Course Topics</h3>
-
                         <ul>
-                            <li>Understanding Third-Party Administrators</li>
-                            <li>Understanding Self-Funded Health Plans</li>
-                            <li>Health Insurance Benefits and Plans</li>
-                            <li>Healthcare Claims and Revenue Cycle Management</li>
-                            <li>TPA Customer Service Operations</li>
+                            <li>TPA responsibilities and services</li>
+                            <li>Relationships between employers, members, providers, and TPAs</li>
+                            <li>Core administrative functions</li>
                         </ul>
+                    </article>
 
-                    </div>
+                    <article class="foundation-card">
+                        <h3>Self-Funded Health Plans</h3>
+                        <p>
+                            Learn how self-funded plans operate and how plan documents and
+                            provisions guide benefit administration.
+                        </p>
+                        <ul>
+                            <li>Self-funded plan fundamentals</li>
+                            <li>Plan sponsors and administrative responsibilities</li>
+                            <li>Plan provisions and coverage rules</li>
+                        </ul>
+                    </article>
 
+                    <article class="foundation-card">
+                        <h3>Health Insurance Benefits</h3>
+                        <p>
+                            Develop an understanding of common health plan benefits and how
+                            benefit provisions influence member coverage.
+                        </p>
+                        <ul>
+                            <li>Deductibles, copayments, and coinsurance</li>
+                            <li>Coverage, limitations, and exclusions</li>
+                            <li>In-network and out-of-network benefits</li>
+                        </ul>
+                    </article>
+
+                    <article class="foundation-card">
+                        <h3>Eligibility and Enrollment</h3>
+                        <p>
+                            Understand how member information and eligibility affect access
+                            to healthcare benefits.
+                        </p>
+                        <ul>
+                            <li>Enrollment and effective dates</li>
+                            <li>Member and dependent eligibility</li>
+                            <li>Eligibility verification concepts</li>
+                        </ul>
+                    </article>
+
+                    <article class="foundation-card">
+                        <h3>Claims and Adjudication</h3>
+                        <p>
+                            Follow the general claims process and understand how claims are
+                            evaluated against applicable plan provisions.
+                        </p>
+                        <ul>
+                            <li>Claim submission and processing</li>
+                            <li>Benefit application and adjudication</li>
+                            <li>Payments, denials, and explanations of benefits</li>
+                        </ul>
+                    </article>
+
+                    <article class="foundation-card">
+                        <h3>TPA Customer Service</h3>
+                        <p>
+                            Connect operational knowledge to the questions and service needs
+                            of members and healthcare providers.
+                        </p>
+                        <ul>
+                            <li>Understanding inquiries</li>
+                            <li>Interpreting benefit and claim information</li>
+                            <li>Communicating accurate information professionally</li>
+                        </ul>
+                    </article>
                 </div>
-
             </div>
         </section>
 
-        <!-- OUR APPROACH -->
-
-        <section class="approach">
+        <!-- Applied Learning -->
+        <section class="applied-section">
             <div class="container">
+                <div class="applied-content">
+                    <div>
+                        <div class="eyebrow">Applied Learning</div>
+                        <h2>Understanding What the Work Actually Looks Like</h2>
 
-                <div class="approach-content">
+                        <p>
+                            Learning a definition is only the beginning. Employees also need
+                            to recognize how information is used and how one part of the
+                            healthcare administration process affects another.
+                        </p>
 
-                    <p class="eyebrow">Our Approach</p>
+                        <p>
+                            SHARENMA incorporates visual learning experiences, process
+                            illustrations, practical examples, and interactive activities
+                            that allow learners to explore how healthcare TPA operations work.
+                        </p>
 
-                    <div class="section-heading">
-                        <h2>Practical Learning. Meaningful Knowledge.</h2>
+                        <p>
+                            Rather than focusing only on terminology, learners develop the
+                            ability to follow a process, interpret information, recognize
+                            possible issues, and apply foundational knowledge to realistic
+                            workplace situations.
+                        </p>
                     </div>
 
-                    <p>
-                        We believe effective professional learning should
-                        be clear, relevant, and connected to real workplace
-                        responsibilities.
-                    </p>
-
-                    <p>
-                        Our approach emphasizes accessible explanations,
-                        practical examples, and opportunities to apply
-                        knowledge. Whether someone is exploring a new
-                        subject or strengthening existing skills, our
-                        goal is to make learning useful and meaningful.
-                    </p>
-
+                    <div class="example-panel">
+                        <h3>Examples of What Learners Explore</h3>
+                        <ul class="example-list">
+                            <li>
+                                <strong>Benefit plans:</strong> Identify plan provisions and
+                                understand how benefits are structured.
+                            </li>
+                            <li>
+                                <strong>Eligibility:</strong> Follow how enrollment information
+                                determines whether a member is eligible for coverage.
+                            </li>
+                            <li>
+                                <strong>Claims:</strong> Examine the general stages of a claim
+                                from submission through processing.
+                            </li>
+                            <li>
+                                <strong>Adjudication:</strong> Explore how plan provisions and
+                                claim information influence payment decisions.
+                            </li>
+                            <li>
+                                <strong>Customer service:</strong> Apply benefit and claims
+                                knowledge to realistic member and provider inquiries.
+                            </li>
+                        </ul>
+                    </div>
                 </div>
-
             </div>
         </section>
 
-        <!-- CALL TO ACTION -->
-
-        <section class="cta">
+        <!-- Industry Consistency and Organizational Variation -->
+        <section class="variation-section">
             <div class="container">
+                <div class="variation-content">
+                    <div class="eyebrow">Transferable Knowledge</div>
+                    <h2>The Foundation Is Shared. The Implementation Can Differ.</h2>
 
-                <h2>Continue Your Learning Journey</h2>
+                    <p>
+                        Healthcare organizations may use different software platforms,
+                        procedures, and plan designs. However, employees can build a
+                        foundational understanding of the concepts and processes that
+                        support healthcare TPA operations across organizations.
+                    </p>
 
-                <p>
-                    Discover educational resources and learning
-                    opportunities designed to build knowledge and
-                    strengthen professional practice.
-                </p>
+                    <p>
+                        Understanding those foundations makes it easier to recognize what
+                        is familiar and what is specific to a particular client or plan.
+                        It also gives employees a framework for learning how their
+                        organization applies those concepts.
+                    </p>
 
-                <a href="tpa-foundations-mini-course.html" class="button">
-                    Start the Mini Course
-                </a>
+                    <div class="variation-grid">
+                        <div class="variation-item">
+                            <h3>Industry Concepts</h3>
+                            <p>
+                                Core concepts such as eligibility, benefits, claims, and
+                                adjudication provide a foundation that employees can carry
+                                from one healthcare TPA environment to another.
+                            </p>
+                        </div>
 
-                <a href="contact.html" class="button secondary">
-                    Contact SHARENMA
-                </a>
+                        <div class="variation-item">
+                            <h3>Plan Provisions</h3>
+                            <p>
+                                Specific coverage, limitations, exclusions, and benefit
+                                amounts depend on the individual health plan and its
+                                governing documents.
+                            </p>
+                        </div>
 
+                        <div class="variation-item">
+                            <h3>Client Systems and Workflows</h3>
+                            <p>
+                                Organizations may configure software and establish
+                                procedures differently. Those details are addressed
+                                during client-specific training.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Training Areas -->
+        <section class="training-section">
+            <div class="container">
+                <div class="section-heading">
+                    <div class="eyebrow">Learning and Development</div>
+                    <h2>Training Designed for the Healthcare TPA Environment</h2>
+                    <p>
+                        Our learning resources are designed to support employee onboarding,
+                        foundational knowledge development, and ongoing professional learning.
+                    </p>
+                </div>
+
+                <div class="training-grid">
+                    <article class="training-card">
+                        <h3>Foundational Industry Training</h3>
+                        <p>
+                            Structured learning that introduces employees to healthcare
+                            TPA concepts, terminology, responsibilities, and operations.
+                        </p>
+                    </article>
+
+                    <article class="training-card">
+                        <h3>Visual and Process-Based Learning</h3>
+                        <p>
+                            Learning experiences that help employees see how benefit plans,
+                            eligibility, claims, and administrative processes work.
+                        </p>
+                    </article>
+
+                    <article class="training-card">
+                        <h3>Scenario-Based Practice</h3>
+                        <p>
+                            Practical activities that encourage learners to apply concepts,
+                            interpret information, and work through realistic situations.
+                        </p>
+                    </article>
+
+                    <article class="training-card">
+                        <h3>Employee Onboarding Support</h3>
+                        <p>
+                            Foundational preparation that organizations can use before
+                            introducing employees to their specific systems and procedures.
+                        </p>
+                    </article>
+
+                    <article class="training-card">
+                        <h3>Knowledge Refreshers</h3>
+                        <p>
+                            Learning resources that help employees revisit important
+                            healthcare administration concepts and strengthen understanding.
+                        </p>
+                    </article>
+
+                    <article class="training-card">
+                        <h3>Professional Development</h3>
+                        <p>
+                            Continued opportunities to build industry knowledge,
+                            operational awareness, and customer service skills.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Mini Course -->
+        <section class="mini-course-section">
+            <div class="container">
+                <div class="mini-course-content">
+                    <div class="eyebrow">Explore Our Learning Environment</div>
+                    <h2>Start with the Foundations of Third-Party Administration</h2>
+
+                    <p>
+                        Our free Introduction to Third-Party Administration mini course
+                        provides an opportunity to explore the foundational learning
+                        approach used by SHARENMA.
+                    </p>
+
+                    <div class="course-topics">
+                        <span>Understanding TPAs</span>
+                        <span>Self-Funded Health Plans</span>
+                        <span>Health Insurance Benefits</span>
+                        <span>Claims and Revenue Cycle</span>
+                        <span>TPA Customer Service</span>
+                    </div>
+
+                    <a href="tpa-foundations-mini-course.html" class="button button-light">
+                        Explore the Mini Course
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Closing -->
+        <section class="closing-section">
+            <div class="container">
+                <div class="closing-content">
+                    <div class="eyebrow">The SHARENMA Difference</div>
+                    <h2>Build the Knowledge First. Make System Training More Meaningful.</h2>
+
+                    <p>
+                        Our goal is to help employees understand the healthcare TPA
+                        environment before they are expected to navigate the systems
+                        used to perform the work. When employees understand the concepts
+                        and processes behind the tasks, they have a stronger foundation
+                        for learning, problem-solving, and supporting members and providers.
+                    </p>
+
+                    <a href="contact.html" class="button">
+                        Contact SHARENMA
+                    </a>
+                </div>
             </div>
         </section>
 
     </main>
 
-    <!-- FOOTER -->
-
+    <!-- Footer -->
     <footer>
         <div class="container">
-
-            <div class="footer-inner">
-
+            <div class="footer-content">
                 <div class="footer-brand">
-                    SHARENMA Learning Technologies
-
+                    <h3>SHARENMA Learning Technologies</h3>
                     <p>
                         Building Knowledge. Strengthening Professional Practice.
+                        Foundational learning for the healthcare Third-Party
+                        Administration environment.
                     </p>
                 </div>
 
-                <div class="footer-nav" aria-label="Footer navigation">
-                    <a href="index.html">Home</a>
-                    <a href="about.html">About Us</a>
-                    <a href="what-we-offer.html">What We Offer</a>
-                    <a href="tpa-foundations-mini-course.html">Mini Course</a>
-                    <a href="contact.html">Contact</a>
+                <div class="footer-links">
+                    <h4>Explore SHARENMA</h4>
+                    <nav aria-label="Footer navigation">
+                        <a href="index.html">Home</a>
+                        <a href="about.html">About Us</a>
+                        <a href="what-we-offer.html">What We Offer</a>
+                        <a href="tpa-foundations-mini-course.html">Mini Course</a>
+                        <a href="contact.html">Contact</a>
+                    </nav>
                 </div>
-
             </div>
 
             <div class="copyright">
-                &copy; <span id="current-year"></span>
-                SHARENMA Learning Technologies. All rights reserved.
+                &copy; <span id="current-year"></span> SHARENMA Learning Technologies.
+                All rights reserved.
             </div>
-
         </div>
     </footer>
 
