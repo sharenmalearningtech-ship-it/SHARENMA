@@ -1,0 +1,934 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Learn about SHARENMA Learning Technologies, our mission, educational philosophy, and commitment to practical healthcare administration education.">
+
+    <title>About Us | SHARENMA Learning Technologies</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --background: #D8DBE2;
+            --secondary: #A9BCD0;
+            --accent: #58A4B0;
+            --primary: #373F51;
+            --dark: #1B1B1E;
+            --white: #FFFFFF;
+            --light: #F5F7FA;
+            --font-primary: 'Lato', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            color: var(--primary);
+            background: var(--white);
+            line-height: 1.7;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: min(1160px, 90%);
+            margin: auto;
+        }
+
+        /* HEADER AND NAVIGATION */
+
+        header {
+            background: var(--white);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 12px rgba(27, 27, 30, 0.08);
+        }
+
+        .header-inner {
+            min-height: 82px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+        }
+
+        .logo {
+            color: var(--primary);
+            font-size: 25px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            line-height: 1.1;
+            white-space: nowrap;
+        }
+
+        .logo span {
+            display: block;
+            color: var(--accent);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            margin-top: 5px;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 12px 25px;
+        }
+
+        nav a {
+            color: var(--primary);
+            font-size: 14px;
+            font-weight: 700;
+            white-space: nowrap;
+            transition: color 0.2s ease;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: var(--accent);
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            background: linear-gradient(120deg, #373F51 0%, #58A4B0 100%);
+            color: var(--white);
+            padding: 95px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 420px;
+            height: 420px;
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 50%;
+            right: -110px;
+            top: -130px;
+        }
+
+        .hero-content {
+            max-width: 760px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .eyebrow {
+            color: var(--secondary);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 13px;
+            font-weight: 900;
+            margin-bottom: 17px;
+        }
+
+        .hero h1 {
+            font-size: clamp(36px, 5vw, 54px);
+            line-height: 1.15;
+            margin-bottom: 22px;
+            font-weight: 900;
+        }
+
+        .hero p {
+            font-size: 18px;
+            max-width: 700px;
+            color: rgba(255,255,255,0.93);
+        }
+
+        /* GENERAL SECTIONS */
+
+        .section-label {
+            color: var(--accent);
+            font-size: 12px;
+            font-weight: 900;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            color: var(--primary);
+            font-size: clamp(28px, 4vw, 38px);
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .section-intro {
+            color: #596575;
+            font-size: 17px;
+            max-width: 850px;
+        }
+
+        /* WHO WE ARE */
+
+        .who-we-are {
+            padding: 85px 0;
+        }
+
+        .who-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 55px;
+            align-items: center;
+        }
+
+        .who-text p {
+            color: #596575;
+            margin-bottom: 18px;
+        }
+
+        .who-visual {
+            background: var(--light);
+            border-radius: 12px;
+            padding: 45px 35px;
+            border-left: 5px solid var(--accent);
+        }
+
+        .who-visual h3 {
+            color: var(--primary);
+            font-size: 25px;
+            line-height: 1.3;
+            margin-bottom: 16px;
+        }
+
+        .who-visual p {
+            color: #596575;
+        }
+
+        .who-visual .brand-statement {
+            color: var(--accent);
+            font-weight: 900;
+            font-size: 15px;
+            margin-top: 20px;
+        }
+
+        /* MISSION AND VISION */
+
+        .mission-vision {
+            background: var(--light);
+            padding: 85px 0;
+        }
+
+        .section-heading {
+            text-align: center;
+            max-width: 750px;
+            margin: 0 auto 45px;
+        }
+
+        .section-heading p {
+            color: #596575;
+        }
+
+        .mission-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .mission-card {
+            background: var(--white);
+            padding: 38px;
+            border-radius: 9px;
+            box-shadow: 0 8px 25px rgba(55, 63, 81, 0.07);
+            border-top: 4px solid var(--accent);
+        }
+
+        .mission-card h3 {
+            color: var(--primary);
+            font-size: 23px;
+            margin-bottom: 15px;
+        }
+
+        .mission-card p {
+            color: #596575;
+        }
+
+        /* EDUCATIONAL PHILOSOPHY */
+
+        .philosophy {
+            padding: 85px 0;
+        }
+
+        .philosophy-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .philosophy-card {
+            padding: 30px;
+            background: var(--light);
+            border-radius: 9px;
+        }
+
+        .philosophy-number {
+            color: var(--accent);
+            font-size: 30px;
+            font-weight: 900;
+            margin-bottom: 12px;
+        }
+
+        .philosophy-card h3 {
+            color: var(--primary);
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .philosophy-card p {
+            color: #596575;
+            font-size: 15px;
+        }
+
+        /* AREAS OF FOCUS */
+
+        .focus {
+            background: var(--primary);
+            color: var(--white);
+            padding: 85px 0;
+        }
+
+        .focus .section-label {
+            color: var(--secondary);
+        }
+
+        .focus .section-title {
+            color: var(--white);
+        }
+
+        .focus-intro {
+            color: rgba(255,255,255,0.85);
+            max-width: 800px;
+            margin-bottom: 40px;
+        }
+
+        .focus-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .focus-item {
+            padding: 25px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 8px;
+            background: rgba(255,255,255,0.05);
+        }
+
+        .focus-item h3 {
+            color: var(--secondary);
+            font-size: 19px;
+            margin-bottom: 10px;
+        }
+
+        .focus-item p {
+            color: rgba(255,255,255,0.82);
+            font-size: 15px;
+        }
+
+        /* OUR COMMITMENT */
+
+        .commitment {
+            padding: 85px 0;
+            text-align: center;
+        }
+
+        .commitment-content {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .commitment-content p {
+            color: #596575;
+            font-size: 17px;
+            margin-bottom: 18px;
+        }
+
+        /* CALL TO ACTION */
+
+        .cta {
+            padding: 75px 0;
+            text-align: center;
+            background: var(--background);
+        }
+
+        .cta p {
+            max-width: 700px;
+            margin: 0 auto 25px;
+            color: #596575;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 13px 25px;
+            border-radius: 5px;
+            font-weight: 900;
+            font-size: 14px;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+
+        .button-primary {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .button-primary:hover {
+            background: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .button-secondary {
+            background: var(--accent);
+            color: var(--white);
+            margin-left: 10px;
+        }
+
+        .button-secondary:hover {
+            background: var(--primary);
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: var(--dark);
+            color: var(--white);
+            padding: 45px 0 20px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 35px;
+            padding-bottom: 30px;
+        }
+
+        .footer-brand h3 {
+            font-size: 22px;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .footer-brand p {
+            color: rgba(255,255,255,0.72);
+            font-size: 14px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.85);
+            font-size: 14px;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+        }
+
+        .copyright {
+            border-top: 1px solid rgba(255,255,255,0.15);
+            padding-top: 18px;
+            text-align: center;
+            color: rgba(255,255,255,0.65);
+            font-size: 12px;
+        }
+
+        /* RESPONSIVE LAYOUT */
+
+        @media (max-width: 850px) {
+            .header-inner {
+                flex-direction: column;
+                justify-content: center;
+                padding: 17px 0;
+                gap: 12px;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 10px 20px;
+            }
+
+            .who-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .philosophy-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero {
+                padding: 70px 0;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .who-we-are,
+            .mission-vision,
+            .philosophy,
+            .focus,
+            .commitment {
+                padding: 60px 0;
+            }
+
+            .mission-grid,
+            .philosophy-grid,
+            .focus-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .mission-card {
+                padding: 28px;
+            }
+
+            .button {
+                display: block;
+                width: 100%;
+                margin: 10px 0;
+            }
+
+            .button-secondary {
+                margin-left: 0;
+            }
+
+            .footer-content {
+                flex-direction: column;
+            }
+
+            .footer-links {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER AND MAIN NAVIGATION -->
+
+    <header>
+        <div class="container header-inner">
+
+            <a href="index.html" class="logo">
+                SHARENMA
+                <span>LEARNING TECHNOLOGIES</span>
+            </a>
+
+            <nav aria-label="Main navigation">
+                <a href="index.html">Home</a>
+                <a href="about.html" class="active" aria-current="page">About Us</a>
+                <a href="what-we-offer.html">What We Offer</a>
+                <a href="tpa-foundations-mini-course.html">Mini Course</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+
+                <div class="eyebrow">About SHARENMA</div>
+
+                <h1>Building Knowledge. Strengthening Professional Practice.</h1>
+
+                <p>
+                    We are committed to making healthcare administration
+                    education practical, accessible, and meaningful.
+                    Through focused learning experiences and educational
+                    resources, we help individuals build knowledge and
+                    strengthen professional understanding.
+                </p>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- WHO WE ARE -->
+
+    <section class="who-we-are">
+        <div class="container">
+
+            <div class="who-grid">
+
+                <div class="who-text">
+
+                    <div class="section-label">Who We Are</div>
+
+                    <h2 class="section-title">
+                        Education Designed Around Real-World Practice
+                    </h2>
+
+                    <p>
+                        SHARENMA Learning Technologies is an educational
+                        resource focused on healthcare administration,
+                        third-party administration, and professional
+                        development.
+                    </p>
+
+                    <p>
+                        We recognize that healthcare administration involves
+                        interconnected processes, responsibilities, and
+                        industry terminology. Understanding how these
+                        elements work together is essential to building
+                        confidence and supporting effective professional
+                        practice.
+                    </p>
+
+                    <p>
+                        Our goal is to make complex topics easier to
+                        understand through organized educational content,
+                        practical examples, and engaging learning experiences.
+                    </p>
+
+                </div>
+
+                <div class="who-visual">
+
+                    <h3>Knowledge Creates a Stronger Foundation.</h3>
+
+                    <p>
+                        Whether someone is entering healthcare administration,
+                        expanding existing knowledge, or strengthening
+                        professional skills, meaningful learning can help
+                        connect information to everyday responsibilities.
+                    </p>
+
+                    <p class="brand-statement">
+                        Building Knowledge. Strengthening Professional Practice.
+                    </p>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- MISSION AND VISION -->
+
+    <section class="mission-vision">
+        <div class="container">
+
+            <div class="section-heading">
+
+                <div class="section-label">Our Purpose</div>
+
+                <h2 class="section-title">Mission and Vision</h2>
+
+                <p>
+                    Our work is guided by a commitment to useful education,
+                    professional understanding, and continuous learning.
+                </p>
+
+            </div>
+
+            <div class="mission-grid">
+
+                <div class="mission-card">
+
+                    <h3>Our Mission</h3>
+
+                    <p>
+                        To provide accessible, practical, and relevant
+                        educational resources that strengthen knowledge
+                        and support professional development in healthcare
+                        administration and related fields.
+                    </p>
+
+                </div>
+
+                <div class="mission-card">
+
+                    <h3>Our Vision</h3>
+
+                    <p>
+                        To contribute to a more knowledgeable and confident
+                        healthcare administration workforce by making
+                        professional education understandable, engaging,
+                        and applicable to real-world responsibilities.
+                    </p>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- EDUCATIONAL PHILOSOPHY -->
+
+    <section class="philosophy">
+        <div class="container">
+
+            <div class="section-heading">
+
+                <div class="section-label">How We Approach Learning</div>
+
+                <h2 class="section-title">Our Educational Philosophy</h2>
+
+                <p>
+                    Effective learning should help people understand
+                    information, recognize its importance, and apply
+                    knowledge in meaningful ways.
+                </p>
+
+            </div>
+
+            <div class="philosophy-grid">
+
+                <div class="philosophy-card">
+
+                    <div class="philosophy-number">01</div>
+
+                    <h3>Clarity</h3>
+
+                    <p>
+                        We believe educational content should be organized,
+                        understandable, and accessible. Complex topics
+                        should be presented in a way that helps learners
+                        build understanding step by step.
+                    </p>
+
+                </div>
+
+                <div class="philosophy-card">
+
+                    <div class="philosophy-number">02</div>
+
+                    <h3>Practical Application</h3>
+
+                    <p>
+                        Knowledge becomes more meaningful when learners
+                        can connect concepts to workplace responsibilities,
+                        processes, and realistic professional situations.
+                    </p>
+
+                </div>
+
+                <div class="philosophy-card">
+
+                    <div class="philosophy-number">03</div>
+
+                    <h3>Engagement</h3>
+
+                    <p>
+                        Learning should encourage participation, reflection,
+                        and knowledge checks that help reinforce important
+                        concepts and strengthen retention.
+                    </p>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- AREAS OF FOCUS -->
+
+    <section class="focus">
+        <div class="container">
+
+            <div class="section-label">Our Areas of Focus</div>
+
+            <h2 class="section-title">
+                Supporting Knowledge Across Healthcare Administration
+            </h2>
+
+            <p class="focus-intro">
+                SHARENMA focuses on educational topics that help learners
+                better understand the healthcare administration environment
+                and the responsibilities involved in supporting its operations.
+            </p>
+
+            <div class="focus-grid">
+
+                <div class="focus-item">
+
+                    <h3>Healthcare Administration</h3>
+
+                    <p>
+                        Explore the systems, terminology, processes, and
+                        operational responsibilities that support healthcare
+                        administration.
+                    </p>
+
+                </div>
+
+                <div class="focus-item">
+
+                    <h3>Third-Party Administration</h3>
+
+                    <p>
+                        Develop an understanding of TPA operations, self-funded
+                        health plans, benefits administration, claims
+                        processing, and customer service.
+                    </p>
+
+                </div>
+
+                <div class="focus-item">
+
+                    <h3>Professional Development</h3>
+
+                    <p>
+                        Strengthen professional knowledge through educational
+                        resources that support continued learning and
+                        workplace understanding.
+                    </p>
+
+                </div>
+
+                <div class="focus-item">
+
+                    <h3>Digital Learning</h3>
+
+                    <p>
+                        Use structured online learning experiences and
+                        interactive educational materials to explore topics
+                        at an individual pace.
+                    </p>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- OUR COMMITMENT -->
+
+    <section class="commitment">
+        <div class="container">
+
+            <div class="commitment-content">
+
+                <div class="section-label">Our Commitment</div>
+
+                <h2 class="section-title">
+                    Learning With Purpose
+                </h2>
+
+                <p>
+                    We are committed to developing educational resources
+                    that are thoughtful, relevant, and grounded in the
+                    realities of healthcare administration.
+                </p>
+
+                <p>
+                    Our focus is on helping learners move beyond simply
+                    recognizing terminology or processes. We want them
+                    to understand how concepts connect, why they matter,
+                    and how knowledge supports professional practice.
+                </p>
+
+                <p>
+                    As SHARENMA grows, our commitment remains centered
+                    on accessible education, practical knowledge, and
+                    meaningful professional learning.
+                </p>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CALL TO ACTION -->
+
+    <section class="cta">
+        <div class="container">
+
+            <div class="section-label">Continue Your Learning Journey</div>
+
+            <h2 class="section-title">
+                Explore What SHARENMA Has to Offer
+            </h2>
+
+            <p>
+                Discover our educational resources and introductory
+                mini-course designed to help build knowledge in
+                healthcare administration and third-party administration.
+            </p>
+
+            <a href="what-we-offer.html" class="button button-primary">
+                Explore What We Offer
+            </a>
+
+            <a href="tpa-foundations-mini-course.html" class="button button-secondary">
+                Take the Mini Course
+            </a>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+        <div class="container">
+
+            <div class="footer-content">
+
+                <div class="footer-brand">
+                    <h3>SHARENMA</h3>
+                    <p>Learning Technologies</p>
+                    <p>Building Knowledge. Strengthening Professional Practice.</p>
+                </div>
+
+                <div class="footer-links">
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About Us</a>
+                    <a href="what-we-offer.html">What We Offer</a>
+                    <a href="tpa-foundations-mini-course.html">Mini Course</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+
+            </div>
+
+            <div class="copyright">
+                &copy; <span id="year"></span> SHARENMA Learning Technologies.
+                All Rights Reserved.
+            </div>
+
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+    </script>
+
+</body>
+</html>
