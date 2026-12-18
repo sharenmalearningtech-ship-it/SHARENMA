@@ -14,6 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+
 <style>
 :root{--bg:#D8DBE2;--secondary:#A9BCD0;--accent:#58A4B0;--primary:#373F51;--dark:#1B1B1E;--white:#fff;--light:#F5F7FA;--success:#24764A;--danger:#A33A3A;--border:#d5dbe3;--shadow:0 8px 24px rgba(27,27,30,.08);--font:'Lato',sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--light);color:var(--primary);font-family:var(--font);line-height:1.6}button,input{font:inherit}button{cursor:pointer}.site-header{background:var(--white);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20}.header-inner{max-width:1440px;margin:auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:12px}.brand-name{font-weight:900;letter-spacing:.01em;color:var(--primary);font-size:1rem}.header-actions{display:flex;align-items:center;gap:12px}.header-actions a{color:var(--primary);text-decoration:none;font-weight:700;font-size:.9rem}.course-shell{max-width:1440px;margin:26px auto;padding:0 20px;display:grid;grid-template-columns:290px minmax(0,1fr);gap:24px}.sidebar{align-self:start;position:sticky;top:88px;background:var(--white);border:1px solid var(--border);border-radius:16px;padding:20px;box-shadow:var(--shadow);max-height:calc(100vh - 110px);overflow:auto}.sidebar h2{font-size:1rem;margin:0 0 4px}.sidebar-intro{font-size:.82rem;color:#687386;margin:0 0 18px}.progress-label{display:flex;justify-content:space-between;font-size:.78rem;font-weight:700;margin-bottom:7px}.progress-track{height:8px;background:#e8edf2;border-radius:99px;overflow:hidden;margin-bottom:20px}.progress-fill{height:100%;width:0;background:var(--accent);transition:width .25s}.nav-group{margin:0 0 15px}.nav-group-title{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:#7a8493;font-weight:900;margin:12px 0 6px}.nav-link{display:flex;width:100%;align-items:flex-start;gap:9px;text-align:left;border:0;background:transparent;padding:9px 10px;border-radius:9px;color:var(--primary);font-size:.88rem;line-height:1.35}.nav-link:hover{background:#eef3f7}.nav-link.active{background:#e5f2f3;color:#205e67;font-weight:900}.nav-link .status{flex:none;width:19px;height:19px;border:1px solid #aeb8c5;border-radius:50%;font-size:.7rem;display:grid;place-items:center;margin-top:1px}.nav-link.done .status{background:var(--success);border-color:var(--success);color:white}.main{min-width:0}.hero{background:linear-gradient(120deg,var(--primary),#52677e);color:white;border-radius:18px;padding:34px;box-shadow:var(--shadow);margin-bottom:20px}.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.72rem;font-weight:900;color:#cfe6e8}.hero h1{font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.12;margin:10px 0}.hero p{max-width:780px;color:#edf2f6;margin:0}.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.meta-pill{border:1px solid rgba(255,255,255,.28);padding:6px 11px;border-radius:99px;font-size:.78rem}.panel{background:white;border:1px solid var(--border);border-radius:16px;padding:clamp(20px,3vw,34px);box-shadow:var(--shadow);margin-bottom:20px}.panel h2{font-size:1.55rem;line-height:1.25;margin:4px 0 12px;color:var(--dark)}.panel h3{font-size:1.1rem;color:var(--primary);margin:22px 0 8px}.panel p{margin:8px 0}.section-kicker{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:#68808d;font-weight:900}.learning-objectives{background:#f1f5f8;border-left:4px solid var(--accent);padding:14px 18px;border-radius:8px;margin:18px 0}.learning-objectives ul{margin:8px 0 0;padding-left:20px}.framework-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}.framework-card{background:#f4f7fa;border:1px solid var(--border);border-radius:12px;padding:14px}.framework-card strong{display:block;color:var(--primary);margin-bottom:4px}.framework-card span{font-size:.82rem;color:#637083}.lesson-block{padding:17px 0;border-bottom:1px solid #e7ebef}.lesson-block:last-child{border-bottom:0}.callout{padding:15px 17px;border-radius:10px;background:#edf5f6;border:1px solid #d5e9eb;margin:16px 0}.callout strong{color:#205e67}.notice{font-size:.82rem;color:#667386;background:#f4f6f8;padding:12px 14px;border-radius:9px}.interaction{border:1px solid #cbd6df;border-radius:14px;padding:20px;margin:20px 0;background:#fbfcfd}.interaction-header{display:flex;align-items:center;gap:10px;margin-bottom:12px}.interaction-tag{font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;font-weight:900;color:#246c75;background:#e4f2f3;border-radius:99px;padding:5px 9px}.interaction h3{margin:0;font-size:1.15rem}.sim-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}.data-card{background:white;border:1px solid var(--border);border-radius:10px;padding:13px}.data-card small{display:block;color:#738094;font-size:.72rem;text-transform:uppercase;font-weight:900;letter-spacing:.05em}.data-card strong{font-size:1rem}.flip-card{position:relative;display:flex;flex-direction:column;justify-content:center;gap:8px;min-height:132px;width:100%;padding:17px;text-align:left;background:#fff;border:2px solid #9eb6c5;border-radius:12px;color:var(--primary);box-shadow:0 3px 8px rgba(27,27,30,.06);transition:border-color .18s,background .18s,transform .18s}.flip-card:hover{border-color:var(--accent);transform:translateY(-2px)}.flip-card:focus{outline:3px solid #8ac7ce;outline-offset:2px}.flip-card .flip-front{display:flex;flex-direction:column;gap:7px}.flip-card .flip-title{font-size:1.08rem;font-weight:900}.flip-card .flip-hint{font-size:.82rem;font-weight:700;color:#246c75}.flip-card .flip-back{display:none;padding-top:10px;border-top:1px solid #dce4eb;font-size:.92rem;line-height:1.45}.flip-card.revealed{background:#edf7f8;border-color:#58A4B0}.flip-card.revealed .flip-back{display:block}.flip-card.revealed .flip-hint{display:none}.choice-list{display:grid;gap:9px;margin:12px 0}.choice{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--border);padding:11px 12px;border-radius:9px;background:white;cursor:pointer}.choice:hover{border-color:var(--accent)}.choice input{margin-top:5px;accent-color:var(--accent)}.action-btn,.secondary-btn,.quiet-btn{border:0;border-radius:9px;padding:11px 16px;font-weight:900}.action-btn{background:var(--primary);color:white}.action-btn:hover{background:#263143}.secondary-btn{background:var(--accent);color:#102d32}.quiet-btn{background:#e9edf1;color:var(--primary)}.action-btn:focus,.secondary-btn:focus,.quiet-btn:focus,.nav-link:focus{outline:3px solid #8ac7ce;outline-offset:2px}.feedback{margin-top:12px;padding:12px 14px;border-radius:9px;display:none}.feedback.show{display:block}.feedback.good{background:#e8f5ed;color:#205c39;border:1px solid #b9dec7}.feedback.try{background:#fff4e7;color:#76501b;border:1px solid #f0d7ac}.game-board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:14px 0}.game-item{border:1px solid var(--border);background:white;border-radius:9px;padding:12px;text-align:left;color:var(--primary);font-weight:700;min-height:54px}.game-item.selected{border:2px solid var(--accent);background:#edf7f8}.game-item.matched{background:#e8f5ed;border-color:#9bc9aa;color:#205c39}.game-controls{display:flex;gap:9px;flex-wrap:wrap}.game-column{background:#f6f8fa;border:1px solid #dce3e9;border-radius:10px;padding:10px}.game-column .game-item{width:100%;margin:4px 0;min-height:64px}.workspace-guide{background:#fff8e8;border:1px solid #ead7a8;border-left:4px solid #c89b42;border-radius:8px;padding:12px 14px;margin:0 0 13px;font-size:.84rem;color:#51452e}.workspace-guide strong{display:block;color:#57421b;margin-bottom:4px}.workspace-guide ul{margin:5px 0 0;padding-left:19px}.workspace-guide li{margin:3px 0}.check-question{border-top:1px solid #e7ebef;padding:15px 0}.check-question:first-child{border-top:0}.check-question p{font-weight:900;margin:0 0 8px}.nav-footer{display:flex;justify-content:space-between;gap:12px;margin:18px 0 36px}.nav-footer button{min-width:120px}.assessment-question{border-bottom:1px solid #e7ebef;padding:16px 0}.assessment-question p{font-weight:900;margin:0 0 8px}.result-card{background:#f2f6f8;border-radius:12px;padding:18px;margin:18px 0}.result-score{font-size:2rem;font-weight:900;color:var(--primary)}.hidden{display:none!important}.footer{text-align:center;padding:26px;color:#667386;font-size:.8rem}
@@ -45,6 +46,7 @@
 @media print{.site-header,.sidebar,.nav-footer,.header-actions,.no-print{display:none!important}.course-shell{display:block;margin:0;padding:0}.main{width:100%}.panel,.hero{box-shadow:none;break-inside:avoid}.hero{background:#e9eef3;color:#1b1b1e}.hero p,.eyebrow{color:#373f51}.print-only{display:block}body{background:white}}
 </style>
 </head>
+
 <body>
 <header class="site-header">
   <div class="header-inner">
@@ -81,6 +83,7 @@
     </div>
   </main>
 </div>
+
 <footer class="footer">SHARENMA Learning Technologies · Building Knowledge. Strengthening Professional Practice.</footer>
 
 <script>
@@ -211,26 +214,47 @@ function navItems(){
  document.getElementById("progressFill").style.width=pct+"%";
  document.getElementById("progressBar").setAttribute("aria-valuenow",pct);
 }
+
 function showOverview(){current={type:"overview",module:0,lesson:0};render()}
 function showLesson(mi,li){current={type:"lesson",module:mi,lesson:li};selectedGame=[];matchedPairs=new Set();sequenceStep=0;render()}
 function showModuleCheck(mi){current={type:"moduleCheck",module:mi,lesson:0};render()}
 function showAssessment(){current={type:"assessment",module:0,lesson:0};render()}
 function showResults(){current={type:"results",module:0,lesson:0};render()}
+
+/* REVISED RENDER FUNCTION
+   The completion page's Return to course overview button is enabled.
+*/
 function render(){
- navItems();const area=document.getElementById("contentArea");
+ navItems();
+ const area=document.getElementById("contentArea");
+
  if(current.type==="overview")area.innerHTML=overviewHTML();
  if(current.type==="lesson")area.innerHTML=lessonHTML(current.module,current.lesson);
  if(current.type==="moduleCheck")area.innerHTML=moduleCheckHTML(current.module);
  if(current.type==="assessment")area.innerHTML=assessmentHTML();
  if(current.type==="results")area.innerHTML=resultsHTML();
+
  document.getElementById("backBtn").disabled=current.type==="overview";
- document.getElementById("nextBtn").textContent=current.type==="results"?"Return to overview":current.type==="assessment"?"View completion summary":current.type==="moduleCheck"?(current.module===4?"Continue to final assessment":"Continue to next module"):"Next";
- document.getElementById("nextBtn").disabled=current.type==="results";
+
+ const nextBtn=document.getElementById("nextBtn");
+
+ nextBtn.textContent=
+  current.type==="results"?"Return to course overview":
+  current.type==="assessment"?"View completion summary":
+  current.type==="moduleCheck"?
+   (current.module===4?"Continue to final assessment":"Continue to next module"):
+  "Next";
+
+ /* Keep this button enabled on every screen, including completion summary. */
+ nextBtn.disabled=false;
+
  window.scrollTo({top:0,behavior:"smooth"});
 }
+
 function overviewHTML(){
  return `<section class="panel"><div class="section-kicker">Course overview</div><h2>Welcome to Healthcare TPA Foundations</h2><p>This mini-course introduces the healthcare Third-Party Administration environment and the foundational knowledge employees need before beginning client-specific systems and operational training.</p><p>You will learn how health plans are administered, how claims move through a general process, how common terminology is used, and why customer service and privacy responsibilities matter.</p><div class="learning-objectives"><strong>By the end of this course, you should be able to:</strong><ul><li>Explain the role of a healthcare TPA and identify key participants.</li><li>Describe basic self-funded health plan concepts and common benefit terms.</li><li>Explain the general healthcare claims lifecycle and adjudication.</li><li>Recognize common TPA and health plan terminology.</li><li>Identify appropriate customer service, privacy, and escalation practices.</li></ul></div><h3>Our learning approach</h3><div class="framework-grid"><div class="framework-card"><strong>LEARN</strong><span>Build foundational knowledge through clear instruction.</span></div><div class="framework-card"><strong>EXPLORE</strong><span>Interact with fictional workplace simulations.</span></div><div class="framework-card"><strong>REINFORCE</strong><span>Strengthen terminology and recall through purposeful games.</span></div><div class="framework-card"><strong>APPLY</strong><span>Demonstrate understanding through module checks and final assessment.</span></div></div><h3>How to complete the course</h3><ol><li>Complete both lessons in each module. In Modules 2, 3, and 4, Lesson 1 presents the instructional content and Lesson 2 provides a related guided simulation for applying it.</li><li>Explore the interactive practice or educational game provided in each lesson, as applicable.</li><li>Complete the single knowledge check at the end of each module. A score of 80% is required to pass each module check.</li><li>Complete the 15-question final assessment. A score of 80% or higher is required to pass.</li></ol><div class="notice"><strong>About the practice records:</strong> Every name, member and provider reference, claim and plan number, date, status, service description, benefit detail, and dollar amount displayed in the interactive examples is invented for instruction. The records are not connected to a real person, employer, health plan, provider, claim, or TPA platform. Do not use the sample values to answer an actual member inquiry, interpret a real claim, or make a coverage or payment decision. In a workplace, always verify information in the employer's approved system and follow the governing plan documents and procedures. This course provides foundational education; it does not replace client-specific system training or role-specific authorization.</div><button class="action-btn" style="margin-top:18px" onclick="showLesson(0,0)">Begin Module 1</button></section>`;
 }
+
 function experienceHTML(mi,li){
  const m=modules[mi];
  if(m.system && li===0) return "";
@@ -254,6 +278,7 @@ function lessonHTML(mi,li){
  const completionPrompt=(m.system && li===0)?"Review the instructional content, then mark this lesson complete to continue.":"Complete the interactive activity in this lesson, then mark the lesson complete to continue.";
  return `<section class="panel"><div class="section-kicker">Module ${mi+1} · Lesson ${li+1} of 2</div><h2>${l.title}</h2><p><strong>Learning objective:</strong> ${l.objective}</p>${lessonContent}${experienceHTML(mi,li)}<div class="notice">${completed.has(k)?"This lesson has been marked complete.":completionPrompt}</div><button class="action-btn" style="margin-top:14px" onclick="completeLesson(${mi},${li})">${completed.has(k)?"Lesson completed ✓":"Mark lesson complete"}</button></section>`;
 }
+
 function claimWorkspace(section,button){
  const panel=document.getElementById("claimWorkspaceContent"); if(!panel)return;
  document.querySelectorAll('.workspace-nav button').forEach(b=>b.classList.remove('active')); if(button)button.classList.add('active');
@@ -272,6 +297,7 @@ function claimWorkspace(section,button){
  outcome:`<h4>Claim disposition concepts</h4><div class="workspace-grid"><div class="workspace-field"><small>Processed</small><strong>Processing has been completed under applicable rules.</strong></div><div class="workspace-field"><small>Pending</small><strong>Additional review or information may be needed.</strong></div><div class="workspace-field"><small>Denied</small><strong>A benefit or payment is not approved under applicable requirements.</strong></div><div class="workspace-field"><small>Adjusted</small><strong>Claim information or its processing outcome has been revised.</strong></div></div><p class="workspace-note">The mock screen does not calculate or determine a claim outcome. It illustrates common workflow concepts only.</p>`
  }; panel.innerHTML=views[section]||views.queue;
 }
+
 function planDocumentView(section,button){
  const panel=document.getElementById("planDocumentContent");if(!panel)return;
  const guide=document.getElementById("documentGuide");
@@ -309,6 +335,7 @@ function completeLesson(mi,li){
  const msg=document.querySelector(".notice");if(msg)msg.textContent="This lesson has been marked complete.";
  const btn=document.querySelector(".panel > .action-btn");if(btn)btn.textContent="Lesson completed ✓";
 }
+
 function shuffleItems(items){
  const shuffled=[...items];
  for(let i=shuffled.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];}
@@ -326,17 +353,22 @@ function selectMatch(type,i){
  if(term===def){matchedPairs.add(term);document.getElementById("term"+term).classList.add("matched");document.getElementById("def"+def).classList.add("matched");document.getElementById("matchCount").textContent=matchedPairs.size+" of "+g.pairs.length+" matches";fb.className="feedback show good";fb.textContent=matchedPairs.size===g.pairs.length?"All matches complete. You reinforced the key concepts.":"Match found: "+g.pairs[term][0]+". "+g.pairs[term][1]}
  else{fb.className="feedback show try";fb.textContent="That pair does not match. Try another description."}
 }
+
 function resetGame(){selectedGame=[];matchedPairs=new Set();showLesson(current.module,1)}
+
 function sequenceChoose(i){
  const seq=modules[current.module].game.sequence,fb=document.getElementById("gameFeedback");
  if(i===sequenceStep){document.getElementById("seq"+i).classList.add("matched");sequenceStep++;fb.className="feedback show good";fb.textContent=sequenceStep===seq.length?"Sequence complete. You placed the general claims stages in order.":"Correct next step. Continue with the next stage."}
  else{fb.className="feedback show try";fb.textContent="That is not the next step in this general sequence. Review the process and try again."}
 }
+
 function resetSequence(){sequenceStep=0;modules[current.module].game.sequence.forEach((_,i)=>document.getElementById("seq"+i).classList.remove("matched"));const fb=document.getElementById("gameFeedback");fb.className="feedback";fb.textContent=""}
+
 function moduleCheckHTML(mi){
  const m=modules[mi],qs=m.quiz,passed=passedModules.has(mi);
  return `<section class="panel"><div class="section-kicker">Module ${mi+1} · Knowledge check</div><h2>${m.title}: Knowledge Check</h2><p>Answer these five questions to demonstrate your understanding of the module. You need at least four correct answers (80%) to pass.</p><form id="moduleQuizForm">${qs.map((q,i)=>`<div class="assessment-question"><p>${i+1}. ${q[0]}</p><div class="choice-list">${q[1].map((o,j)=>`<label class="choice"><input type="radio" name="mq${i}" value="${j}"><span>${o}</span></label>`).join("")}</div></div>`).join("")}<button type="button" class="action-btn" onclick="submitModuleCheck(${mi})">Submit module knowledge check</button></form><div id="moduleQuizResult"></div>${passed?'<div class="callout"><strong>Module passed:</strong> Your browser has recorded a passing result for this module.</div>':""}</section>`;
 }
+
 function submitModuleCheck(mi){
  const qs=modules[mi].quiz,answers=[],missing=[];
  qs.forEach((q,i)=>{const el=document.querySelector(`input[name="mq${i}"]:checked`);if(!el)missing.push(i+1);else answers[i]=Number(el.value)});
@@ -349,9 +381,11 @@ function submitModuleCheck(mi){
  result.innerHTML=`<div class="result-score">${score} / ${qs.length} · ${pct}%</div><h3>${pass?"Module check passed":"Review and try again"}</h3><p>${pass?"You met the 80% passing requirement for this module.":"You need at least 4 correct answers. Review the lessons and activities, then retake this knowledge check."}</p><h3>Answer key and module references</h3>${qs.map((q,i)=>`<div class="assessment-question"><p><strong>${i+1}. ${answers[i]===q[2]?"Correct":"Review"}:</strong> ${q[0]}</p><p><strong>Your answer:</strong> ${q[1][answers[i]]}</p><p><strong>Correct answer:</strong> ${q[1][q[2]]}</p><p><strong>Why this is correct:</strong> ${q[4]}</p><p><strong>Where to find it:</strong> ${q[3]}</p></div>`).join("")}<button class="secondary-btn" onclick="${pass?(mi===4?"showAssessment()":"showLesson("+ (mi+1) +",0)"):"showModuleCheck("+mi+")"}">${pass?(mi===4?"Continue to final assessment":"Continue to next module"):"Retake knowledge check"}</button>`;
  if(pass){passedModules.add(mi);navItems()}
 }
+
 function assessmentHTML(){
  return `<section class="panel"><div class="section-kicker">Course assessment</div><h2>Final knowledge assessment</h2><p>This assessment contains 15 questions—three aligned questions from each of the five modules. Every question is based on material taught in the course. Select one answer for each question. A score of 80% (12 correct answers) is required to pass. After submission, review the answer key for the correct response, an explanation, and the module and lesson where the information was taught.</p><div class="notice">Complete all five module knowledge checks before taking the final assessment. You may revisit lessons at any time.</div><form id="assessmentForm">${assessment.map((q,i)=>`<div class="assessment-question"><p>${i+1}. ${q[0]}</p><div class="choice-list">${q[1].map((o,j)=>`<label class="choice"><input type="radio" name="aq${i}" value="${j}" ${assessmentAnswers[i]===j?"checked":""}><span>${o}</span></label>`).join("")}</div></div>`).join("")}<button type="button" class="action-btn" onclick="submitAssessment()">Submit final assessment</button></form><div id="assessmentResult"></div></section>`;
 }
+
 function submitAssessment(){
  let score=0,missing=[];assessment.forEach((q,i)=>{const el=document.querySelector(`input[name="aq${i}"]:checked`);if(!el)missing.push(i+1);else assessmentAnswers[i]=Number(el.value)});
  if(missing.length){const box=document.getElementById("assessmentResult");box.className="feedback show try";box.textContent="Please answer all questions before submitting. Still unanswered: "+missing.join(", ")+".";
@@ -362,17 +396,21 @@ function submitAssessment(){
  document.getElementById("assessmentResult").innerHTML=`<div class="result-card"><div class="section-kicker">Assessment result</div><div class="result-score">${score} / ${assessment.length} · ${pct}%</div><h3>${passed?"Assessment passed":"Additional review recommended"}</h3><p>${passed?"You met the required passing score.":"You did not reach the required 80% passing score. Review the course content and retake the assessment."}</p><p><strong>Passing requirement:</strong> 12 of 15 correct answers.</p><button class="secondary-btn" onclick="showResults()">View completion summary</button> <button class="quiet-btn" onclick="retakeAssessment()">Retake assessment</button></div><h3>Answer review</h3>${review}`;
  document.querySelectorAll("#assessmentForm input").forEach(x=>x.disabled=true);
 }
+
 function retakeAssessment(){assessmentSubmitted=false;assessmentAnswers={};showAssessment()}
+
 function resultsHTML(){
  const score=assessmentSubmitted?assessment.reduce((n,q,i)=>n+(assessmentAnswers[i]===q[2]?1:0),0):0,passed=assessmentSubmitted&&score>=12;
  return `<section class="panel"><div class="section-kicker">Course completion</div><h2>Completion summary</h2><p>This page summarizes activity recorded in this browser during this course session.</p><div class="result-card"><p><strong>Course:</strong> Introduction to Healthcare Third-Party Administration</p><p><strong>Lessons marked complete:</strong> ${completed.size} of 10</p><p><strong>Module knowledge checks passed:</strong> ${passedModules.size} of 5</p><p><strong>Final assessment:</strong> ${assessmentSubmitted?score+" of 15 ("+Math.round(score/15*100)+"%)":"Not submitted"}</p><p><strong>Assessment status:</strong> ${passed?"Passed":assessmentSubmitted?"Not passed":"Pending"}</p><p><strong>Date generated:</strong> ${new Date().toLocaleDateString()}</p></div><div class="notice">This summary is generated in the browser for the learner to print or save as a PDF. It is not automatically sent to SHARENMA, an employer, HR, or a client system. Organizations should establish their own process for receiving and retaining completion documentation.</div><div class="no-print" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button class="action-btn" onclick="window.print()">Print / Save as PDF</button><button class="quiet-btn" onclick="showAssessment()">Return to assessment</button></div></section>`;
 }
+
 function goBack(){
  if(current.type==="lesson"){if(current.lesson===1)showLesson(current.module,0);else if(current.module>0)showModuleCheck(current.module-1);else showOverview()}
  else if(current.type==="moduleCheck")showLesson(current.module,1);
  else if(current.type==="assessment")showModuleCheck(4);
  else if(current.type==="results")showAssessment();
 }
+
 function goNext(){
  if(current.type==="overview")showLesson(0,0);
  else if(current.type==="lesson"){if(current.lesson===0)showLesson(current.module,1);else showModuleCheck(current.module)}
@@ -380,10 +418,12 @@ function goNext(){
  else if(current.type==="assessment")showResults();
  else if(current.type==="results")showOverview();
 }
+
 function resetCourse(){
  if(!confirm("Reset lesson completion and assessment activity for this course in this browser?"))return;
  completed=new Set();passedModules=new Set();assessmentSubmitted=false;assessmentAnswers={};showOverview();
 }
+
 render();
 </script>
 </body>
