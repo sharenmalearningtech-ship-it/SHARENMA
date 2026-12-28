@@ -1,11 +1,272 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<style>
+
+:root { --light-gray: #D8DBE2; --powder-blue: #A9BCD0; --teal: #58A4B0; --slate: #373F51; --charcoal: #1B1B1E; --white: #FFFFFF; --light: #F5F7FA; --muted: #626B78; --border: #E0E4E9; --shadow: 0 8px 28px rgba(27,27,30,.08); }
+
+* { margin: 0px; padding: 0px; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 25px; }
+
+body { font-family: Lato, Arial, sans-serif; background: var(--white); color: var(--charcoal); line-height: 1.7; }
+
+a { color: inherit; text-decoration: none; }
+
+a:focus-visible, button:focus-visible { outline: 3px solid var(--teal); outline-offset: 5px; }
+
+.container { width: 86%; max-width: 1250px; margin: auto; }
+
+.skip-link { position: absolute; top: -100px; left: 15px; padding: 12px 20px; background: var(--white); color: var(--charcoal); z-index: 100; }
+
+.skip-link:focus { top: 10px; }
+
+header { background: var(--slate); color: var(--white); padding: 24px 0px; }
+
+.brand { display: inline-block; }
+
+.brand-name { font-size: 23px; font-weight: 900; letter-spacing: 0.8px; }
+
+.brand-name span { color: var(--powder-blue); }
+
+.brand-tagline { font-size: 12px; color: var(--light-gray); letter-spacing: 1.6px; margin-top: 4px; }
+
+nav { background: var(--charcoal); border-bottom: 3px solid var(--teal); }
+
+.nav-inner { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 27px; padding: 15px 0px; }
+
+nav a { color: var(--white); font-size: 14px; font-weight: 700; }
+
+nav a:hover, nav a[aria-current="page"] { color: var(--powder-blue); }
+
+.nav-signin { margin-left: auto; padding: 8px 18px; border: 1px solid var(--powder-blue); border-radius: 5px; }
+
+.button { display: inline-flex; justify-content: center; align-items: center; padding: 13px 24px; border-radius: 5px; font-size: 14px; font-weight: 900; transition: background 0.2s; }
+
+.button-primary { background: var(--teal); color: var(--charcoal); border: 2px solid var(--teal); }
+
+.button-primary:hover { background: var(--powder-blue); border-color: var(--powder-blue); }
+
+.button-outline { color: var(--white); border: 2px solid var(--powder-blue); }
+
+.button-outline:hover { background: var(--powder-blue); color: var(--charcoal); }
+
+.button-dark { background: var(--slate); color: var(--white); border: 2px solid var(--slate); }
+
+.button-dark:hover { background: var(--charcoal); border-color: var(--charcoal); }
+
+.button-group { display: flex; flex-wrap: wrap; gap: 14px; }
+
+.hero { background: linear-gradient(
+        125deg,
+        var(--slate),
+        #46566A
+    ); color: var(--white); padding: 85px 0px; }
+
+.hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; align-items: center; gap: 65px; }
+
+.eyebrow { font-size: 12px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; color: var(--teal); margin-bottom: 16px; }
+
+.hero .eyebrow { color: rgb(169, 221, 226); }
+
+.hero h1 { font-size: clamp(36px, 4.5vw, 58px); line-height: 1.12; font-weight: 900; margin-bottom: 24px; }
+
+.hero-description { max-width: 720px; font-size: 18px; color: rgb(227, 231, 237); margin-bottom: 30px; }
+
+.hero-visual { border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 10px; background: rgba(255, 255, 255, 0.06); padding: 25px; }
+
+.ecosystem-label { text-align: center; color: var(--light-gray); font-size: 11px; font-weight: 900; letter-spacing: 2px; margin-bottom: 20px; }
+
+.ecosystem-card { background: rgba(255, 255, 255, 0.09); border-left: 4px solid var(--teal); border-radius: 5px; padding: 20px; }
+
+.ecosystem-card h2 { font-size: 23px; margin-bottom: 5px; }
+
+.ecosystem-card p { font-size: 13px; color: var(--light-gray); }
+
+.ecosystem-connector { color: var(--powder-blue); text-align: center; padding: 12px; font-size: 12px; font-weight: 700; }
+
+.section { padding: 70px 0px; }
+
+.section-light { background: var(--light); }
+
+.section-heading { max-width: 850px; margin: 0px auto 38px; text-align: center; }
+
+.section-heading h2 { font-size: clamp(25px, 3vw, 34px); color: var(--slate); line-height: 1.3; margin-bottom: 15px; }
+
+.section-heading p { color: var(--muted); font-size: 16px; }
+
+.product-grid { display: grid; grid-template-columns: repeat(2, minmax(0px, 1fr)); gap: 28px; }
+
+.product-card { display: flex; flex-direction: column; border: 1px solid var(--border); border-top: 5px solid var(--teal); background: var(--white); border-radius: 9px; padding: 34px; box-shadow: var(--shadow); }
+
+.product-icon { width: 58px; height: 58px; background: rgb(232, 239, 243); color: var(--slate); display: flex; align-items: center; justify-content: center; border-radius: 9px; margin-bottom: 20px; }
+
+.product-icon svg { width: 30px; height: 30px; fill: none; stroke: currentcolor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+.product-card h3 { color: var(--slate); font-size: 29px; margin-bottom: 5px; }
+
+.product-subtitle { font-size: 15px; font-weight: 700; color: var(--slate); margin-bottom: 18px; }
+
+.product-description { color: var(--muted); font-size: 15px; margin-bottom: 22px; }
+
+.product-features { list-style: none; margin-bottom: 25px; }
+
+.product-features li { position: relative; padding-left: 22px; margin-bottom: 9px; font-size: 14px; }
+
+.product-features li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--teal); position: absolute; left: 2px; top: 9px; }
+
+.product-bottom { margin-top: auto; }
+
+.product-status { font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 15px; }
+
+.lifecycle-grid { display: grid; grid-template-columns: repeat(4, minmax(0px, 1fr)); gap: 20px; }
+
+.lifecycle-card { background: var(--white); border: 1px solid var(--border); border-radius: 7px; padding: 25px; }
+
+.lifecycle-number { color: var(--slate); font-size: 13px; font-weight: 900; border-bottom: 3px solid var(--teal); display: inline-block; margin-bottom: 16px; padding-bottom: 5px; }
+
+.lifecycle-card h3 { color: var(--slate); font-size: 20px; margin-bottom: 10px; }
+
+.lifecycle-card p { font-size: 14px; color: var(--muted); }
+
+.audience-grid { display: grid; grid-template-columns: repeat(3, minmax(0px, 1fr)); gap: 24px; }
+
+.audience-card { border-top: 3px solid var(--teal); padding: 25px; background: var(--light); border-radius: 5px; }
+
+.audience-card h3 { color: var(--slate); font-size: 19px; margin-bottom: 12px; }
+
+.audience-card p { color: var(--muted); font-size: 15px; }
+
+.philosophy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+
+.philosophy-copy h2 { font-size: 30px; color: var(--slate); line-height: 1.3; margin-bottom: 20px; }
+
+.philosophy-copy p { color: var(--muted); margin-bottom: 15px; }
+
+.principle { background: var(--white); border-left: 4px solid var(--teal); border-radius: 4px; padding: 18px 22px; margin-bottom: 14px; }
+
+.principle:last-child { margin-bottom: 0px; }
+
+.principle h3 { color: var(--slate); font-size: 17px; margin-bottom: 5px; }
+
+.principle p { font-size: 14px; color: var(--muted); }
+
+.licensing-panel { max-width: 950px; margin: auto; background: var(--light); border: 1px solid var(--border); border-left: 5px solid var(--teal); border-radius: 7px; padding: 32px; }
+
+.licensing-panel h3 { color: var(--slate); font-size: 22px; margin-bottom: 12px; }
+
+.licensing-panel p { color: var(--muted); margin-bottom: 20px; }
+
+.cta { background: var(--slate); color: var(--white); padding: 65px 0px; text-align: center; }
+
+.cta h2 { font-size: clamp(25px, 3vw, 34px); margin-bottom: 16px; }
+
+.cta p { color: var(--light-gray); max-width: 760px; margin: 0px auto 25px; }
+
+.cta .button-group { justify-content: center; }
+
+footer { background: var(--charcoal); color: var(--white); padding: 45px 0px 20px; }
+
+.footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 35px; padding-bottom: 30px; }
+
+.footer-brand { font-size: 17px; font-weight: 900; letter-spacing: 0.6px; margin-bottom: 12px; }
+
+.footer-description { color: var(--light-gray); font-size: 14px; max-width: 420px; }
+
+.footer-column h3 { font-size: 15px; margin-bottom: 15px; }
+
+.footer-column a { display: block; font-size: 14px; color: var(--light-gray); margin-bottom: 9px; }
+
+.footer-column a:hover { color: var(--powder-blue); text-decoration: underline; }
+
+.footer-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; border-top: 1px solid rgb(69, 73, 82); padding-top: 20px; font-size: 12px; color: var(--light-gray); }
+
+@media (max-width: 1000px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 35px; }
+  .hero-visual { max-width: 600px; }
+  .lifecycle-grid { grid-template-columns: repeat(2, minmax(0px, 1fr)); }
+  .nav-signin { margin-left: 0px; }
+}
+
+@media (max-width: 700px) {
+  .container { width: 90%; }
+  .brand-name { font-size: 18px; }
+  .brand-tagline { font-size: 10px; }
+  .nav-inner { gap: 12px 20px; }
+  nav a { font-size: 13px; }
+  .hero { padding: 55px 0px; }
+  .hero-description { font-size: 16px; }
+  .section { padding: 45px 0px; }
+  .product-grid, .audience-grid, .philosophy-grid, .footer-grid { grid-template-columns: 1fr; }
+  .product-card { padding: 25px; }
+  .lifecycle-grid { grid-template-columns: 1fr; }
+  .licensing-panel { padding: 25px; }
+  .philosophy-grid { gap: 25px; }
+  .footer-grid { gap: 25px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+/* Subscription pricing — pre-release informational display */
+.release-status {
+    margin: 0 auto 25px;
+    max-width: 950px;
+    padding: 13px 19px;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--teal);
+    border-radius: 5px;
+    background: var(--light);
+    color: var(--slate);
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+}
+.pricing-grid { max-width: 1050px; margin: 0 auto; }
+.subscription-card .product-subtitle { min-height: 3em; }
+.price-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 4px 0 16px;
+}
+.price-option {
+    background: var(--light);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 16px 13px;
+    display: flex;
+    flex-direction: column;
+    color: var(--slate);
+}
+.price-label { font-size: 13px; font-weight: 700; }
+.price-amount {
+    font-size: clamp(24px, 2.5vw, 34px);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin: 7px 0 2px;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+.price-interval, .annual-savings { font-size: 13px; color: var(--muted); }
+.annual-savings { margin: 0 0 20px; font-weight: 700; }
+.pricing-notice { max-width: 1050px; margin: 28px auto 0; }
+@media (max-width: 700px) {
+    .subscription-card .product-subtitle { min-height: 0; }
+    .price-amount { font-size: 27px; }
+}
+@media (max-width: 360px) {
+    .price-options { grid-template-columns: 1fr; }
+}
+
+</style>
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta name="description" content="SHARENMA Learning Technologies develops APEX Studio and APEX LMS, professional learning technology platforms for instructional design, content development, learning delivery, and management.">
+<meta name="description" content="SHARENMA Learning Technologies develops APEX and APEX LMS, professional learning technology platforms for instructional design, content development, learning delivery, and management.">
 
 <meta name="theme-color" content="#373F51">
 
@@ -15,704 +276,11 @@
 <link rel="icon" type="image/png" href="sharenma-favicon.png">
 
 <!-- GOOGLE FONT -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&amp;display=swap" rel="stylesheet">
 
-<style>
 
-:root {
-    --light-gray: #D8DBE2;
-    --powder-blue: #A9BCD0;
-    --teal: #58A4B0;
-    --slate: #373F51;
-    --charcoal: #1B1B1E;
-    --white: #FFFFFF;
-    --light: #F5F7FA;
-    --muted: #626B78;
-    --border: #E0E4E9;
-    --shadow: 0 8px 28px rgba(27,27,30,.08);
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 25px;
-}
-
-body {
-    font-family: 'Lato', Arial, sans-serif;
-    background: var(--white);
-    color: var(--charcoal);
-    line-height: 1.7;
-}
-
-a {
-    color: inherit;
-    text-decoration: none;
-}
-
-a:focus-visible,
-button:focus-visible {
-    outline: 3px solid var(--teal);
-    outline-offset: 5px;
-}
-
-.container {
-    width: 86%;
-    max-width: 1250px;
-    margin: auto;
-}
-
-.skip-link {
-    position: absolute;
-    top: -100px;
-    left: 15px;
-    padding: 12px 20px;
-    background: var(--white);
-    color: var(--charcoal);
-    z-index: 100;
-}
-
-.skip-link:focus {
-    top: 10px;
-}
-
-/* HEADER */
-
-header {
-    background: var(--slate);
-    color: var(--white);
-    padding: 24px 0;
-}
-
-.brand {
-    display: inline-block;
-}
-
-.brand-name {
-    font-size: 23px;
-    font-weight: 900;
-    letter-spacing: .8px;
-}
-
-.brand-name span {
-    color: var(--powder-blue);
-}
-
-.brand-tagline {
-    font-size: 12px;
-    color: var(--light-gray);
-    letter-spacing: 1.6px;
-    margin-top: 4px;
-}
-
-/* NAVIGATION */
-
-nav {
-    background: var(--charcoal);
-    border-bottom: 3px solid var(--teal);
-}
-
-.nav-inner {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px 27px;
-    padding: 15px 0;
-}
-
-nav a {
-    color: var(--white);
-    font-size: 14px;
-    font-weight: 700;
-}
-
-nav a:hover,
-nav a[aria-current="page"] {
-    color: var(--powder-blue);
-}
-
-.nav-signin {
-    margin-left: auto;
-    padding: 8px 18px;
-    border: 1px solid var(--powder-blue);
-    border-radius: 5px;
-}
-
-/* BUTTONS */
-
-.button {
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    padding: 13px 24px;
-    border-radius: 5px;
-    font-size: 14px;
-    font-weight: 900;
-    transition: background .2s ease;
-}
-
-.button-primary {
-    background: var(--teal);
-    color: var(--charcoal);
-    border: 2px solid var(--teal);
-}
-
-.button-primary:hover {
-    background: var(--powder-blue);
-    border-color: var(--powder-blue);
-}
-
-.button-outline {
-    color: var(--white);
-    border: 2px solid var(--powder-blue);
-}
-
-.button-outline:hover {
-    background: var(--powder-blue);
-    color: var(--charcoal);
-}
-
-.button-dark {
-    background: var(--slate);
-    color: var(--white);
-    border: 2px solid var(--slate);
-}
-
-.button-dark:hover {
-    background: var(--charcoal);
-    border-color: var(--charcoal);
-}
-
-.button-group {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 14px;
-}
-
-/* HERO */
-
-.hero {
-    background: linear-gradient(
-        125deg,
-        var(--slate),
-        #46566A
-    );
-    color: var(--white);
-    padding: 85px 0;
-}
-
-.hero-grid {
-    display: grid;
-    grid-template-columns: 1.2fr .8fr;
-    align-items: center;
-    gap: 65px;
-}
-
-.eyebrow {
-    font-size: 12px;
-    font-weight: 900;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--teal);
-    margin-bottom: 16px;
-}
-
-.hero .eyebrow {
-    color: #A9DDE2;
-}
-
-.hero h1 {
-    font-size: clamp(36px, 4.5vw, 58px);
-    line-height: 1.12;
-    font-weight: 900;
-    margin-bottom: 24px;
-}
-
-.hero-description {
-    max-width: 720px;
-    font-size: 18px;
-    color: #E3E7ED;
-    margin-bottom: 30px;
-}
-
-.hero-visual {
-    border: 1px solid rgba(255,255,255,.25);
-    border-radius: 10px;
-    background: rgba(255,255,255,.06);
-    padding: 25px;
-}
-
-.ecosystem-label {
-    text-align: center;
-    color: var(--light-gray);
-    font-size: 11px;
-    font-weight: 900;
-    letter-spacing: 2px;
-    margin-bottom: 20px;
-}
-
-.ecosystem-card {
-    background: rgba(255,255,255,.09);
-    border-left: 4px solid var(--teal);
-    border-radius: 5px;
-    padding: 20px;
-}
-
-.ecosystem-card h2 {
-    font-size: 23px;
-    margin-bottom: 5px;
-}
-
-.ecosystem-card p {
-    font-size: 13px;
-    color: var(--light-gray);
-}
-
-.ecosystem-connector {
-    color: var(--powder-blue);
-    text-align: center;
-    padding: 12px;
-    font-size: 12px;
-    font-weight: 700;
-}
-
-/* GENERAL SECTIONS */
-
-.section {
-    padding: 70px 0;
-}
-
-.section-light {
-    background: var(--light);
-}
-
-.section-heading {
-    max-width: 850px;
-    margin: 0 auto 38px;
-    text-align: center;
-}
-
-.section-heading h2 {
-    font-size: clamp(25px, 3vw, 34px);
-    color: var(--slate);
-    line-height: 1.3;
-    margin-bottom: 15px;
-}
-
-.section-heading p {
-    color: var(--muted);
-    font-size: 16px;
-}
-
-/* PRODUCT CARDS */
-
-.product-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 28px;
-}
-
-.product-card {
-    display: flex;
-    flex-direction: column;
-    border: 1px solid var(--border);
-    border-top: 5px solid var(--teal);
-    background: var(--white);
-    border-radius: 9px;
-    padding: 34px;
-    box-shadow: var(--shadow);
-}
-
-.product-icon {
-    width: 58px;
-    height: 58px;
-    background: #E8EFF3;
-    color: var(--slate);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 9px;
-    margin-bottom: 20px;
-}
-
-.product-icon svg {
-    width: 30px;
-    height: 30px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.7;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
-.product-card h3 {
-    color: var(--slate);
-    font-size: 29px;
-    margin-bottom: 5px;
-}
-
-.product-subtitle {
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--slate);
-    margin-bottom: 18px;
-}
-
-.product-description {
-    color: var(--muted);
-    font-size: 15px;
-    margin-bottom: 22px;
-}
-
-.product-features {
-    list-style: none;
-    margin-bottom: 25px;
-}
-
-.product-features li {
-    position: relative;
-    padding-left: 22px;
-    margin-bottom: 9px;
-    font-size: 14px;
-}
-
-.product-features li::before {
-    content: "";
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--teal);
-    position: absolute;
-    left: 2px;
-    top: 9px;
-}
-
-.product-bottom {
-    margin-top: auto;
-}
-
-.product-status {
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--muted);
-    margin-bottom: 15px;
-}
-
-/* LEARNING LIFECYCLE */
-
-.lifecycle-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 20px;
-}
-
-.lifecycle-card {
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: 7px;
-    padding: 25px;
-}
-
-.lifecycle-number {
-    color: var(--slate);
-    font-size: 13px;
-    font-weight: 900;
-    border-bottom: 3px solid var(--teal);
-    display: inline-block;
-    margin-bottom: 16px;
-    padding-bottom: 5px;
-}
-
-.lifecycle-card h3 {
-    color: var(--slate);
-    font-size: 20px;
-    margin-bottom: 10px;
-}
-
-.lifecycle-card p {
-    font-size: 14px;
-    color: var(--muted);
-}
-
-/* AUDIENCES */
-
-.audience-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 24px;
-}
-
-.audience-card {
-    border-top: 3px solid var(--teal);
-    padding: 25px;
-    background: var(--light);
-    border-radius: 5px;
-}
-
-.audience-card h3 {
-    color: var(--slate);
-    font-size: 19px;
-    margin-bottom: 12px;
-}
-
-.audience-card p {
-    color: var(--muted);
-    font-size: 15px;
-}
-
-/* DESIGN PHILOSOPHY */
-
-.philosophy-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 50px;
-    align-items: center;
-}
-
-.philosophy-copy h2 {
-    font-size: 30px;
-    color: var(--slate);
-    line-height: 1.3;
-    margin-bottom: 20px;
-}
-
-.philosophy-copy p {
-    color: var(--muted);
-    margin-bottom: 15px;
-}
-
-.principle {
-    background: var(--white);
-    border-left: 4px solid var(--teal);
-    border-radius: 4px;
-    padding: 18px 22px;
-    margin-bottom: 14px;
-}
-
-.principle:last-child {
-    margin-bottom: 0;
-}
-
-.principle h3 {
-    color: var(--slate);
-    font-size: 17px;
-    margin-bottom: 5px;
-}
-
-.principle p {
-    font-size: 14px;
-    color: var(--muted);
-}
-
-/* LICENSING */
-
-.licensing-panel {
-    max-width: 950px;
-    margin: auto;
-    background: var(--light);
-    border: 1px solid var(--border);
-    border-left: 5px solid var(--teal);
-    border-radius: 7px;
-    padding: 32px;
-}
-
-.licensing-panel h3 {
-    color: var(--slate);
-    font-size: 22px;
-    margin-bottom: 12px;
-}
-
-.licensing-panel p {
-    color: var(--muted);
-    margin-bottom: 20px;
-}
-
-/* CALL TO ACTION */
-
-.cta {
-    background: var(--slate);
-    color: var(--white);
-    padding: 65px 0;
-    text-align: center;
-}
-
-.cta h2 {
-    font-size: clamp(25px, 3vw, 34px);
-    margin-bottom: 16px;
-}
-
-.cta p {
-    color: var(--light-gray);
-    max-width: 760px;
-    margin: 0 auto 25px;
-}
-
-.cta .button-group {
-    justify-content: center;
-}
-
-/* FOOTER */
-
-footer {
-    background: var(--charcoal);
-    color: var(--white);
-    padding: 45px 0 20px;
-}
-
-.footer-grid {
-    display: grid;
-    grid-template-columns: 1.5fr 1fr 1fr;
-    gap: 35px;
-    padding-bottom: 30px;
-}
-
-.footer-brand {
-    font-size: 17px;
-    font-weight: 900;
-    letter-spacing: .6px;
-    margin-bottom: 12px;
-}
-
-.footer-description {
-    color: var(--light-gray);
-    font-size: 14px;
-    max-width: 420px;
-}
-
-.footer-column h3 {
-    font-size: 15px;
-    margin-bottom: 15px;
-}
-
-.footer-column a {
-    display: block;
-    font-size: 14px;
-    color: var(--light-gray);
-    margin-bottom: 9px;
-}
-
-.footer-column a:hover {
-    color: var(--powder-blue);
-    text-decoration: underline;
-}
-
-.footer-bottom {
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 12px;
-    border-top: 1px solid #454952;
-    padding-top: 20px;
-    font-size: 12px;
-    color: var(--light-gray);
-}
-
-/* RESPONSIVE DESIGN */
-
-@media (max-width: 1000px) {
-
-    .hero-grid {
-        grid-template-columns: 1fr;
-        gap: 35px;
-    }
-
-    .hero-visual {
-        max-width: 600px;
-    }
-
-    .lifecycle-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .nav-signin {
-        margin-left: 0;
-    }
-
-}
-
-@media (max-width: 700px) {
-
-    .container {
-        width: 90%;
-    }
-
-    .brand-name {
-        font-size: 18px;
-    }
-
-    .brand-tagline {
-        font-size: 10px;
-    }
-
-    .nav-inner {
-        gap: 12px 20px;
-    }
-
-    nav a {
-        font-size: 13px;
-    }
-
-    .hero {
-        padding: 55px 0;
-    }
-
-    .hero-description {
-        font-size: 16px;
-    }
-
-    .section {
-        padding: 45px 0;
-    }
-
-    .product-grid,
-    .audience-grid,
-    .philosophy-grid,
-    .footer-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .product-card {
-        padding: 25px;
-    }
-
-    .lifecycle-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .licensing-panel {
-        padding: 25px;
-    }
-
-    .philosophy-grid {
-        gap: 25px;
-    }
-
-    .footer-grid {
-        gap: 25px;
-    }
-
-}
-
-@media (prefers-reduced-motion: reduce) {
-
-    html {
-        scroll-behavior: auto;
-    }
-
-    * {
-        transition: none !important;
-    }
-
-}
-
-</style>
 </head>
 
 <body id="top">
@@ -754,7 +322,7 @@ footer {
         </a>
 
         <a href="#apex-studio">
-            APEX Studio
+            APEX
         </a>
 
         <a href="#apex-lms">
@@ -778,7 +346,7 @@ footer {
         </a>
 
         <a class="nav-signin" href="#platform-access">
-            Sign In
+            Platform Access
         </a>
 
     </div>
@@ -813,13 +381,11 @@ footer {
 
             <div class="button-group">
 
-                <a class="button button-primary"
-                   href="#apex-studio">
-                    Explore APEX Studio
+                <a class="button button-primary" href="#apex-studio">
+                    Explore APEX
                 </a>
 
-                <a class="button button-outline"
-                   href="#apex-lms">
+                <a class="button button-outline" href="#apex-lms">
                     Explore APEX LMS
                 </a>
 
@@ -835,7 +401,7 @@ footer {
 
             <div class="ecosystem-card">
 
-                <h2>APEX Studio</h2>
+                <h2>APEX</h2>
 
                 <p>
                     Instructional Design &amp; Authoring
@@ -844,8 +410,8 @@ footer {
             </div>
 
             <div class="ecosystem-connector">
-                Design &nbsp; &bull; &nbsp;
-                Develop &nbsp; &bull; &nbsp;
+                Design &nbsp; • &nbsp;
+                Develop &nbsp; • &nbsp;
                 Publish
             </div>
 
@@ -882,32 +448,32 @@ footer {
             </h2>
 
             <p>
-                APEX Studio and APEX LMS are being developed
-                as distinct, interoperable platforms supporting
-                the complete learning development and
-                delivery lifecycle.
+                APEX and APEX LMS are distinct learning technology platforms
+                designed to support the learning development and delivery lifecycle.
+                Both are in pre-release pilot testing; the capabilities below
+                describe their intended scope.
             </p>
 
         </div>
 
         <div class="product-grid">
 
-            <!-- APEX STUDIO -->
+            <!-- APEX AUTHORING PLATFORM (legacy anchor retained) -->
 
             <article class="product-card" id="apex-studio">
 
                 <div class="product-icon" aria-hidden="true">
 
                     <svg viewBox="0 0 24 24">
-                        <path d="M12 19l7-7 3 3-7 7-3-3z"/>
-                        <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18"/>
-                        <path d="M2 2l7.5 7.5"/>
-                        <circle cx="11" cy="11" r="2"/>
+                        <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+                        <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18"></path>
+                        <path d="M2 2l7.5 7.5"></path>
+                        <circle cx="11" cy="11" r="2"></circle>
                     </svg>
 
                 </div>
 
-                <h3>APEX Studio</h3>
+                <h3>APEX</h3>
 
                 <div class="product-subtitle">
                     Professional Instructional Design
@@ -946,11 +512,10 @@ footer {
                 <div class="product-bottom">
 
                     <div class="product-status">
-                        Currently in development
+                        Pre-release pilot testing
                     </div>
 
-                    <a class="button button-dark"
-                       href="#learning-lifecycle">
+                    <a class="button button-dark" href="#learning-lifecycle">
                         Discover the Learning Lifecycle
                     </a>
 
@@ -965,9 +530,9 @@ footer {
                 <div class="product-icon" aria-hidden="true">
 
                     <svg viewBox="0 0 24 24">
-                        <path d="M2 9l10-5 10 5-10 5L2 9z"/>
-                        <path d="M6 11v6c3 3 9 3 12 0v-6"/>
-                        <path d="M22 9v7"/>
+                        <path d="M2 9l10-5 10 5-10 5L2 9z"></path>
+                        <path d="M6 11v6c3 3 9 3 12 0v-6"></path>
+                        <path d="M22 9v7"></path>
                     </svg>
 
                 </div>
@@ -1002,18 +567,17 @@ footer {
 
                     <li>Organizational access and permissions</li>
 
-                    <li>Integration with APEX Studio</li>
+                    <li>Integration with APEX</li>
 
                 </ul>
 
                 <div class="product-bottom">
 
                     <div class="product-status">
-                        Currently in development
+                        Pre-release pilot testing
                     </div>
 
-                    <a class="button button-dark"
-                       href="#learning-lifecycle">
+                    <a class="button button-dark" href="#learning-lifecycle">
                         Discover the Learning Lifecycle
                     </a>
 
@@ -1029,8 +593,7 @@ footer {
 
 <!-- LEARNING LIFECYCLE -->
 
-<section class="section section-light"
-         id="learning-lifecycle">
+<section class="section section-light" id="learning-lifecycle">
 
     <div class="container">
 
@@ -1295,57 +858,97 @@ footer {
 <!-- PRICING AND LICENSING -->
 
 <section class="section" id="licensing">
-
     <div class="container">
-
         <div class="section-heading">
-
-            <div class="eyebrow">
-                Commercial Access
-            </div>
-
+            <div class="eyebrow">Commercial Access</div>
             <h2>Pricing &amp; Licensing</h2>
-
             <p>
-                Future commercial licensing options will
-                support access to APEX Studio and APEX LMS
-                according to customer and organizational needs.
+                Planned monthly and annual subscriptions for APEX and APEX LMS.
+                Each product is licensed independently, so you can choose the
+                platform that fits your needs.
             </p>
-
         </div>
 
-        <div class="licensing-panel">
+        <p class="release-status" role="status">
+            Pre-release pricing in USD. Public purchasing is not yet available.
+        </p>
 
-            <h3>Commercial Availability</h3>
-
-            <p>
-                APEX Studio and APEX LMS are currently
-                in development. Pricing, licensing terms,
-                platform access options, and purchasing
-                information will be announced when the
-                platforms are ready for commercial release.
-            </p>
-
-            <p>
-                Platform licenses are not currently
-                available for purchase through this website.
-            </p>
-
-            <a class="button button-dark"
-               href="#contact">
-                Business &amp; Product Inquiries
-            </a>
-
+        <div class="product-grid pricing-grid">
+            <article class="product-card subscription-card" aria-labelledby="apex-plan-title">
+                <h3 id="apex-plan-title">APEX</h3>
+                <p class="product-subtitle">Individual authoring subscription</p>
+                <div class="price-options">
+                    <div class="price-option">
+                        <span class="price-label">Monthly</span>
+                        <span class="price-amount">$39.99</span>
+                        <span class="price-interval">per month</span>
+                    </div>
+                    <div class="price-option">
+                        <span class="price-label">Annually</span>
+                        <span class="price-amount">$299.99</span>
+                        <span class="price-interval">per year</span>
+                    </div>
+                </div>
+                <p class="annual-savings">Save $179.89 annually compared with 12 monthly payments.</p>
+                <ul class="product-features">
+                    <li>One named instructional designer</li>
+                    <li>One personal authoring workspace</li>
+                    <li>Instructional design and course authoring</li>
+                    <li>Independent access to APEX under its own subscription</li>
+                </ul>
+                <div class="product-bottom">
+                    <a class="button button-dark" href="#apex-studio">Explore APEX</a>
+                </div>
+            </article>
+            <article class="product-card subscription-card" aria-labelledby="lms-plan-title">
+                <h3 id="lms-plan-title">APEX LMS</h3>
+                <p class="product-subtitle">Organizational learning management subscription</p>
+                <div class="price-options">
+                    <div class="price-option">
+                        <span class="price-label">Monthly</span>
+                        <span class="price-amount">$19.99</span>
+                        <span class="price-interval">per month</span>
+                    </div>
+                    <div class="price-option">
+                        <span class="price-label">Annually</span>
+                        <span class="price-amount">$199.99</span>
+                        <span class="price-interval">per year</span>
+                    </div>
+                </div>
+                <p class="annual-savings">Save $39.89 annually compared with 12 monthly payments.</p>
+                <ul class="product-features">
+                    <li>One organizational workspace</li>
+                    <li>Two named administrators, including the owner</li>
+                    <li>Unlimited learner seats planned, subject to usage safeguards</li>
+                    <li>Independent access to APEX LMS under its own subscription</li>
+                </ul>
+                <div class="product-bottom">
+                    <a class="button button-dark" href="#apex-lms">Explore APEX LMS</a>
+                </div>
+            </article>
         </div>
 
+        <div class="licensing-panel pricing-notice">
+            <h3>Commercial availability</h3>
+            <p>
+                APEX and APEX LMS are undergoing pre-release verification.
+                Prices are the planned subscription rates, not active offers.
+                Final subscription terms, applicable taxes, storage allowances,
+                traffic and reasonable-use safeguards will be confirmed before launch.
+                Unlimited learner seats do not mean unlimited infrastructure usage.
+            </p>
+            <p>
+                Purchasing, public registration and automatic license activation
+                will become available only after commercial testing and release approval.
+            </p>
+            <a class="button button-dark" href="#contact">Business &amp; Product Inquiries</a>
+        </div>
     </div>
-
 </section>
 
 <!-- PLATFORM ACCESS -->
 
-<section class="section section-light"
-         id="platform-access">
+<section class="section section-light" id="platform-access">
 
     <div class="container">
 
@@ -1358,9 +961,8 @@ footer {
             <h2>Access the APEX Platforms</h2>
 
             <p>
-                Dedicated platform access will become
-                available as APEX Studio and APEX LMS
-                progress toward commercial release.
+                Access is currently restricted to authorized pilot participants.
+                Public account registration and paid subscriptions are not yet available.
             </p>
 
         </div>
@@ -1369,17 +971,15 @@ footer {
 
             <article class="audience-card">
 
-                <h3>APEX Studio Access</h3>
+                <h3>APEX Access</h3>
 
                 <p>
-                    Future access for instructional designers,
-                    content developers, and authorized
-                    development teams.
+                    Authoring access for authorized instructional designers
+                    and content developers.
                 </p>
 
-                <div class="product-status"
-                     style="margin-top:15px;margin-bottom:0;">
-                    Public access not yet available
+                <div class="product-status" style="margin-top:15px;margin-bottom:0;">
+                    Authorized pilot access only
                 </div>
 
             </article>
@@ -1389,14 +989,12 @@ footer {
                 <h3>APEX LMS Access</h3>
 
                 <p>
-                    Future access for authorized organizations,
-                    learning administrators, and enrolled
-                    learners.
+                    Learning administration and delivery access for
+                    authorized organizations, administrators and enrolled learners.
                 </p>
 
-                <div class="product-status"
-                     style="margin-top:15px;margin-bottom:0;">
-                    Public access not yet available
+                <div class="product-status" style="margin-top:15px;margin-bottom:0;">
+                    Authorized pilot access only
                 </div>
 
             </article>
@@ -1453,13 +1051,11 @@ footer {
 
         <div class="button-group">
 
-            <a class="button button-primary"
-               href="#products">
+            <a class="button button-primary" href="#products">
                 Explore Our Platforms
             </a>
 
-            <a class="button button-outline"
-               href="contact.html">
+            <a class="button button-outline" href="contact.html">
                 Contact SHARENMA
             </a>
 
@@ -1499,7 +1095,7 @@ footer {
                 <h3>Our Platforms</h3>
 
                 <a href="#apex-studio">
-                    APEX Studio
+                    APEX
                 </a>
 
                 <a href="#apex-lms">
@@ -1543,7 +1139,7 @@ footer {
         <div class="footer-bottom">
 
             <div>
-                &copy; <span id="year">2026</span>
+                © <span id="year">2026</span>
                 SHARENMA Learning Technologies.
                 All rights reserved.
             </div>
@@ -1564,6 +1160,9 @@ document.getElementById("year").textContent =
     new Date().getFullYear();
 
 </script>
+
+
+
 
 </body>
 </html>
