@@ -2,7 +2,7 @@
 (()=>{
 const config=window.SHARENMA_LICENSE_CONFIG;
 const app=document.getElementById('app'),status=document.getElementById('status');
-const PLAN_INFO={studio_individual:{name:'APEX',type:'personal'},lms_organization:{name:'APEX LMS',type:'organization'}};
+const PLAN_INFO={studio_individual:{name:'Legacy APEX authoring test',type:'personal'},lms_organization:{name:'Legacy APEX LMS test',type:'organization'}};
 const EXPECTED={'studio_individual:month':3999,'studio_individual:year':29999,'lms_organization:month':1999,'lms_organization:year':19999};
 const STATES={preparing:'Preparing test checkout',checkout_open:'Test checkout open',pending_payment:'Awaiting verified test payment',paid_test:'Test payment verified — no license granted',past_due:'Test payment past due',canceled:'Test subscription canceled',expired:'Test checkout expired',review_required:'Test record requires review'};
 let client=null,user=null,data=null,busy=false;
@@ -32,13 +32,13 @@ function catalogOkay(plans){return Array.isArray(plans)&&plans.length===4&&plans
 function renderAccount(){const wrap=add(el('div',undefined,'row spread'),el('strong',user.email||'Confirmed account'),btn('Sign out',async()=>{unwrap(await client.auth.signOut({scope:'local'}));login();message('Signed out.')},'secondary'));
  app.replaceChildren(panel(wrap));
  if(data.allowed!==true){app.append(panel(el('h3','Commercial access is not open'),para('This account does not have founder test billing access. APEX and APEX LMS retain independent licenses.')));return}
- if(!catalogOkay(data.plans)){app.append(panel(el('h3','Catalog mismatch'),para('Checkout is blocked until the server catalog matches the approved draft prices.')));return}
- app.append(panel(el('h3','Founder billing pilot'),para('Test access expires: '+date(data.expires_at)+'. All test orders remain separate from real licenses.'),btn('Refresh test records',load,'secondary')));
+ if(!catalogOkay(data.plans)){app.append(panel(el('h3','Catalog mismatch'),para('Checkout is blocked until the server catalog matches the historical test prices.')));return}
+ app.append(panel(el('h3','Founder billing pilot'),para('Test access expires: '+date(data.expires_at)+'. These historical separate-plan test orders are not the new unified APEX subscription and do not grant real licenses.'),btn('Refresh test records',load,'secondary')));
  const choices=data.plans.map(x=>[x.plan_code+':'+x.billing_interval,PLAN_INFO[x.plan_code].name+' — '+(x.billing_interval==='year'?'Annual':'Monthly')+' · '+money(x.amount_minor)]);
  const [pl,plan]=select('Plan',choices),[wl,workspace]=select('Workspace',[]),cost=para(''),warning=para('Stripe test checkout uses simulated payments only. Never enter a real card here.');
  const launch=btn('Open Stripe test checkout',async()=>{const [p,i]=plan.value.split(':');if(!workspace.value)throw Error('Choose an authorized workspace.');message('Opening Stripe test mode…');await request({action:'checkout',plan_code:p,interval:i,workspace_id:workspace.value,request_id:crypto.randomUUID()})});
  function pick(){const [p,i]=plan.value.split(':'),ps=data.plans.find(x=>x.plan_code===p&&x.billing_interval===i);workspace.replaceChildren();for(const w of data.workspaces.filter(w=>w.type===PLAN_INFO[p].type)){const o=el('option',w.name);o.value=w.id;workspace.append(o)}launch.disabled=!workspace.options.length;cost.textContent=ps?money(ps.amount_minor)+' per '+i+' · TEST only':'Select a plan.';if(!workspace.options.length)cost.textContent+=' No compatible owner workspace.'}
- plan.onchange=pick; const f=el('form');f.onsubmit=e=>e.preventDefault();f.append(pl,wl,cost,warning,launch);app.append(panel(el('h3','Try an approved plan'),f));pick();
+ plan.onchange=pick; const f=el('form');f.onsubmit=e=>e.preventDefault();f.append(pl,wl,cost,warning,launch);app.append(panel(el('h3','Retest a historical sandbox plan'),f));pick();
  const records=panel(el('h3','Test checkout history'),para('Verified Stripe events update this list. A return from checkout is not payment proof. No test record enables a commercial entitlement.'));
  if(!data.attempts.length)records.append(para('No test checkouts recorded.'));
  for(const a of data.attempts){const w=data.workspaces.find(w=>w.id===a.workspace_id),item=add(el('article',undefined,'attempt'),el('h4',PLAN_INFO[a.plan_code]?.name+' · '+a.interval),el('span',STATES[a.state]||'Unknown test state','tag'),para((w?.name||'Workspace')+' · '+money(a.amount_minor)+' · '+date(a.created_at)));if(a.cancel_at_period_end)item.append(para('Scheduled test cancellation at period end.'));if(a.period_end)item.append(para('Test period end: '+date(a.period_end)));
