@@ -262,6 +262,12 @@ footer { background: var(--charcoal); color: var(--white); padding: 45px 0px 20p
     .price-options { grid-template-columns: 1fr; }
 }
 
+.hero-visual .ecosystem-card + .ecosystem-card { margin-top: 12px; }
+.workspace-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; }
+.workspace-grid .product-card { padding: 26px; }
+.workspace-grid .product-subtitle { min-height: 0; }
+.workspace-note { text-align: center; font-weight: 700; margin-top: 26px; color: var(--slate); }
+@media (max-width: 950px) { .workspace-grid { grid-template-columns: 1fr; } }
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -321,13 +327,7 @@ footer { background: var(--charcoal); color: var(--white); padding: 45px 0px 20p
             Home
         </a>
 
-        <a href="#apex-studio">
-            APEX
-        </a>
-
-        <a href="#apex-lms">
-            APEX Publish
-        </a>
+        <a href="#products">APEX</a>
 
         <a href="#licensing">
             Pricing &amp; Licensing
@@ -372,61 +372,23 @@ footer { background: var(--charcoal); color: var(--white); padding: 45px 0px 20p
             </h1>
 
             <p class="hero-description">
-                SHARENMA Learning Technologies develops
-                professional software solutions that empower
-                instructional designers, learning professionals,
-                and organizations to design, develop, deliver,
-                and manage meaningful learning experiences.
+                APEX by SHARENMA Learning Technologies is one connected platform for instructional design, interactive course authoring, and publishing. Plan, build and deliver meaningful learning experiences with one subscription.
             </p>
 
             <div class="button-group">
 
-                <a class="button button-primary" href="#apex-studio">
-                    Explore APEX
-                </a>
-
-                <a class="button button-outline" href="#apex-lms">
-                    Explore APEX Publish
-                </a>
+                <a class="button button-primary" href="#products">Explore APEX</a>
 
             </div>
 
         </div>
 
         <div class="hero-visual">
-
-            <div class="ecosystem-label">
-                THE APEX LEARNING ECOSYSTEM
-            </div>
-
-            <div class="ecosystem-card">
-
-                <h2>APEX Design &amp; Studio</h2>
-
-                <p>
-                    Instructional Design &amp; Authoring
-                </p>
-
-            </div>
-
-            <div class="ecosystem-connector">
-                Design &nbsp; • &nbsp;
-                Develop &nbsp; • &nbsp;
-                Publish
-            </div>
-
-            <div class="ecosystem-card">
-
-                <h2>APEX Publish</h2>
-
-                <p>
-                    Course Publishing &amp; Delivery
-                </p>
-
-            </div>
-
+            <div class="ecosystem-label">ONE APEX PLATFORM</div>
+            <div class="ecosystem-card"><h2>APEX Design</h2><p>Plan learning experiences and storyboard courses.</p></div>
+            <div class="ecosystem-card"><h2>APEX Studio</h2><p>Build interactive courses and assessments.</p></div>
+            <div class="ecosystem-card"><h2>APEX Publish</h2><p>Publish online or export to your own LMS.</p></div>
         </div>
-
     </div>
 
 </section>
@@ -455,135 +417,44 @@ footer { background: var(--charcoal); color: var(--white); padding: 45px 0px 20p
 
         </div>
 
-        <div class="product-grid">
-
-            <!-- APEX AUTHORING PLATFORM (legacy anchor retained) -->
-
+        <div class="product-grid workspace-grid">
+            <article class="product-card" id="apex-design">
+                <h3>APEX Design</h3>
+                <div class="product-subtitle">Instructional planning</div>
+                <p class="product-description">Turn learning needs into an organized, actionable course plan.</p>
+                <ul class="product-features">
+                    <li>Eight instructional design models, including ADDIE and SHARENMA’s LERA Model</li>
+                    <li>Model-specific planning forms and PDF plans</li>
+                    <li>Learning objectives and instructional principles</li>
+                    <li>Model-linked course storyboard with direct import into Studio</li>
+                </ul>
+            </article>
             <article class="product-card" id="apex-studio">
-
-                <div class="product-icon" aria-hidden="true">
-
-                    <svg viewBox="0 0 24 24">
-                        <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
-                        <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18"></path>
-                        <path d="M2 2l7.5 7.5"></path>
-                        <circle cx="11" cy="11" r="2"></circle>
-                    </svg>
-
-                </div>
-
-                <h3>APEX Design &amp; Studio</h3>
-
-                <div class="product-subtitle">
-                    Professional Instructional Design
-                    &amp; Authoring Platform
-                </div>
-
-                <p class="product-description">
-                    A comprehensive development environment
-                    designed to support instructional designers
-                    throughout the learning development lifecycle,
-                    from initial analysis and project planning
-                    through content creation, review, and
-                    publication.
-                </p>
-
+                <h3>APEX Studio</h3>
+                <div class="product-subtitle">Interactive course authoring</div>
+                <p class="product-description">Build learning experiences using content blocks, multimedia and interactive activities.</p>
                 <ul class="product-features">
-
-                    <li>Instructional design project management</li>
-
-                    <li>Structured instructional design methodologies</li>
-
-                    <li>Interactive content authoring</li>
-
-                    <li>Import compatible PowerPoint presentations and slide images; preview supported actions and animations</li>
-
-                    <li>Assessment development</li>
-
-                    <li>Content organization and revision management</li>
-
-                    <li>Review and revision workflows</li>
-
-                    <li>Publishing and content delivery preparation</li>
-
-                    <li>Optional AI planning preferences; provider connection pending</li>
-
+                    <li>Course modules, lessons and flexible content blocks</li>
+                    <li>Rich text, media, interactive practice and assessments</li>
+                    <li>Import compatible PowerPoint files or slide images from Canva and other tools</li>
+                    <li>Preview supported presentation actions and animations</li>
+                    <li>Review, accessibility and revision workflows</li>
                 </ul>
-
-                <div class="product-bottom">
-
-                    <div class="product-status">
-                        Pre-commercial access
-                    </div>
-
-                    <a class="button button-dark" href="#learning-lifecycle">
-                        Discover the Learning Lifecycle
-                    </a>
-
-                </div>
-
             </article>
-
-            <!-- APEX Publish -->
-
             <article class="product-card" id="apex-lms">
-
-                <div class="product-icon" aria-hidden="true">
-
-                    <svg viewBox="0 0 24 24">
-                        <path d="M2 9l10-5 10 5-10 5L2 9z"></path>
-                        <path d="M6 11v6c3 3 9 3 12 0v-6"></path>
-                        <path d="M22 9v7"></path>
-                    </svg>
-
-                </div>
-
                 <h3>APEX Publish</h3>
-
-                <div class="product-subtitle">
-                    Course Publishing &amp; Delivery
-                </div>
-
-                <p class="product-description">
-                    Publish learning online with assigned learner sign-in and course-level records, or export white-label HTML and SCORM packages for use in other learning management systems.
-                </p>
-
+                <div class="product-subtitle">Course publishing and delivery</div>
+                <p class="product-description">Publish courses online with learner sign-in, or export courses to your own LMS.</p>
                 <ul class="product-features">
-
-                    <li>Hosted, access-controlled course delivery</li>
-
-                    <li>White-label external LMS exports (SCORM and HTML)</li>
-
-                    <li>Learner enrollment and management</li>
-
-                    <li>Assessment delivery and results</li>
-
-                    <li>Learning progress and completion tracking</li>
-
-                    <li>Course-level records and CSV reports</li>
-
-                    <li>Organizational access and permissions</li>
-
+                    <li>Publish access-controlled courses online</li>
+                    <li>Manage learner access and permissions</li>
+                    <li>Track learning outcomes, assessment results and course-level records</li>
+                    <li>Export white-label SCORM and HTML packages</li>
                     <li>Small SHARENMA attribution on hosted courses only</li>
-
                 </ul>
-
-                <div class="product-bottom">
-
-                    <div class="product-status">
-                        Pre-commercial access
-                    </div>
-
-                    <a class="button button-dark" href="#learning-lifecycle">
-                        Discover the Learning Lifecycle
-                    </a>
-
-                </div>
-
             </article>
-
         </div>
-
+        <p class="workspace-note">All three workspaces are included in one APEX subscription.</p>
     </div>
 
 </section>
@@ -744,10 +615,7 @@ footer { background: var(--charcoal); color: var(--white); padding: 45px 0px 20p
                 <h3>Organizations</h3>
 
                 <p>
-                    Learning management capabilities supporting
-                    employee development, professional education,
-                    training administration, and learning
-                    performance reporting.
+                    Course publishing, learner access and learning outcome tracking for employee development and professional education.
                 </p>
 
             </article>
@@ -815,9 +683,7 @@ footer { background: var(--charcoal); color: var(--white); padding: 45px 0px 20p
                 <h3>AI-Independent Functionality</h3>
 
                 <p>
-                    Core authoring capabilities designed to
-                    operate independently of artificial
-                    intelligence, with optional AI assistance.
+                    Core authoring capabilities designed to operate independently of artificial intelligence.
                 </p>
 
             </article>
@@ -1030,13 +896,7 @@ footer { background: var(--charcoal); color: var(--white); padding: 45px 0px 20p
 
                 <h3>APEX Workspaces</h3>
 
-                <a href="#apex-studio">
-                    APEX
-                </a>
-
-                <a href="#apex-lms">
-                    APEX Publish
-                </a>
+                <a href="#products">APEX</a>
 
                 <a href="#licensing">
                     Pricing &amp; Licensing
